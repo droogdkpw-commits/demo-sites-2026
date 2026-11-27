@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мастер на час — срочный ремонт за 30 минут | Москва</title>
+<meta name="description" content="Мастер на час: электрика, сантехника, мебель и мелкий ремонт. Выезд по Москве за 30 минут, фиксированная цена, гарантия 12 месяцев.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@300;400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#07090b;--night2:#0d1217;--panel:#101820;--panel2:#15222c;--paper:#f2efe8;
+  --orange:#ff5b2e;--orange2:#e64318;--acid:#d8ff45;--cyan:#73e5ff;--muted:#8b9ba7;--line:rgba(242,239,232,.14);
+  --display:"Unbounded",sans-serif;--sans:"Inter Tight",sans-serif;--mono:"IBM Plex Mono",monospace;--ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--paper);font-family:var(--sans);line-height:1.45;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(115,229,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(115,229,255,.035) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse at 55% 15%,#000,transparent 78%)}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}svg{display:block;max-width:100%}::selection{background:var(--orange);color:#fff}
+.mc-wrap{width:min(1320px,calc(100% - 84px));margin:0 auto;position:relative;z-index:1}
+.mc-kicker{font-family:var(--mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--orange)}
+.mc-reveal{will-change:transform,opacity}
+.mc-cursor,.mc-cursor-dot{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;transform:translate(-50%,-50%);display:none}
+.mc-cursor{width:34px;height:34px;border:1px solid rgba(255,91,46,.75);border-radius:50%;transition:width .3s,height .3s,background .3s}
+.mc-cursor::before,.mc-cursor::after{content:"";position:absolute;background:rgba(255,91,46,.6)}
+.mc-cursor::before{width:8px;height:1px;left:-5px;top:50%}.mc-cursor::after{width:1px;height:8px;left:50%;top:-5px}
+.mc-cursor-dot{width:4px;height:4px;border-radius:50%;background:var(--acid);box-shadow:0 0 12px var(--acid);z-index:10000}
+body.mc-hover .mc-cursor{width:60px;height:60px;background:rgba(255,91,46,.12)}
+@media(pointer:fine){.mc-cursor,.mc-cursor-dot{display:block}}
+.mc-header{position:fixed;inset:0 0 auto;z-index:100;transition:.3s}
+.mc-header.scrolled{background:rgba(7,9,11,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.mc-statusbar{background:var(--orange);color:#080a0b;height:26px;display:flex;align-items:center;overflow:hidden;font-family:var(--mono);font-size:7px;letter-spacing:.08em;text-transform:uppercase}
+.mc-status-track{display:flex;gap:34px;width:max-content;white-space:nowrap;animation:mcTicker 22s linear infinite}
+.mc-status-track b{display:flex;align-items:center;gap:6px;font-weight:500}.mc-status-track i{width:5px;height:5px;border-radius:50%;background:#080a0b;display:inline-block}
+@keyframes mcTicker{to{transform:translateX(-50%)}}
+.mc-nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.mc-logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:-.04em}
+.mc-logo-mark{width:34px;height:34px;border:1px solid var(--orange);display:grid;place-items:center;font-family:var(--mono);font-size:9px;color:var(--orange);position:relative;background:rgba(255,91,46,.06)}
+.mc-logo-mark::after{content:"";position:absolute;width:4px;height:4px;border-radius:50%;background:var(--acid);right:4px;top:4px;box-shadow:0 0 6px var(--acid)}
+.mc-logo small{display:block;font-family:var(--mono);font-size:5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-top:2px}
+.mc-menu{display:flex;gap:24px;font-family:var(--mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:#aab9c2}.mc-menu a:hover{color:var(--acid)}
+.mc-head-right{display:flex;align-items:center;gap:14px}.mc-phone{font-family:var(--mono);font-size:9px}
+.mc-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;background:var(--orange);color:#080a0b;font-family:var(--mono);font-size:8px;letter-spacing:.07em;text-transform:uppercase;font-weight:500;transition:.25s;box-shadow:4px 4px 0 rgba(216,255,69,.18);will-change:transform}
+.mc-btn:hover{background:var(--acid);color:#080a0b;box-shadow:4px 4px 0 rgba(255,91,46,.28)}
+.mc-burger{display:none;width:40px;height:40px;border:1px solid var(--line);place-items:center}.mc-burger i{display:block;width:16px;height:1px;background:var(--paper);position:relative}.mc-burger i::before,.mc-burger i::after{content:"";position:absolute;left:0;width:16px;height:1px;background:var(--paper)}.mc-burger i::before{top:-5px}.mc-burger i::after{top:5px}
+
+.mc-hero{padding:145px 0 0;position:relative;overflow:hidden}
+.mc-hero::before{content:"";position:absolute;right:-10vw;top:120px;width:44vw;height:44vw;border-radius:50%;background:radial-gradient(circle,rgba(255,91,46,.12),transparent 65%);pointer-events:none}
+.mc-hero-grid{display:grid;grid-template-columns:1.03fr .97fr;gap:48px;align-items:center}
+.mc-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:22px}.mc-eyebrow::before{content:"";width:26px;height:1px;background:var(--orange)}
+.mc-hero h1{font-family:var(--display);font-size:clamp(47px,6.5vw,96px);line-height:.94;font-weight:600;letter-spacing:-.07em;text-transform:uppercase}
+.mc-hero h1 .mc-out{color:transparent;-webkit-text-stroke:1px var(--orange);text-shadow:0 0 35px rgba(255,91,46,.14)}
+.mc-hero h1 .mc-acid{color:var(--acid)}
+.mc-hero-sub{max-width:420px;font-size:12px;line-height:1.8;color:#a9bac4;margin-top:24px}
+.mc-actions{display:flex;gap:10px;margin-top:27px;flex-wrap:wrap}
+.mc-ghost{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);font-family:var(--mono);font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:#c6d1d8;transition:.25s}.mc-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.mc-hero-trust{display:flex;gap:17px;margin-top:25px;flex-wrap:wrap;font-family:var(--mono);font-size:7px;letter-spacing:.03em;text-transform:uppercase;color:#7f929f}.mc-hero-trust span::before{content:"✓";color:var(--acid);margin-right:5px}
+.mc-dispatch{position:relative;border:1px solid rgba(242,239,232,.18);background:linear-gradient(155deg,rgba(21,34,44,.92),rgba(8,13,17,.96));padding:18px;box-shadow:0 28px 70px rgba(0,0,0,.4);transform-style:preserve-3d;will-change:transform}
+.mc-dispatch::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--orange),var(--acid),transparent)}
+.mc-dispatch-top{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:4px 4px 11px;font-family:var(--mono);font-size:6px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.mc-dispatch-top b{color:var(--acid);font-weight:400;display:flex;align-items:center;gap:5px}.mc-dispatch-top b::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--acid);box-shadow:0 0 8px var(--acid)}
+.mc-dispatch-main{display:flex;align-items:center;gap:22px;padding:22px 4px}
+.mc-timer{position:relative;width:144px;height:144px;flex:0 0 auto}.mc-timer svg{transform:rotate(-90deg)}.mc-timer .mc-timer-val{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.mc-timer .mc-timer-val b{font-family:var(--display);font-size:30px;line-height:1;letter-spacing:-.05em}.mc-timer .mc-timer-val span{font-family:var(--mono);font-size:5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-top:4px}
+.mc-dispatch-info h3{font-family:var(--display);font-size:14px;line-height:1.15;font-weight:500;letter-spacing:-.03em;margin-bottom:5px}.mc-dispatch-info p{font-family:var(--mono);font-size:6px;line-height:1.7;color:var(--muted);text-transform:uppercase;max-width:150px}
+.mc-dispatch-row{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:12px;margin:0 4px}
+.mc-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--acid));color:#07090b;display:grid;place-items:center;font-size:10px;font-weight:700;font-family:var(--display)}
+.mc-dispatch-row b{display:block;font-size:10px;font-weight:600}.mc-dispatch-row span{display:block;font-family:var(--mono);font-size:5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.mc-dispatch-row .mc-rating{margin-left:auto;font-family:var(--mono);font-size:6px;color:var(--acid);border:1px solid rgba(216,255,69,.25);padding:4px 6px}
+.mc-dispatch-jobs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:12px 4px 4px}.mc-job{background:rgba(255,255,255,.025);border:1px solid var(--line);padding:8px;font-family:var(--mono);font-size:6px;color:#9ab0bc;line-height:1.6}.mc-job b{display:block;color:var(--paper);font-family:var(--sans);font-size:8px;font-weight:500;margin-top:2px}.mc-job i{width:4px;height:4px;border-radius:50%;background:var(--acid);display:inline-block;margin-right:4px}
+.mc-scroll{margin-top:20px;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:6px;text-transform:uppercase;letter-spacing:.1em;color:#768b98}.mc-scroll::before{content:"";width:35px;height:1px;background:var(--orange)}
+.mc-marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 0;overflow:hidden;margin-top:38px;background:rgba(255,91,46,.025)}.mc-marquee-track{display:flex;width:max-content;animation:mcRun 25s linear infinite;font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:#a0b1bb}.mc-marquee-track span{display:flex;align-items:center;gap:22px;white-space:nowrap}.mc-marquee-track i{color:var(--orange);font-style:normal}.mc-marquee-track span::after{content:"✳";color:var(--acid);margin-left:22px}@keyframes mcRun{to{transform:translateX(-50%)}}
+
+.mc-section{padding:100px 0}
+.mc-head{display:flex;justify-content:space-between;align-items:end;gap:36px;margin-bottom:40px;flex-wrap:wrap}
+.mc-head h2{font-family:var(--display);font-size:clamp(34px,4.5vw,62px);line-height:.98;font-weight:500;letter-spacing:-.06em;text-transform:uppercase}.mc-head h2 .mc-acid{color:var(--acid)}
+.mc-head p{max-width:340px;font-family:var(--mono);font-size:7px;line-height:1.9;letter-spacing:.02em;color:var(--muted);text-transform:uppercase}
+.mc-services{background:var(--night2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mc-service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mc-service{position:relative;border:1px solid var(--line);background:linear-gradient(160deg,rgba(21,34,44,.9),rgba(9,15,19,.95));padding:20px;min-height:245px;display:flex;flex-direction:column;justify-content:space-between;transform-style:preserve-3d;will-change:transform;overflow:hidden}
+.mc-service::before{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:.3s}
+.mc-service:hover::before{transform:none}
+.mc-service .mc-service-top{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:6px;letter-spacing:.08em;text-transform:uppercase;color:#7f929e}.mc-service .mc-service-top b{color:var(--orange);font-weight:400}
+.mc-icon{width:42px;height:42px;border:1px solid var(--line);display:grid;place-items:center;color:var(--acid);margin:20px 0 16px;background:rgba(216,255,69,.04);transform:translateZ(15px)}
+.mc-service h3{font-family:var(--display);font-size:17px;line-height:1.1;font-weight:500;letter-spacing:-.04em;margin-bottom:6px;transform:translateZ(12px)}
+.mc-service p{font-size:9px;line-height:1.65;color:#8da0ab;margin-bottom:14px;transform:translateZ(8px)}
+.mc-service .mc-from{margin-top:auto;font-family:var(--mono);font-size:6px;text-transform:uppercase;color:#7f929e;transform:translateZ(10px)}.mc-service .mc-from b{display:block;font-family:var(--display);font-size:16px;color:var(--paper);font-weight:400;letter-spacing:-.03em;margin-top:3px}
+.mc-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;background:rgba(216,255,69,.018)}
+.mc-stat{border-left:1px solid var(--line);padding-left:18px}.mc-stat:first-child{border-left:0;padding-left:0}.mc-stat b{font-family:var(--display);font-size:34px;font-weight:500;line-height:1;display:block;letter-spacing:-.05em;color:var(--acid)}.mc-stat b span{color:var(--paper)}.mc-stat > span{font-family:var(--mono);font-size:6px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-top:5px}
+
+.mc-route{background:#090e12;border-top:1px solid var(--line);position:relative;overflow:hidden}
+.mc-route-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:52px;align-items:center}
+.mc-route-copy h2{font-family:var(--display);font-size:clamp(34px,4.6vw,62px);line-height:.98;font-weight:500;letter-spacing:-.06em;text-transform:uppercase;margin:13px 0 18px}.mc-route-copy h2 .mc-acid{color:var(--acid)}
+.mc-route-copy p{font-size:10px;line-height:1.8;color:#8da0ab;max-width:330px}
+.mc-stops{margin-top:24px;border-top:1px solid var(--line)}.mc-stop{display:flex;gap:13px;padding:10px 0;border-bottom:1px solid var(--line);opacity:.45;transition:.4s}.mc-stop.active{opacity:1}.mc-stop .mc-stop-no{font-family:var(--mono);font-size:7px;color:var(--orange);padding-top:2px}.mc-stop h3{font-size:10px;font-weight:600;margin-bottom:2px}.mc-stop p{font-family:var(--mono);font-size:6px;color:#7f929e;line-height:1.5}.mc-stop.active h3{color:var(--acid)}
+.mc-map{position:relative;border:1px solid var(--line);background:#0b151c;min-height:470px;overflow:hidden}
+.mc-map::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(115,229,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(115,229,255,.06) 1px,transparent 1px);background-size:38px 38px}
+.mc-map svg{position:absolute;inset:0;width:100%;height:100%}
+.mc-map .mc-map-label{position:absolute;left:14px;top:12px;font-family:var(--mono);font-size:6px;letter-spacing:.08em;text-transform:uppercase;color:#7f929e;line-height:1.8}.mc-map .mc-map-label b{color:var(--acid);font-weight:400}
+.mc-map .mc-map-foot{position:absolute;left:14px;right:14px;bottom:12px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:5px;letter-spacing:.08em;text-transform:uppercase;color:#6f8592}
+.mc-map-dot{fill:var(--orange);stroke:var(--night);stroke-width:3}.mc-map-dot.active{fill:var(--acid)}
+.mc-map-pulse{animation:mcPulse 2.4s infinite}@keyframes mcPulse{0%,100%{opacity:.2}50%{opacity:.8}}
+
+.mc-calc{background:var(--night2);border-top:1px solid var(--line)}
+.mc-calc-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:58px;align-items:start}
+.mc-calc-copy h2{font-family:var(--display);font-size:clamp(34px,4.5vw,62px);line-height:.98;font-weight:500;letter-spacing:-.06em;text-transform:uppercase;margin:13px 0 18px}.mc-calc-copy h2 .mc-acid{color:var(--acid)}
+.mc-calc-copy p{font-size:10px;line-height:1.8;color:#8da0ab;max-width:340px}
+.mc-calc-facts{margin-top:24px;border-top:1px solid var(--line)}.mc-calc-facts div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:6px;text-transform:uppercase;color:#7f929e}.mc-calc-facts b{color:var(--acid);font-weight:400}
+.mc-panel{border:1px solid rgba(242,239,232,.2);background:linear-gradient(155deg,rgba(21,34,44,.94),rgba(9,15,19,.96));padding:26px;position:relative}
+.mc-panel::before{content:"";position:absolute;top:-1px;left:-1px;width:34px;height:34px;border-top:1px solid var(--orange);border-left:1px solid var(--orange)}
+.mc-field{margin-bottom:18px}.mc-field label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:6px;letter-spacing:.08em;text-transform:uppercase;color:#879ba7;margin-bottom:8px}.mc-field output{color:var(--acid);font-size:8px}
+.mc-chips{display:grid;grid-template-columns:1fr 1fr;gap:5px}.mc-chips button{border:1px solid var(--line);padding:9px;font-family:var(--mono);font-size:7px;text-transform:uppercase;color:#a3b4be;transition:.25s;text-align:left}.mc-chips button.active{background:var(--orange);border-color:var(--orange);color:#07090b;font-weight:500}
+.mc-urg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.mc-urg button{border:1px solid var(--line);padding:9px 4px;text-align:center;font-family:var(--mono);font-size:6px;line-height:1.5;color:#9bafba;transition:.25s}.mc-urg button.active{background:var(--acid);border-color:var(--acid);color:#07090b;font-weight:500}
+input[type=range]{width:100%;-webkit-appearance:none;height:3px;border-radius:3px;background:#273a46;outline:none}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--orange);border:3px solid var(--night2);box-shadow:0 0 0 1px var(--orange);cursor:pointer}input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--orange);border:3px solid var(--night2);cursor:pointer}
+.mc-switch{display:flex;justify-content:space-between;align-items:center;gap:13px;border-top:1px solid var(--line);padding:11px 0;font-family:var(--mono);font-size:6px;text-transform:uppercase;color:#8b9faa}.mc-switch input{appearance:none;width:38px;height:20px;border-radius:20px;background:#2a3d48;position:relative;cursor:pointer;transition:.25s;flex:0 0 auto}.mc-switch input::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:var(--paper);top:3px;left:3px;transition:.25s}.mc-switch input:checked{background:var(--orange)}.mc-switch input:checked::after{left:21px}
+.mc-total{border-top:1px solid var(--acid);margin-top:13px;padding-top:14px;display:flex;justify-content:space-between;align-items:end;gap:12px}.mc-total small{font-family:var(--mono);font-size:6px;text-transform:uppercase;color:#7f929e;display:block;margin-bottom:4px}.mc-total strong{font-family:var(--display);font-size:34px;font-weight:500;line-height:1;color:var(--acid);white-space:nowrap;letter-spacing:-.04em}
+.mc-panel .mc-btn{width:100%;margin-top:14px}.mc-fine{font-family:var(--mono);font-size:6px;line-height:1.6;color:#6f8592;margin-top:8px}
+
+.mc-contact{padding:90px 0 0;background:#06090b;border-top:1px solid var(--line);position:relative;overflow:hidden}
+.mc-contact::before{content:"";position:absolute;right:-150px;top:-250px;width:600px;height:600px;border:1px solid rgba(255,91,46,.16);border-radius:50%}
+.mc-contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:end;padding-bottom:55px;position:relative;z-index:1}
+.mc-contact h2{font-family:var(--display);font-size:clamp(51px,7.3vw,106px);line-height:.9;letter-spacing:-.07em;font-weight:600;text-transform:uppercase}.mc-contact h2 .mc-acid{color:var(--acid)}
+.mc-contact-side p{font-size:10px;line-height:1.8;color:#8da0ab;max-width:330px;margin-bottom:18px}
+.mc-contact-data{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px solid var(--line);padding-top:14px}
+.mc-contact-data div{font-family:var(--mono);font-size:6px;line-height:1.8;text-transform:uppercase;color:#788e9b}.mc-contact-data b{display:block;font-family:var(--sans);font-size:10px;font-weight:500;text-transform:none;color:var(--paper);margin-top:3px}.mc-contact-data a{color:var(--orange);display:inline-block;margin-top:4px}
+.mc-footer{border-top:1px solid var(--line);padding:17px 0;display:flex;justify-content:space-between;gap:14px;font-family:var(--mono);font-size:6px;text-transform:uppercase;letter-spacing:.06em;color:#697d89;flex-wrap:wrap}
+
+.mc-drawer-back{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.72);backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:.4s}.mc-drawer-back.open{opacity:1;visibility:visible}
+.mc-drawer{position:fixed;right:0;top:0;bottom:0;width:min(475px,100%);z-index:201;background:#0d151b;border-left:1px solid rgba(255,91,46,.35);padding:32px;transform:translateX(104%);transition:transform .8s var(--ease);overflow-y:auto}
+.mc-drawer.open{transform:none}
+.mc-drawer-close{position:absolute;right:15px;top:15px;width:34px;height:34px;border:1px solid var(--line);display:grid;place-items:center;font-size:16px;color:var(--paper)}.mc-drawer-close:hover{border-color:var(--orange);color:var(--orange)}
+.mc-drawer .mc-kicker{display:block;margin-bottom:11px}
+.mc-drawer h3{font-family:var(--display);font-size:35px;line-height:.98;font-weight:600;text-transform:uppercase;letter-spacing:-.06em;margin-bottom:9px}.mc-drawer h3 .mc-acid{color:var(--acid)}
+.mc-drawer > p{font-size:9px;line-height:1.7;color:#8da0ab;max-width:320px;margin-bottom:19px}
+.mc-drawer label{display:block;font-family:var(--mono);font-size:6px;letter-spacing:.08em;text-transform:uppercase;color:#7f929e;margin-bottom:5px}
+.mc-drawer input,.mc-drawer select{width:100%;border:1px solid var(--line);background:#081015;padding:11px;font-family:var(--mono);font-size:12px;color:var(--paper);outline:none;margin-bottom:12px;border-radius:0}
+.mc-drawer input:focus,.mc-drawer select:focus{border-color:var(--orange)}
+.mc-error{font-family:var(--mono);font-size:7px;color:#ff8f6d;min-height:15px}.mc-success{display:none;font-family:var(--mono);font-size:8px;line-height:1.7;color:var(--acid);border:1px solid rgba(216,255,69,.25);padding:11px;margin-top:7px}.mc-success.show{display:block}
+.mc-drawer .mc-btn{width:100%;margin-top:4px}.mc-drawer-fine{font-family:var(--mono);font-size:6px;line-height:1.6;color:#667b87;margin-top:8px}
+body.mc-lock{overflow:hidden}
+
+@media(max-width:1100px){.mc-wrap{width:min(100% - 42px,780px)}.mc-menu{display:none}.mc-burger{display:grid}.mc-phone{display:none}.mc-menu.mobile-open{display:flex;position:fixed;left:18px;right:18px;top:106px;background:#0d151b;border:1px solid var(--line);padding:20px;flex-direction:column;gap:15px;z-index:90}.mc-hero-grid,.mc-route-grid,.mc-calc-grid,.mc-contact-grid{grid-template-columns:1fr;gap:32px}.mc-hero{padding-top:130px}.mc-dispatch{max-width:520px}.mc-service-grid{grid-template-columns:1fr 1fr}.mc-stats{grid-template-columns:1fr 1fr;gap:18px}.mc-stat:nth-child(3){border-left:0;padding-left:0}.mc-head{display:block}.mc-head p{margin-top:14px}.mc-contact-grid{padding-bottom:38px}}
+@media(max-width:680px){.mc-wrap{width:calc(100% - 26px)}.mc-statusbar{height:22px}.mc-nav{height:66px}.mc-hero{padding-top:116px}.mc-hero h1{font-size:clamp(39px,11.5vw,60px)}.mc-hero-sub{font-size:10px}.mc-dispatch-main{gap:12px}.mc-timer{width:114px;height:114px}.mc-timer .mc-timer-val b{font-size:25px}.mc-service-grid{grid-template-columns:1fr}.mc-service{min-height:210px}.mc-stats{grid-template-columns:1fr 1fr}.mc-chips,.mc-urg{grid-template-columns:1fr}.mc-panel,.mc-drawer{padding:21px}.mc-total strong{font-size:28px}.mc-contact h2{font-size:clamp(41px,12.5vw,64px)}.mc-contact-data{grid-template-columns:1fr}.mc-footer{flex-direction:column;align-items:start;gap:6px}.mc-cursor,.mc-cursor-dot{display:none!important}.mc-map{min-height:380px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="mc-cursor" id="mcCursor" aria-hidden="true"></div><div class="mc-cursor-dot" id="mcDot" aria-hidden="true"></div>
+<header class="mc-header" id="mcHeader">
+  <div class="mc-statusbar"><div class="mc-status-track"><span><b><i></i>4 мастера свободны</b></span><span>выезд по Москве 30 минут</span><span>ежедневно 8:00–23:00</span><span>оплата после работы</span><span><b><i></i>4 мастера свободны</b></span><span>выезд по Москве 30 минут</span><span>ежедневно 8:00–23:00</span><span>оплата после работы</span></div></div>
+  <div class="mc-wrap mc-nav">
+    <a class="mc-logo" href="#mcTop"><span class="mc-logo-mark">M/Ч</span><span>Мастер<br>на час<small>срочный ремонт · Москва</small></span></a>
+    <nav class="mc-menu" id="mcMenu"><a href="#mcServices">Услуги</a><a href="#mcRoute">Маршрут</a><a href="#mcCalc">Калькулятор</a><a href="#mcContact">Контакты</a></nav>
+    <div class="mc-head-right"><a class="mc-phone" href="tel:+79637744563">+7-963-774-45-63</a><button class="mc-btn" data-mc-drawer data-magnetic>Вызвать мастера</button><button class="mc-burger" id="mcBurger" aria-label="Меню"><i></i></button></div>
+  </div>
+</header>
+
+<main id="mcTop">
+  <section class="mc-hero">
+    <div class="mc-wrap">
+      <div class="mc-hero-grid">
+        <div class="mc-hero-copy">
+          <p class="mc-eyebrow mc-kicker">Диспетчерская · Москва</p>
+          <h1>30 минут<br><span class="mc-out">и всё</span><br><span class="mc-acid">работает.</span></h1>
+          <p class="mc-hero-sub">Электрика, сантехника, мебель и мелкий ремонт. Приезжаем за 30 минут, называем цену до начала работ и даём гарантию 12 месяцев.</p>
+          <div class="mc-actions"><button class="mc-btn" data-mc-drawer data-magnetic>Вызвать сейчас <span>↗</span></button><a class="mc-ghost" href="#mcServices">Смотреть услуги</a></div>
+          <div class="mc-hero-trust"><span>без выходных</span><span>чек и гарантия</span><span>оплата после работы</span></div>
+          <div class="mc-scroll">проверить статус</div>
+        </div>
+        <div class="mc-dispatch" id="mcDispatch" data-tilt data-tilt-max="5" data-tilt-speed="900">
+          <div class="mc-dispatch-top"><span>Диспетчерская / live</span><b>свободен</b></div>
+          <div class="mc-dispatch-main">
+            <div class="mc-timer"><svg width="144" height="144" viewBox="0 0 144 144"><circle cx="72" cy="72" r="62" stroke="#22333e" stroke-width="6" fill="none"/><circle id="mcTimerRing" cx="72" cy="72" r="62" stroke="#ff5b2e" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="389.6" stroke-dashoffset="80" style="filter:drop-shadow(0 0 5px rgba(255,91,46,.6))"/></svg><div class="mc-timer-val"><b id="mcTimer">30</b><span>минут до выезда</span></div></div>
+            <div class="mc-dispatch-info"><h3>Ближайший мастер</h3><p>Алексей · 12 лет опыта. Район Хорошёвский. Выезд свободен.</p></div>
+          </div>
+          <div class="mc-dispatch-row"><div class="mc-avatar">АЛ</div><div><b>Алексей М.</b><span>электрик · сантехник</span></div><span class="mc-rating">4.98 ★</span></div>
+          <div class="mc-dispatch-jobs"><div class="mc-job"><i></i>Вызов<br><b>Замена смесителя</b></div><div class="mc-job"><i></i>В работе<br><b>Розетка на кухне</b></div></div>
+        </div>
+      </div>
+      <div class="mc-marquee" style="margin-left:calc((100vw - 100%)/-2);margin-right:calc((100vw - 100%)/-2)"><div class="mc-marquee-track"><span>электрика</span><span>сантехника</span><span>мебель</span><span>полки и карнизы</span><span>мелкий ремонт</span><span>электрика</span><span>сантехника</span><span>мебель</span><span>полки и карнизы</span><span>мелкий ремонт</span></div></div>
+    </div>
+  </section>
+
+  <section class="mc-services mc-section" id="mcServices">
+    <div class="mc-wrap">
+      <div class="mc-head"><div><p class="mc-kicker mc-reveal">01 / Что чиним</p><h2 class="mc-reveal" style="margin-top:12px">Всё, что <span class="mc-acid">сломалось.</span></h2></div><p class="mc-reveal">Один мастер — один выезд. Не нужно ждать бригаду и объяснять задачу трижды.</p></div>
+      <div class="mc-service-grid">
+        <article class="mc-service" data-tilt data-tilt-max="7" data-tilt-speed="800"><div class="mc-service-top"><span>01</span><b>от 2 400 ₽</b></div><div class="mc-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div><h3>Электрика</h3><p>Розетки, свет, автоматы, поиск короткого замыкания без вскрытия всей стены.</p><div class="mc-from">выезд + работа<b>от 2 400 ₽</b></div></article>
+        <article class="mc-service" data-tilt data-tilt-max="7" data-tilt-speed="800"><div class="mc-service-top"><span>02</span><b>от 2 600 ₽</b></div><div class="mc-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 4v6a4 4 0 0 1-8 0V4M10 14v6M6 20h8M17 6h4v5a3 3 0 0 1-3 3h-1"/></svg></div><h3>Сантехника</h3><p>Течь, засор, смеситель, стиральная машина. Со своим инструментом и прокладками.</p><div class="mc-from">выезд + работа<b>от 2 600 ₽</b></div></article>
+        <article class="mc-service" data-tilt data-tilt-max="7" data-tilt-speed="800"><div class="mc-service-top"><span>03</span><b>от 1 900 ₽</b></div><div class="mc-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div><h3>Мебель и полки</h3><p>Соберём шкаф, повесим телевизор или полку — ровно, в уровень и без сюрпризов.</p><div class="mc-from">выезд + работа<b>от 1 900 ₽</b></div></article>
+        <article class="mc-service" data-tilt data-tilt-max="7" data-tilt-speed="800"><div class="mc-service-top"><span>04</span><b>от 2 200 ₽</b></div><div class="mc-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m14.7 6.3 3 3M3 21l4-1 11-11a2.1 2.1 0 0 0-3-3L4 17l-1 4Z"/></svg></div><h3>Мелкий ремонт</h3><p>Дверь скрипит, плитка отошла, стена треснула? Один визит — и список дел закрыт.</p><div class="mc-from">выезд + работа<b>от 2 200 ₽</b></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="mc-stats"><div class="mc-wrap mc-stats-grid"><div class="mc-stat"><b><span data-mc-count="11">0</span></b><span>лет в Москве</span></div><div class="mc-stat"><b><span data-mc-count="18400">0</span>+</b><span>выездов</span></div><div class="mc-stat"><b><span data-mc-count="28">0</span> мин</b><span>среднее прибытие</span></div><div class="mc-stat"><b><span data-mc-count="98">0</span>%</b><span>задач за визит</span></div></div></section>
+
+  <section class="mc-route mc-section" id="mcRoute">
+    <div class="mc-wrap mc-route-grid">
+      <div class="mc-route-copy">
+        <p class="mc-kicker mc-reveal">02 / Маршрут</p><h2 class="mc-reveal">От заявки<br>до <span class="mc-acid">результата.</span></h2><p class="mc-reveal">Вы видите статус, имя мастера и время прибытия. Никаких «ожидайте в течение дня».</p>
+        <div class="mc-stops mc-reveal"><div class="mc-stop active"><span class="mc-stop-no">01</span><div><h3>Заявка принята</h3><p>диспетчер · 40 секунд</p></div></div><div class="mc-stop"><span class="mc-stop-no">02</span><div><h3>Мастер в пути</h3><p>30 минут · GPS-статус</p></div></div><div class="mc-stop"><span class="mc-stop-no">03</span><div><h3>Работа и гарантия</h3><p>чек · 12 месяцев</p></div></div></div>
+      </div>
+      <div class="mc-map mc-reveal" id="mcMap">
+        <div class="mc-map-label">МОСКВА / СЕКТОР 03<br><b>МАРШРУТ #482</b></div>
+        <svg viewBox="0 0 760 520" xmlns="http://www.w3.org/2000/svg" aria-label="Маршрут мастера">
+          <path d="M0 90h760M0 210h760M0 330h760M0 450h760M120 0v520M260 0v520M400 0v520M540 0v520M680 0v520" stroke="#17313f" stroke-width="1"/>
+          <path id="mcRouteLine" d="M90 420C160 350 200 380 260 300S380 240 430 180s100-40 150-90" stroke="#ff5b2e" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="1000" stroke-dashoffset="1000"/>
+          <path d="M90 420C160 350 200 380 260 300S380 240 430 180s100-40 150-90" stroke="#ff5b2e" stroke-width="8" fill="none" opacity=".08"/>
+          <circle class="mc-map-dot" cx="90" cy="420" r="7"/><circle class="mc-map-dot" cx="260" cy="300" r="7"/><circle class="mc-map-dot" cx="430" cy="180" r="7"/><circle class="mc-map-dot" cx="580" cy="90" r="9"/>
+          <circle class="mc-map-pulse" cx="580" cy="90" r="26" fill="none" stroke="#d8ff45" stroke-width="1"/>
+          <text x="60" y="452" font-family="IBM Plex Mono" font-size="9" fill="#7f929e">СТАРТ</text><text x="550" y="65" font-family="IBM Plex Mono" font-size="9" fill="#d8ff45">ВЫ У ЦЕЛИ</text>
+          <circle cx="580" cy="90" r="4" fill="#07090b"/>
+        </svg>
+        <div class="mc-map-foot"><span>37.58° N / 55.74° E</span><span>ETA 28:14</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mc-calc mc-section" id="mcCalc">
+    <div class="mc-wrap mc-calc-grid">
+      <div class="mc-calc-copy"><p class="mc-kicker mc-reveal">03 / Калькулятор</p><h2 class="mc-reveal">Честная цена<br><span class="mc-acid">до выезда.</span></h2><p class="mc-reveal">Выберите задачу и срочность. Диапазон, в который мастер обязан уложиться — без «доплаты за сложность» на месте.</p><div class="mc-calc-facts mc-reveal"><div><span>Выезд</span><b>1 500 ₽ включён</b></div><div><span>Оплата</span><b>после работы</b></div><div><span>Гарантия</span><b>12 месяцев</b></div></div></div>
+      <div class="mc-panel mc-reveal">
+        <div class="mc-field"><label>Что случилось?</label><div class="mc-chips" id="mcJobs"><button class="active" data-rate="2400">Электрика</button><button data-rate="2600">Сантехника</button><button data-rate="1900">Мебель</button><button data-rate="2200">Мелкий ремонт</button></div></div>
+        <div class="mc-field"><label>Срочность</label><div class="mc-urg" id="mcUrg"><button data-mult="1">Сегодня<br>+0%</button><button class="active" data-mult="1.25">2 часа<br>+25%</button><button data-mult="1.6">30 минут<br>+60%</button></div></div>
+        <div class="mc-field"><label for="mcHours">Часов работы <output id="mcHoursOut">1 ч</output></label><input id="mcHours" type="range" min="1" max="6" value="1"></div>
+        <label class="mc-switch"><span>Нужны расходники <small style="display:block;color:#6f8592">+ 2 500 ₽</small></span><input type="checkbox" id="mcParts"></label>
+        <div class="mc-total"><div><small>Ориентировочно</small><span id="mcBreakdown" style="font-family:var(--mono);font-size:6px;color:#7f929e">1 ч × 2 400 ₽</span></div><strong><span id="mcPrice">0</span> ₽</strong></div>
+        <button class="mc-btn" data-mc-drawer>Зафиксировать вызов</button><p class="mc-fine">Итоговая цена подтверждается мастером после осмотра. Расчёт не является офертой.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mc-contact" id="mcContact">
+    <div class="mc-wrap">
+      <div class="mc-contact-grid"><h2 class="mc-reveal">Проблема?<br><span class="mc-acid">Решим.</span></h2><div class="mc-contact-side mc-reveal"><p>Один звонок — и мастер уже едет. Работаем ежедневно с 8:00 до 23:00, заявки принимаем круглосуточно.</p><div class="mc-contact-data"><div>Москва<b>выезд по городу</b><a href="https://2gis.ru/moscow/firm/70000001020265505" target="_blank" rel="noopener">Карточка в 2ГИС ↗</a></div><div>Связаться<b><a href="tel:+79637744563">+7-963-774-45-63</a></b>ежедневно 8:00–23:00</div></div></div></div>
+      <div class="mc-footer"><span>© <span id="mcYear">2026</span> Мастер на час</span><span>Москва · срочный ремонт</span><a href="#mcTop">Наверх ↑</a></div>
+    </div>
+  </section>
+</main>
+
+<aside class="mc-drawer" id="mcDrawer" role="dialog" aria-modal="true" aria-labelledby="mcDrawerTitle" aria-hidden="true">
+  <button class="mc-drawer-close" id="mcDrawerClose" aria-label="Закрыть">×</button>
+  <span class="mc-kicker">Вызов мастера</span>
+  <h3 id="mcDrawerTitle">Кто приедет<br><span class="mc-acid">и когда?</span></h3>
+  <p>Оставьте номер — диспетчер перезвонит за 2 минуты, уточнит адрес и назовёт точное время.</p>
+  <form id="mcLead" novalidate>
+    <label for="mcName">Имя</label><input id="mcName" type="text" placeholder="Как к вам обращаться">
+    <label for="mcPhone">Телефон</label><input id="mcPhone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required>
+    <label for="mcJobSelect">Что нужно</label><select id="mcJobSelect"><option>Электрика</option><option>Сантехника</option><option>Мебель и полки</option><option>Мелкий ремонт</option><option>Другое</option></select>
+    <div class="mc-error" id="mcError"></div>
+    <button class="mc-btn" type="submit">Вызвать мастера <span>↗</span></button>
+    <div class="mc-success" id="mcSuccess">Принято! Диспетчер свяжется в течение 2 минут.</div>
+    <p class="mc-drawer-fine">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+  </form>
+</aside>
+<div class="mc-drawer-back" id="mcDrawerBack"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+<script>
+(() => {
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(pointer: fine)").matches;
+  const hasGsap = typeof window.gsap !== "undefined";
+  if (hasGsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+  /* cursor */
+  if (fine) {
+    const cur = $("#mcCursor"), dot = $("#mcDot");
+    let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
+    addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; });
+    const loop = () => { cx += (mx - cx) * .18; cy += (my - cy) * .18; cur.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`; dot.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`; requestAnimationFrame(loop); }; loop();
+    $$("a,button,.mc-service,.mc-dispatch").forEach(el => { el.addEventListener("pointerenter", () => document.body.classList.add("mc-hover")); el.addEventListener("pointerleave", () => document.body.classList.remove("mc-hover")); });
+  }
+
+  /* header + menu */
+  const header = $("#mcHeader"); addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 20), { passive: true });
+  const burger = $("#mcBurger"), menu = $("#mcMenu");
+  burger.addEventListener("click", () => menu.classList.toggle("mobile-open"));
+  $$("#mcMenu a").forEach(a => a.addEventListener("click", () => menu.classList.remove("mobile-open")));
+
+  /* magnetic */
+  if (hasGsap && fine) {
+    $$("[data-magnetic]").forEach(btn => {
+      btn.addEventListener("pointermove", e => { const r = btn.getBoundingClientRect(); gsap.to(btn, { x: (e.clientX - r.left - r.width / 2) * .2, y: (e.clientY - r.top - r.height / 2) * .28, duration: .4, ease: "power3.out" }); });
+      btn.addEventListener("pointerleave", () => gsap.to(btn, { x: 0, y: 0, duration: .8, ease: "elastic.out(1,.35)" }));
+    });
+  }
+
+  /* hero intro + live timer */
+  if (hasGsap) {
+    gsap.from(".mc-hero h1, .mc-eyebrow, .mc-hero-sub, .mc-actions, .mc-hero-trust", { y: 28, opacity: 0, duration: .9, stagger: .08, ease: "power4.out" });
+    gsap.from(".mc-dispatch", { x: 40, opacity: 0, duration: 1.1, ease: "power4.out", delay: .2 });
+    gsap.fromTo("#mcTimerRing", { strokeDashoffset: 389.6 }, { strokeDashoffset: 80, duration: 1.7, ease: "power3.out", delay: .4 });
+    gsap.to(".mc-hero h1", { yPercent: -4, scrollTrigger: { trigger: ".mc-hero", start: "top top", end: "bottom top", scrub: 1 } });
+    gsap.from(".mc-services .mc-reveal", { y: 28, opacity: 0, duration: .85, stagger: .06, ease: "power3.out", scrollTrigger: { trigger: ".mc-services", start: "top 78%", once: true } });
+    $$(".mc-route .mc-reveal, .mc-calc .mc-reveal, .mc-contact .mc-reveal").forEach(el => gsap.from(el, { y: 30, opacity: 0, duration: .9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 87%", once: true } }));
+    gsap.to("#mcRouteLine", { strokeDashoffset: 0, duration: 2.2, ease: "power3.inOut", scrollTrigger: { trigger: "#mcRoute", start: "top 64%", end: "bottom 55%", scrub: 1 } });
+    $$(".mc-stop").forEach((stop, i) => {
+      ScrollTrigger.create({ trigger: stop, start: "top 72%", end: "bottom 50%", onEnter: () => activateStop(i), onEnterBack: () => activateStop(i) });
+    });
+  }
+  const activateStop = i => { $$(".mc-stop").forEach((s, j) => s.classList.toggle("active", j <= i)); const dots = $$(".mc-map-dot"); dots.forEach((d, j) => d.classList.toggle("active", j <= i + 1)); };
+  let timer = 30; const timerEl = $("#mcTimer");
+  setInterval(() => { if (!timerEl) return; timer = timer <= 1 ? 30 : timer - 1; timerEl.textContent = String(timer).padStart(2, "0"); }, 60000);
+
+  /* counters */
+  const count = el => { const n = +el.dataset.mcCount, s = { v: 0 }; if (hasGsap && !reduce) gsap.to(s, { v: n, duration: 1.5, ease: "power3.out", onUpdate: () => el.textContent = Math.round(s.v).toLocaleString("ru-RU") }); else el.textContent = n.toLocaleString("ru-RU"); };
+  $$("[data-mc-count]").forEach(el => { if (hasGsap && window.ScrollTrigger) ScrollTrigger.create({ trigger: el, start: "top 93%", once: true, onEnter: () => count(el) }); else count(el); });
+
+  if (window.VanillaTilt) VanillaTilt.init($$(".mc-service, .mc-dispatch"), { max: 6, speed: 800, glare: false, scale: 1.005, gyroscope: false });
+
+  /* calculator */
+  const hours = $("#mcHours"), hoursOut = $("#mcHoursOut"), parts = $("#mcParts");
+  const price = $("#mcPrice"), breakdown = $("#mcBreakdown");
+  let rate = 2400, mult = 1.25, current = 0;
+  const fmt = n => Math.round(n).toLocaleString("ru-RU");
+  const setPrice = total => { if (hasGsap && !reduce) { const s = { v: current }; gsap.to(s, { v: total, duration: .6, ease: "power3.out", onUpdate: () => price.textContent = fmt(s.v) }); current = total; } else { price.textContent = fmt(total); current = total; } };
+  const calc = () => { const h = +hours.value, p = parts.checked ? 2500 : 0; hoursOut.textContent = h + " ч"; breakdown.textContent = `${h} ч × ${fmt(rate * mult)} ₽${p ? " + расходники" : ""}`; setPrice(1500 + rate * h * mult + p); };
+  $("#mcJobs").addEventListener("click", e => { const b = e.target.closest("button[data-rate]"); if (!b) return; $$("#mcJobs button").forEach(x => x.classList.remove("active")); b.classList.add("active"); rate = +b.dataset.rate; calc(); });
+  $("#mcUrg").addEventListener("click", e => { const b = e.target.closest("button[data-mult]"); if (!b) return; $$("#mcUrg button").forEach(x => x.classList.remove("active")); b.classList.add("active"); mult = +b.dataset.mult; calc(); });
+  [hours, parts].forEach(el => el.addEventListener("input", calc)); calc();
+
+  /* drawer */
+  const drawer = $("#mcDrawer"), back = $("#mcDrawerBack"), phone = $("#mcPhone"), error = $("#mcError"), form = $("#mcLead"), success = $("#mcSuccess");
+  const open = () => { drawer.classList.add("open"); back.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); document.body.classList.add("mc-lock"); setTimeout(() => phone.focus(), 500); };
+  const close = () => { drawer.classList.remove("open"); back.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); document.body.classList.remove("mc-lock"); };
+  $$("[data-mc-drawer]").forEach(b => b.addEventListener("click", open));
+  $("#mcDrawerClose").addEventListener("click", close); back.addEventListener("click", close);
+  addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  phone.addEventListener("input", () => { let d = phone.value.replace(/\D/g, ""); if (!d) { phone.value = ""; return; } if (d[0] === "8") d = "7" + d.slice(1); if (d[0] !== "7") d = "7" + d; d = d.slice(0, 11); let o = "+7"; if (d.length > 1) o += " (" + d.slice(1, 4); if (d.length >= 4) o += ") " + d.slice(4, 7); if (d.length >= 7) o += "-" + d.slice(7, 9); if (d.length >= 9) o += "-" + d.slice(9, 11); phone.value = o; });
+  form.addEventListener("submit", e => { e.preventDefault(); if (phone.value.replace(/\D/g, "").length !== 11) { error.textContent = "Введите номер полностью."; phone.focus(); return; } error.textContent = ""; form.querySelector("button[type=submit]").style.display = "none"; success.classList.add("show"); });
+  $("#mcYear").textContent = new Date().getFullYear();
+  addEventListener("load", () => { if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 250); });
+})();
+</script>
+</body>
+</html>
