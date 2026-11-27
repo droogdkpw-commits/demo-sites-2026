@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>СВФ Группа — проектирование и строительство архитектурных объектов</title>
+<meta name="description" content="СВФ Группа — проектно-строительная компания. Архитектура, реконструкция и строительство объектов в Москве. Полный цикл с 2008 года.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--emerald:#0c2b24;--emerald2:#143b31;--ivory:#f3eee2;--ivory2:#e8dfce;--gold:#b49461;--sage:#96a996;--line:rgba(12,43,36,.18);--serif:"Lora",Georgia,serif;--sans:"Jost",sans-serif;--ease:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--emerald);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.26;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.75' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}svg{display:block;max-width:100%}::selection{background:var(--gold);color:var(--emerald)}
+.wrap{width:min(1260px,calc(100% - 84px));margin:0 auto;position:relative;z-index:1}
+.eyebrow{font-family:var(--sans);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.reveal{opacity:0;transform:translateY(30px);transition:.95s var(--ease)}.reveal.in{opacity:1;transform:none}.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
+header.scrolled{background:rgba(243,238,226,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:11px}.logo-mark{width:42px;height:42px;border:1px solid var(--emerald);position:relative;display:grid;place-items:center;font-family:var(--serif);font-size:12px;letter-spacing:.04em}.logo-mark::after{content:"";position:absolute;inset:4px;border:1px solid var(--gold)}
+.logo-text{font-family:var(--serif);font-size:19px;line-height:1.05;font-weight:500}.logo-text small{display:block;font-family:var(--sans);font-size:6px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:3px;font-weight:400}
+.menu{display:flex;gap:28px;font-size:11px;letter-spacing:.04em;color:#38564d}.menu a{position:relative}.menu a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:1px;background:var(--gold);transition:.25s}.menu a:hover::after{width:100%}
+.head-right{display:flex;align-items:center;gap:18px}.head-phone{font-size:12px;letter-spacing:.02em;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:1px solid var(--emerald);font-size:9px;letter-spacing:.16em;text-transform:uppercase;transition:.3s;background:transparent;font-weight:500}
+.btn:hover{background:var(--emerald);color:var(--ivory)}.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--emerald)}.btn.gold:hover{background:var(--emerald);border-color:var(--emerald);color:var(--ivory)}
+.mnav{display:none;width:42px;height:42px;border:1px solid var(--line);place-items:center}.mnav b{width:17px;height:1px;background:var(--emerald);position:relative}.mnav b::before,.mnav b::after{content:"";position:absolute;left:0;width:17px;height:1px;background:var(--emerald)}.mnav b::before{top:-5px}.mnav b::after{top:5px}
+
+.hero{padding:140px 0 0;position:relative;text-align:center;overflow:hidden}
+.hero .side-left,.hero .side-right{position:absolute;top:180px;writing-mode:vertical-rl;font-family:var(--sans);font-size:7px;letter-spacing:.24em;text-transform:uppercase;color:#7e8f85}.hero .side-left{left:18px}.hero .side-right{right:18px;transform:rotate(180deg)}
+.hero-arch{position:absolute;left:50%;top:90px;transform:translateX(-50%);width:min(820px,74vw);height:min(760px,72vw);border:1px solid rgba(180,148,97,.35);border-radius:420px 420px 0 0;pointer-events:none}
+.hero-arch::before{content:"";position:absolute;inset:18px;border:1px solid rgba(12,43,36,.08);border-radius:402px 402px 0 0}
+.hero h1{font-family:var(--serif);font-size:clamp(56px,7.8vw,110px);line-height:.92;font-weight:400;letter-spacing:-.04em;max-width:980px;margin:28px auto 0;position:relative;z-index:2}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:13px;line-height:1.9;color:#536e63;max-width:460px;margin:28px auto 0;position:relative;z-index:2}
+.hero-actions{display:flex;gap:12px;justify-content:center;margin-top:30px;position:relative;z-index:2;flex-wrap:wrap}
+.hero-art{position:relative;z-index:1;margin:40px auto -2px;width:min(900px,90vw)}
+.hero-art svg{width:100%;height:auto}
+.hero-bottom{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:0;position:relative;z-index:2;text-align:left}
+.hero-bottom div{padding:20px 20px 20px 0;border-right:1px solid var(--line)}.hero-bottom div:last-child{border-right:0}.hero-bottom b{font-family:var(--serif);font-size:33px;font-weight:500;line-height:1;display:block}.hero-bottom b span{color:var(--gold)}.hero-bottom small{font-size:7px;letter-spacing:.15em;text-transform:uppercase;color:#6c7f75;display:block;margin-top:6px}
+
+.band{background:var(--emerald);color:var(--ivory);padding:13px 0;overflow:hidden}.band-track{display:flex;width:max-content;gap:34px;animation:run 32s linear infinite;font-family:var(--serif);font-size:16px;font-style:italic;white-space:nowrap;color:#d8ccb8}.band-track i{color:var(--gold);font-style:normal;font-size:8px;align-self:center}@keyframes run{to{transform:translateX(-50%)}}
+
+.section{padding:115px 0}
+.head{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;margin-bottom:48px;align-items:end}
+.head h2{font-family:var(--serif);font-size:clamp(40px,5vw,70px);font-weight:400;line-height:.98;letter-spacing:-.04em}.head h2 em{font-style:italic;color:var(--gold)}
+.head p{max-width:480px;justify-self:end;font-size:12px;line-height:1.9;color:#5a7167;border-left:1px solid var(--gold);padding-left:20px}
+.about{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.about-visual{border:1px solid var(--line);padding:18px;background:var(--ivory2);position:relative}
+.about-visual::before{content:"";position:absolute;inset:7px;border:1px solid rgba(12,43,36,.08);pointer-events:none}
+.about-visual svg{width:100%;height:auto}
+.about-copy p{font-size:13px;line-height:1.9;color:#4e675d;margin-bottom:18px}
+.about-copy .quote{font-family:var(--serif);font-style:italic;font-size:23px;line-height:1.5;color:var(--emerald);border-top:1px solid var(--line);padding-top:18px;margin-top:24px}
+.about-copy .sign{margin-top:14px;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+
+.services{background:var(--emerald);color:var(--ivory);padding:110px 0}
+.services .eyebrow{color:var(--gold)}.services .head p{color:#aab8af}
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid rgba(243,238,226,.22)}
+.svc{padding:30px 30px 34px 0;border-bottom:1px solid rgba(243,238,226,.18);display:grid;grid-template-columns:48px 1fr;gap:18px;transition:.25s}.svc:nth-child(odd){border-right:1px solid rgba(243,238,226,.18);padding-right:34px}.svc:nth-child(even){padding-left:34px}
+.svc:hover{background:rgba(180,148,97,.08)}
+.svc .n{font-family:var(--serif);font-size:18px;color:var(--gold)}
+.svc h3{font-family:var(--serif);font-size:26px;font-weight:400;line-height:1.15;margin-bottom:7px}
+.svc p{font-size:11px;line-height:1.75;color:#aab8af;max-width:350px}
+
+.projects{padding:110px 0}
+.proj-list{border-top:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:60px 1.4fr .7fr .6fr .5fr;gap:20px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);transition:.25s}
+.prow:hover{background:var(--ivory2);padding-left:12px}.prow .n{font-family:var(--serif);font-size:14px;color:var(--gold)}
+.prow h3{font-family:var(--serif);font-size:25px;font-weight:400;line-height:1.1}.prow span{font-size:10px;color:#6e8076}.prow .go{font-size:15px;text-align:right;color:var(--gold)}
+.proj-note{margin-top:18px;font-size:9px;letter-spacing:.08em;color:#7b8c82;text-align:right}
+
+.ba-section{padding:110px 0;background:var(--ivory2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ba-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:60px;align-items:center}
+.ba h2{font-family:var(--serif);font-size:clamp(40px,4.8vw,68px);line-height:1;letter-spacing:-.04em;margin:12px 0 18px}.ba h2 em{font-style:italic;color:var(--gold)}
+.ba p{font-size:12px;line-height:1.9;color:#5a7167;max-width:340px}
+.ba .spec{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;margin-top:24px;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#7b8c82}
+.ba{position:relative;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--emerald);--pos:56%;background:#aeb8ad;box-shadow:12px 14px 0 rgba(12,43,36,.09)}
+.ba-layer{position:absolute;inset:0}.ba-layer svg{width:100%;height:100%}.ba-after{clip-path:inset(0 0 0 var(--pos))}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:1px;background:var(--gold);z-index:3;pointer-events:none;box-shadow:0 0 14px rgba(180,148,97,.5)}
+.ba-knob{position:absolute;left:var(--pos);top:50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:var(--ivory);border:1px solid var(--gold);display:grid;place-items:center;z-index:4;pointer-events:none;color:var(--emerald);font-family:var(--serif);font-size:14px}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:6}
+.ba-tag{position:absolute;top:14px;z-index:3;font-size:8px;letter-spacing:.14em;text-transform:uppercase;background:rgba(243,238,226,.9);padding:5px 8px;border:1px solid var(--line)}.ba-tag.before{left:14px}.ba-tag.after{right:14px;background:var(--gold);border-color:var(--gold)}
+
+.calc{padding:110px 0}
+.calc-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.calc-copy h2{font-family:var(--serif);font-size:clamp(40px,4.8vw,68px);line-height:.98;letter-spacing:-.04em;margin:12px 0 18px}.calc-copy h2 em{font-style:italic;color:var(--gold)}
+.calc-copy p{font-size:12px;line-height:1.9;color:#5a7167;max-width:370px}
+.calc-facts{margin-top:26px;border-top:1px solid var(--line)}.calc-facts div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:9px;letter-spacing:.04em;color:#6b7d73}.calc-facts b{color:var(--emerald);font-weight:500}
+.panel{border:1px solid var(--line);background:var(--ivory2);padding:32px;position:relative}
+.panel::before{content:"";position:absolute;inset:7px;border:1px solid rgba(12,43,36,.07);pointer-events:none}
+.field{margin-bottom:22px;position:relative;z-index:1}.field label{display:flex;justify-content:space-between;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:#6c7f75;margin-bottom:10px}.field output{font-family:var(--serif);font-size:18px;color:var(--gold);letter-spacing:0;text-transform:none}
+input[type=range]{width:100%;-webkit-appearance:none;height:2px;background:#c7beac;outline:none}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--gold);border:4px solid var(--ivory2);box-shadow:0 0 0 1px var(--gold);cursor:grab}input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--gold);border:4px solid var(--ivory2);cursor:grab}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.seg label{border:1px solid var(--line);padding:11px 4px;text-align:center;font-size:9px;cursor:pointer;color:#6b7d73;background:rgba(243,238,226,.4)}.seg input{display:none}.seg label:has(input:checked){background:var(--emerald);color:var(--ivory);border-color:var(--emerald)}
+.switch{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:14px 0;font-size:10px;color:#5a7167;gap:12px}.switch input{appearance:none;width:42px;height:22px;border-radius:20px;background:#c9c0ae;position:relative;cursor:pointer;transition:.25s;flex:0 0 auto}.switch input::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:var(--ivory);top:3px;left:3px;transition:.25s}.switch input:checked{background:var(--emerald)}.switch input:checked::after{left:23px}
+.total{border-top:1px solid var(--emerald);margin-top:14px;padding-top:16px;display:flex;justify-content:space-between;align-items:end;gap:14px}.total small{font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:#6c7f75;display:block;margin-bottom:4px}.total strong{font-family:var(--serif);font-size:36px;font-weight:500;line-height:1;color:var(--emerald);white-space:nowrap}
+.panel .btn{width:100%;margin-top:16px}.fine{font-size:7px;line-height:1.6;color:#7a8a80;margin-top:8px}
+
+.quote{padding:120px 0;text-align:center;border-top:1px solid var(--line)}
+.quote blockquote{font-family:var(--serif);font-size:clamp(30px,3.7vw,52px);line-height:1.25;max-width:900px;margin:0 auto;font-weight:400;font-style:italic}
+.quote blockquote .gold{color:var(--gold)}
+.quote p{margin-top:24px;font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:#7b8c82}
+
+footer{background:var(--emerald);color:var(--ivory);padding:56px 0 22px}
+.foot{display:grid;grid-template-columns:1.4fr .8fr .9fr;gap:36px;padding-bottom:32px;border-bottom:1px solid rgba(243,238,226,.18)}
+.foot .logo-text{color:var(--ivory)}.foot .logo-text small{color:var(--gold)}.foot .logo-mark{border-color:var(--gold);color:var(--gold)}.foot .logo-mark::after{border-color:rgba(243,238,226,.3)}
+.foot p{font-size:10px;line-height:1.8;color:#a0b0a7;max-width:330px;margin-top:11px}
+.foot h4{font-size:7px;letter-spacing:.18em;text-transform:uppercase;color:#6e8478;margin-bottom:11px}.foot a{display:block;font-size:11px;line-height:1.9;color:#d1c7b8}.foot a:hover{color:var(--gold)}
+.foot-bottom{display:flex;justify-content:space-between;gap:12px;padding-top:16px;font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:#6e8478;flex-wrap:wrap}
+
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;visibility:hidden;opacity:0;transition:.3s}.modal.open{visibility:visible;opacity:1}
+.modal-back{position:absolute;inset:0;background:rgba(7,24,20,.72);backdrop-filter:blur(9px)}
+.modal-card{position:relative;width:min(450px,100%);background:var(--ivory);border:1px solid var(--gold);padding:36px;box-shadow:0 30px 80px rgba(7,24,20,.3)}
+.modal-close{position:absolute;right:12px;top:12px;width:32px;height:32px;border:1px solid var(--line);display:grid;place-items:center;font-size:18px}
+.modal-card h3{font-family:var(--serif);font-size:32px;font-weight:400;line-height:1.05;margin:9px 0 10px}.modal-card h3 em{color:var(--gold);font-style:italic}
+.modal-card p{font-size:10px;line-height:1.7;color:#5a7167;margin-bottom:18px}
+.modal-card input{width:100%;border:0;border-bottom:1px solid var(--emerald);background:none;padding:13px 0;font-size:17px;outline:none;margin-bottom:5px}
+.form-error{font-size:9px;color:#a84c35;min-height:15px}.form-success{display:none;font-size:10px;color:#315f47;margin-top:9px}.form-success.show{display:block}
+.modal-card .btn{width:100%;margin-top:8px}.modal-card .fine{font-size:7px}
+
+@media(max-width:1000px){.wrap{width:min(100% - 38px,760px)}.menu{display:none}.mnav{display:grid}.head-phone{display:none}.hero-arch{width:90vw;height:88vw;top:100px}.hero .side-left,.hero .side-right{display:none}.head,.about,.ba-grid,.calc-grid{grid-template-columns:1fr;gap:32px}.head p{justify-self:start}.hero-bottom{grid-template-columns:1fr 1fr}.hero-bottom div:nth-child(2){border-right:0}.svc-grid{grid-template-columns:1fr}.svc:nth-child(odd){border-right:0;padding-right:0}.svc:nth-child(even){padding-left:0}.prow{grid-template-columns:36px 1.4fr .8fr;gap:10px}.prow span:nth-of-type(2),.prow .go{display:none}.foot{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.wrap{width:calc(100% - 28px)}.hero{padding-top:125px}.hero h1{font-size:clamp(46px,12vw,72px)}.hero-bottom{grid-template-columns:1fr 1fr}.seg{grid-template-columns:1fr}.foot{grid-template-columns:1fr}.panel,.modal-card{padding:22px}.total strong{font-size:30px}.hero-art{margin-top:24px}.prow h3{font-size:19px}}
+</style>
+</head>
+<body>
+<header id="header">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark">СВФ</span><span class="logo-text">СВФ Группа<small>проектирование · строительство</small></span></a>
+    <nav class="menu" id="menu"><a href="#about">О группе</a><a href="#services">Услуги</a><a href="#projects">Объекты</a><a href="#calc">Смета</a><a href="#contacts">Контакты</a></nav>
+    <div class="head-right"><a class="head-phone" href="tel:+74955405028">+7 (495) 540-50-28</a><button class="btn" data-open-modal>Обсудить проект</button><button class="mnav" id="mnav" aria-label="Меню"><b></b></button></div>
+  </div>
+</header>
+<main id="top">
+  <section class="hero wrap">
+    <span class="side-left">Москва · проектно-строительная группа · с 2008</span><span class="side-right">архитектура · реконструкция · строительство</span>
+    <div class="hero-arch"></div>
+    <p class="eyebrow reveal">Архитектура, которая остаётся</p>
+    <h1 class="reveal d1">Строим<br>смысл,<br><em>а не метры.</em></h1>
+    <p class="hero-sub reveal d2">Проектируем и строим объекты, в которых архитектура, конструкция и жизнь сходятся в одной точке. Полный цикл — от концепции до ключей.</p>
+    <div class="hero-actions reveal d3"><button class="btn gold" data-open-modal>Обсудить объект</button><a class="btn" href="#projects">Смотреть портфолио</a></div>
+    <div class="hero-art reveal d3" data-parallax=".025">
+      <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" aria-label="Архитектурная перспектива">
+        <defs><linearGradient id="svfsky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f3eee2"/><stop offset="1" stop-color="#dcd1bc"/></linearGradient><linearGradient id="svfglass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7f978a"/><stop offset="1" stop-color="#3f5f52"/></linearGradient></defs>
+        <rect width="900" height="300" fill="url(#svfsky)"/>
+        <path d="M80 260V110h180v150M260 260V70h200v190M460 260V140h180v120M640 260V90h170v170" fill="#e8dfce" stroke="#9aa79a"/>
+        <path d="M100 130h140v50H100zM280 90h160v70H280zM480 160h140v45H480zM660 110h130v55H660z" fill="url(#svfglass)" opacity=".75"/>
+        <path d="M80 260h750" stroke="#0c2b24"/>
+        <path d="M300 70v190M350 70v190M400 70v190" stroke="#c1b6a1"/>
+        <path d="M700 90v170M740 90v170" stroke="#c1b6a1"/>
+        <circle cx="790" cy="55" r="26" fill="#b49461" opacity=".5"/>
+        <path d="M60 280h800" stroke="#b49461" stroke-width="1"/>
+        <text x="80" y="296" font-family="Jost" font-size="8" letter-spacing="3" fill="#6c7f75">СВФ / АРХИТЕКТУРНАЯ ПЕРСПЕКТИВА</text>
+      </svg>
+    </div>
+    <div class="hero-bottom reveal"><div><b><span data-count="18">0</span></b><small>лет проектируем и строим</small></div><div><b><span data-count="64">0</span></b><small>реализованных объекта</small></div><div><b><span data-count="210">0</span> тыс. м²</b><small>общая площадь</small></div><div><b><span data-count="100">0</span>%</b><small>объектов сдано в срок</small></div></div>
+  </section>
+  <div class="band"><div class="band-track"><span>архитектура</span><i>✦</i><span>реконструкция</span><i>✦</i><span>строительство</span><i>✦</i><span>интерьеры</span><i>✦</i><span>авторский надзор</span><i>✦</i><span>архитектура</span><i>✦</i><span>реконструкция</span><i>✦</i><span>строительство</span><i>✦</i><span>интерьеры</span></div></div>
+
+  <section class="wrap section" id="about">
+    <div class="head reveal"><div><p class="eyebrow">01 / О группе</p><h2>Архитектура<br>как <em>система.</em></h2></div><p>СВФ Группа — это архитекторы, конструкторы и строители в одной команде. Мы не делим ответственность на части.</p></div>
+    <div class="about">
+      <div class="about-visual reveal" data-tilt><svg viewBox="0 0 620 540" xmlns="http://www.w3.org/2000/svg" aria-label="Архитектурный разрез"><rect width="620" height="540" fill="#e8dfce"/><path d="M60 470V180h500v290" fill="#f3eee2" stroke="#0c2b24"/><path d="M60 180 310 60l250 120" fill="none" stroke="#0c2b24"/><path d="M120 470V260h130v210M340 470V220h160v250" fill="#dcd1bc" stroke="#8d9b90"/><path d="M120 260h130M340 220h160M60 330h500M60 400h500" stroke="#c1b6a1"/><circle cx="310" cy="160" r="38" fill="#b49461" opacity=".35"/><path d="M310 60v420" stroke="#b49461" stroke-dasharray="4 6"/><rect x="180" y="380" width="70" height="90" fill="#0c2b24"/><rect x="420" y="300" width="40" height="60" fill="#b49461"/><text x="60" y="515" font-family="Lora" font-size="22" fill="#0c2b24" font-style="italic">разрез / свет / пропорция</text></svg></div>
+      <div class="about-copy reveal d1"><p>Мы начинали с реставрации и реконструкции — и до сих пор считаем, что новый объект должен уважать контекст. Поэтому в каждом проекте есть слои: история места, конструкция и сценарий жизни.</p><p>Работаем с частными резиденциями, офисами и общественными пространствами. Берём объект целиком или подключаемся как архитектурный партнёр.</p><div class="quote">«Хорошая архитектура не украшает место. Она объясняет его».</div><div class="sign">Александр С. · основатель СВФ Группа</div></div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap"><div class="head reveal"><div><p class="eyebrow">02 / Услуги</p><h2>Полный<br>цикл.</h2></div><p>От первого эскиза до эксплуатации. Ведём проект одной командой, без потери смысла между этапами.</p></div>
+      <div class="svc-grid">
+        <div class="svc reveal"><span class="n">01</span><div><h3>Архитектурное проектирование</h3><p>Концепция, стадия П, рабочая документация, авторский надзор. Архитектура, конструктив и инженерия в одном проекте.</p></div></div>
+        <div class="svc reveal"><span class="n">02</span><div><h3>Реконструкция</h3><p>Работа с существующими зданиями: усиление, перепланировка, замена фасадов и инженерии с сохранением характера.</p></div></div>
+        <div class="svc reveal"><span class="n">03</span><div><h3>Строительство</h3><p>Генподряд, технический заказчик, управление подрядчиками. Фиксированный бюджет и прозрачный график.</p></div></div>
+        <div class="svc reveal"><span class="n">04</span><div><h3>Интерьеры</h3><p>Общественные и частные интерьеры: от планировочного решения до комплектации и авторского надзора.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap projects" id="projects">
+    <div class="head reveal"><div><p class="eyebrow">03 / Объекты</p><h2>Сдержанно.<br><em>Точно.</em></h2></div><p>Портфолио без случайных объектов. Каждый проект — результат долгого разговора с местом.</p></div>
+    <div class="proj-list reveal">
+      <div class="prow"><span class="n">01</span><h3>Резиденция «Сосны»</h3><span>Истра</span><span>420 м²</span><span class="go">↗</span></div>
+      <div class="prow"><span class="n">02</span><h3>Офис «Архипелаг»</h3><span>Москва</span><span>1 800 м²</span><span class="go">↗</span></div>
+      <div class="prow"><span class="n">03</span><h3>Клубный дом «Патриаршие»</h3><span>Москва</span><span>7 200 м²</span><span class="go">↗</span></div>
+      <div class="prow"><span class="n">04</span><h3>Школа искусств «Полёт»</h3><span>Московская область</span><span>3 400 м²</span><span class="go">↗</span></div>
+      <div class="prow"><span class="n">05</span><h3>Реставрация «Дом на Яузе»</h3><span>Москва</span><span>2 100 м²</span><span class="go">↗</span></div>
+    </div>
+    <p class="proj-note">Портфолио · 2019–2026</p>
+  </section>
+
+  <section class="ba-section">
+    <div class="wrap ba-grid">
+      <div class="ba reveal"><p class="eyebrow">04 / До и после</p><h2>Старая<br>коробка.<br><em>Новый смысл.</em></h2><p>Реконструкция здания под офис: сохранили несущий каркас, добавили свет, атриум и новую входную группу.</p><div class="spec"><span>площадь · 1 800 м²</span><span>срок · 11 месяцев</span></div></div>
+      <div class="reveal d1"><div class="ba" id="ba">
+        <div class="ba-layer ba-before"><svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-label="Здание до"><rect width="800" height="500" fill="#c3c2b5"/><rect x="60" y="60" width="680" height="380" fill="#d8d5c8"/><path d="M60 440h680M60 350h680" stroke="#9b9a8d"/><path d="M120 60v380M220 60v380M320 60v380M420 60v380M520 60v380M620 60v380" stroke="#b2b0a2"/><rect x="90" y="140" width="80" height="80" fill="#8e9489"/><rect x="190" y="140" width="80" height="80" fill="#8e9489"/><rect x="290" y="140" width="80" height="80" fill="#8e9489"/><rect x="490" y="140" width="80" height="80" fill="#8e9489"/><rect x="590" y="140" width="80" height="80" fill="#8e9489"/><path d="M180 300l60 60M240 300l-60 60" stroke="#7e837a" stroke-width="3"/><text x="60" y="470" font-family="Jost" font-size="10" letter-spacing="3" fill="#686d63">ДО / ЗАКРЫТЫЙ ФАСАД</text></svg></div>
+        <div class="ba-layer ba-after"><svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-label="Здание после"><rect width="800" height="500" fill="#dcd5c6"/><rect x="60" y="60" width="680" height="380" fill="#eee8da"/><path d="M60 440h680M60 350h680" stroke="#b49461" stroke-width="2"/><path d="M60 60h680" stroke="#b49461" stroke-width="3"/><rect x="120" y="120" width="560" height="180" fill="#7e978a" opacity=".55"/><path d="M120 120v180M240 120v180M360 120v180M480 120v180M600 120v180" stroke="#f3eee2" stroke-width="2"/><rect x="300" y="330" width="180" height="110" fill="#0c2b24"/><path d="M390 330v110" stroke="#b49461"/><circle cx="700" cy="100" r="20" fill="#b49461" opacity=".4"/><text x="60" y="470" font-family="Jost" font-size="10" letter-spacing="3" fill="#0c2b24">ПОСЛЕ / РЕКОНСТРУКЦИЯ СВФ</text></svg></div>
+        <div class="ba-line"></div><div class="ba-knob">↔</div><input class="ba-range" type="range" min="0" max="100" value="56" aria-label="До и после"><span class="ba-tag before">до</span><span class="ba-tag after">после</span>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="wrap calc" id="calc">
+    <div class="calc-grid">
+      <div class="calc-copy reveal"><p class="eyebrow">05 / Смета</p><h2>Проект<br>и <em>стройка.</em></h2><p>Оцените порядок бюджета. Точная смета — после анализа участка, объекта и технического задания.</p><div class="calc-facts"><div><span>Архитектурная концепция</span><b>от 3 500 ₽/м²</b></div><div><span>Рабочая документация</span><b>от 5 000 ₽/м²</b></div><div><span>Строительство</span><b>от 95 000 ₽/м²</b></div></div></div>
+      <div class="panel reveal d1">
+        <div class="field"><label>Формат</label><div class="seg"><label><input type="radio" name="scope" value="3500" checked data-calc>Проект</label><label><input type="radio" name="scope" value="95000" data-calc>Стройка</label><label><input type="radio" name="scope" value="118000" data-calc>Под ключ</label></div></div>
+        <div class="field"><label for="area">Площадь объекта <output id="areav">420 м²</output></label><input id="area" type="range" min="60" max="3000" step="10" value="420" data-calc></div>
+        <div class="field"><label>Класс объекта</label><div class="seg"><label><input type="radio" name="class" value="1" checked data-calc>Стандарт</label><label><input type="radio" name="class" value="1.18" data-calc>Бизнес</label><label><input type="radio" name="class" value="1.42" data-calc>Премиум</label></div></div>
+        <label class="switch"><span>Авторский надзор <small style="display:block;color:#7b8c82">+ 4% от стоимости работ</small></span><input type="checkbox" id="sup" data-calc checked></label>
+        <div class="total"><div><small>Ориентировочный бюджет</small><span style="font-size:7px;color:#7b8c82" id="breakdown">420 м² × 95 000 ₽</span></div><strong id="price">0 ₽</strong></div>
+        <button class="btn gold" data-open-modal>Запросить смету</button><p class="fine">Расчёт не является офертой. Стоимость зависит от региона, состояния объекта и состава работ.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote wrap"><blockquote class="reveal">Мы строим не квадратные метры, а <span class="gold">место для жизни.</span></blockquote><p class="reveal d1">СВФ Группа · Москва</p></section>
+</main>
+<footer id="contacts">
+  <div class="wrap"><div class="foot"><div><a class="logo" href="#top"><span class="logo-mark">СВФ</span><span class="logo-text">СВФ Группа<small>проектирование · строительство</small></span></a><p>Проектно-строительная группа. Архитектура, реконструкция, интерьеры и строительство объектов в Москве и регионах.</p></div><div><h4>Контакты</h4><a href="tel:+74955405028">+7 (495) 540-50-28</a><a href="https://2gis.ru/moscow/firm/4504128908461225" target="_blank" rel="noopener">Карточка в 2ГИС ↗</a><p style="margin-top:8px">Москва · выезд на объект</p></div><div><h4>Офис</h4><p>Москва<br>Пн–Пт 9:00–19:00<br>по предварительной записи</p></div></div><div class="foot-bottom"><span>© <span id="year10">2026</span> СВФ Группа</span><span>Москва · архитектура и строительство</span><a href="#top">Наверх ↑</a></div></div>
+</footer>
+<div class="modal" id="modal10" role="dialog" aria-modal="true"><div class="modal-back" data-close-modal></div><div class="modal-card"><button class="modal-close" data-close-modal aria-label="Закрыть">×</button><p class="eyebrow">Заявка на проект</p><h3>Обсудим<br><em>архитектуру.</em></h3><p>Оставьте телефон — партнёр студии свяжется, чтобы обсудить задачу и формат сотрудничества.</p><form id="lead10" novalidate><input type="tel" id="phone10" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required><div class="form-error" id="err10"></div><button class="btn gold" type="submit">Отправить заявку</button><p class="fine">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p><div class="form-success" id="ok10">Спасибо! Свяжемся с вами в течение рабочего дня.</div></form></div></div>
+<script>
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)],fmt=n=>new Intl.NumberFormat('ru-RU').format(Math.round(n));
+const hdr=$('#header');addEventListener('scroll',()=>{hdr.classList.toggle('scrolled',scrollY>20);$$('[data-parallax]').forEach(el=>{const r=el.getBoundingClientRect();el.style.transform=`translateY(${(r.top-innerHeight/2)*.03}px)`})},{passive:true});
+$('#mnav').addEventListener('click',()=>$('#menu').classList.toggle('open'));$$('#menu a').forEach(a=>a.addEventListener('click',()=>$('#menu').classList.remove('open')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.reveal').forEach(e=>io.observe(e));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,end=+el.dataset.count;let st=null;const tick=t=>{st??=t;const p=Math.min(1,(t-st)/1500);el.textContent=Math.round(end*(1-Math.pow(1-p,3))).toLocaleString('ru-RU');if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);cio.unobserve(el)}),{threshold:.5});$$('[data-count]').forEach(e=>cio.observe(e));
+$$('[data-tilt]').forEach(card=>{card.addEventListener('pointermove',e=>{if(innerWidth<760)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(1000px) rotateY(${x*6}deg) rotateX(${-y*6}deg)`});card.addEventListener('pointerleave',()=>card.style.transform='')});
+const ba=$('#ba'),range=$('#ba .ba-range');range.addEventListener('input',()=>ba.style.setProperty('--pos',range.value+'%'));
+const area=$('#area'),areav=$('#areav'),price=$('#price'),sup=$('#sup'),breakdown=$('#breakdown');
+function calc10(){const a=+area.value,scope=+$('input[name=scope]:checked').value,cls=+$('input[name=class]:checked').value;let total=a*scope*cls;if(sup.checked)total*=1.04;areav.textContent=a+' м²';price.textContent=fmt(total)+' ₽';breakdown.textContent=`${a} м² × ${fmt(scope*cls)} ₽${sup.checked?' + надзор':''}`}
+$$('[data-calc]').forEach(e=>e.addEventListener('input',calc10));calc10();
+const modal=$('#modal10'),phone=$('#phone10'),err=$('#err10'),form=$('#lead10');
+$$('[data-open-modal]').forEach(b=>b.addEventListener('click',()=>{modal.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>phone.focus(),200)}));
+$$('[data-close-modal]').forEach(b=>b.addEventListener('click',()=>{modal.classList.remove('open');document.body.style.overflow=''}));addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.remove('open');document.body.style.overflow=''}});
+phone.addEventListener('input',()=>{let d=phone.value.replace(/\D/g,'');if(!d){phone.value='';return}if(d[0]==='8')d='7'+d.slice(1);if(d[0]!=='7')d='7'+d;d=d.slice(0,11);let o='+7';if(d.length>1)o+=' ('+d.slice(1,4);if(d.length>=4)o+=') '+d.slice(4,7);if(d.length>=7)o+='-'+d.slice(7,9);if(d.length>=9)o+='-'+d.slice(9,11);phone.value=o});
+form.addEventListener('submit',e=>{e.preventDefault();if(phone.value.replace(/\D/g,'').length!==11){err.textContent='Введите номер полностью.';return}err.textContent='';form.querySelector('button[type=submit]').style.display='none';$('#ok10').classList.add('show')});$('#year10').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
