@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ПКП Дракар — металлоконструкции и промышленное строительство</title>
+<meta name="description" content="ПКП Дракар: проектирование и монтаж металлоконструкций, ангаров, складов и производственных зданий. Собственное производство в Москве.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0b0b0b;--paper:#ede9df;--red:#e23b2e;--red2:#b82a20;--grey:#999488;--line:rgba(237,233,223,.22);--display:"Archivo Black",Impact,sans-serif;--body:"Space Grotesk",sans-serif;--mono:"IBM Plex Mono",monospace;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--paper);font-family:var(--body);line-height:1.5;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}svg{display:block;max-width:100%}::selection{background:var(--red);color:#fff}
+.wrap{width:min(1300px,calc(100% - 80px));margin:0 auto;position:relative;z-index:1}
+.eyebrow{font-family:var(--mono);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.reveal{opacity:0;transform:translateY(26px);transition:.75s var(--ease)}.reveal.in{opacity:1;transform:none}.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+header{position:fixed;inset:0 0 auto;z-index:50;border-bottom:1px solid transparent;transition:.3s}
+header.scrolled{background:rgba(11,11,11,.94);backdrop-filter:blur(10px);border-color:var(--line)}
+.nav{height:80px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.logo{display:flex;align-items:center;gap:12px}.logo-mark{width:40px;height:40px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--display);font-size:16px;transform:rotate(-4deg)}
+.logo-text{font-family:var(--display);font-size:15px;line-height:.9;letter-spacing:.02em}.logo-text small{display:block;font-family:var(--mono);font-size:6px;letter-spacing:.14em;color:var(--grey);margin-top:4px}
+.menu{display:flex;gap:24px;font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase}.menu a{color:#b6b0a4}.menu a:hover{color:var(--red)}
+.head-right{display:flex;align-items:center;gap:16px}.head-phone{font-family:var(--mono);font-size:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;background:var(--paper);color:var(--black);font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;transition:.2s;border:2px solid var(--paper);box-shadow:4px 4px 0 var(--red)}.btn:hover{background:var(--red);border-color:var(--red);color:#fff;box-shadow:4px 4px 0 var(--paper);transform:translate(-1px,-1px)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff;box-shadow:4px 4px 0 var(--paper)}.btn.red:hover{background:var(--paper);color:var(--black);border-color:var(--paper);box-shadow:4px 4px 0 var(--red)}
+.mnav{display:none;width:42px;height:42px;border:2px solid var(--paper);place-items:center}.mnav b{width:16px;height:2px;background:var(--paper);position:relative}.mnav b::before,.mnav b::after{content:"";position:absolute;left:0;width:16px;height:2px;background:var(--paper)}.mnav b::before{top:-5px}.mnav b::after{top:5px}
+
+.hero{padding:135px 0 40px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:end}
+.hero h1{font-family:var(--display);font-size:clamp(92px,15.5vw,230px);line-height:.72;letter-spacing:-.03em;text-transform:uppercase;position:relative;z-index:2}
+.hero h1 .red{color:var(--red)}.hero h1 .out{color:transparent;-webkit-text-stroke:2px var(--paper)}
+.hero-sub{max-width:390px;font-size:12px;line-height:1.8;color:#b8b2a6;border-left:3px solid var(--red);padding-left:14px;margin-top:28px}
+.hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hero-right{position:relative;padding-bottom:8px}
+.hero-right .card{border:2px solid var(--paper);background:#111;padding:18px;box-shadow:9px 9px 0 var(--red)}
+.hero-right .card svg{width:100%;height:auto}
+.hero-right .meta{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px;margin-top:10px;font-family:var(--mono);font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+.hero-right .stamp{position:absolute;right:-14px;top:-22px;width:84px;height:84px;border:2px solid var(--red);border-radius:50%;display:grid;place-items:center;text-align:center;font-family:var(--mono);font-size:7px;line-height:1.3;color:var(--red);transform:rotate(12deg);background:var(--black)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--paper);margin-top:44px;padding-top:0}
+.hero-stats div{border-right:1px solid var(--line);padding:18px 18px 0 0}.hero-stats div:last-child{border-right:0}
+.hero-stats b{font-family:var(--display);font-size:36px;line-height:1;display:block}.hero-stats b span{color:var(--red)}
+.hero-stats > div > span{font-family:var(--mono);font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);display:block;margin-top:5px}
+.ticker{background:var(--red);color:#fff;padding:10px 0;overflow:hidden;margin-top:34px;transform:rotate(-.6deg);width:104%;margin-left:-2%}.ticker-track{display:flex;width:max-content;gap:26px;animation:run 28s linear infinite;font-family:var(--display);font-size:16px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}.ticker-track i{font-style:normal;font-size:8px;align-self:center}@keyframes run{to{transform:translateX(-50%)}}
+
+.section{padding:100px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:40px;flex-wrap:wrap}
+.head h2{font-family:var(--display);font-size:clamp(48px,6.5vw,96px);line-height:.8;text-transform:uppercase;letter-spacing:-.02em}
+.head h2 .red{color:var(--red)}
+.head p{max-width:370px;font-size:11px;line-height:1.8;color:#aaa498;border-top:1px solid var(--line);padding-top:12px}
+.cards{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+.card-big{border:2px solid var(--paper);padding:26px;background:#111;position:relative;overflow:hidden;min-height:400px;display:flex;flex-direction:column;justify-content:space-between}
+.card-big::after{content:"01";position:absolute;right:-16px;bottom:-28px;font-family:var(--display);font-size:180px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(237,233,223,.12)}
+.card-big h3{font-family:var(--display);font-size:40px;line-height:.9;text-transform:uppercase;margin:14px 0 10px;position:relative;z-index:1}
+.card-big p{font-size:11px;line-height:1.75;color:#a9a397;max-width:330px;position:relative;z-index:1}
+.card-big .visual{position:relative;z-index:1;margin-top:22px}
+.small-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card-small{border:2px solid var(--paper);padding:20px;background:#111;min-height:193px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
+.card-small:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--paper)}
+.card-small .n{font-family:var(--mono);font-size:8px;color:var(--red)}.card-small:hover .n{color:#fff}
+.card-small h3{font-family:var(--display);font-size:24px;line-height:.95;text-transform:uppercase;margin:9px 0 7px}
+.card-small p{font-size:9px;line-height:1.6;color:#9e988d}.card-small:hover p{color:rgba(255,255,255,.8)}
+.card-small .arr{font-family:var(--mono);font-size:15px;text-align:right;margin-top:12px}
+
+.projects{padding:100px 0;background:var(--paper);color:var(--black);border-top:6px solid var(--red);border-bottom:6px solid var(--red)}
+.projects .eyebrow{color:var(--red2)}.projects .head p{color:#656055;border-color:rgba(11,11,11,.2)}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--black)}
+.proj{border-right:2px solid var(--black);padding:0;position:relative;overflow:hidden}.proj:last-child{border-right:0}
+.proj .art{aspect-ratio:1/1;background:#cbc6b9;position:relative;overflow:hidden}.proj .art svg{width:100%;height:100%;transition:transform .8s var(--ease)}.proj:hover .art svg{transform:scale(1.04)}
+.proj .txt{padding:18px;border-top:2px solid var(--black);background:var(--paper)}
+.proj .txt .meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:#726d62;margin-bottom:6px}
+.proj .txt h3{font-family:var(--display);font-size:21px;line-height:.98;text-transform:uppercase}.proj .txt p{font-size:9px;color:#666156;margin-top:5px}
+
+.manifesto{padding:90px 0;position:relative;overflow:hidden}
+.manifesto::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,var(--red) 0 33%,transparent 33%);opacity:.14;pointer-events:none}
+.manifesto blockquote{font-family:var(--display);font-size:clamp(40px,5.5vw,82px);line-height:.85;text-transform:uppercase;max-width:1050px;position:relative}
+.manifesto blockquote .out{color:transparent;-webkit-text-stroke:1px var(--paper)}.manifesto blockquote .red{color:var(--red)}
+.manifesto .sign{margin-top:22px;font-family:var(--mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+
+.ba-section{padding:100px 0}
+.ba-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:50px;align-items:center}
+.ba h2{font-family:var(--display);font-size:clamp(46px,6vw,90px);line-height:.8;text-transform:uppercase;margin:10px 0 18px}.ba h2 .red{color:var(--red)}
+.ba p{font-size:11px;line-height:1.8;color:#a9a397;max-width:330px}
+.ba .spec{margin-top:20px;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;font-family:var(--mono);font-size:7px;text-transform:uppercase;color:var(--grey)}
+.ba{position:relative;aspect-ratio:16/10;overflow:hidden;border:2px solid var(--paper);--pos:55%;background:#333;box-shadow:9px 9px 0 var(--red)}
+.ba-layer{position:absolute;inset:0}.ba-layer svg{width:100%;height:100%}.ba-after{clip-path:inset(0 0 0 var(--pos))}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:var(--red);z-index:3;pointer-events:none}
+.ba-knob{position:absolute;left:var(--pos);top:50%;transform:translate(-50%,-50%);width:50px;height:50px;background:var(--paper);color:var(--black);display:grid;place-items:center;z-index:4;pointer-events:none;font-family:var(--mono);font-size:13px;border:2px solid var(--black)}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:6}
+.ba-tag{position:absolute;top:12px;z-index:3;font-family:var(--mono);font-size:8px;text-transform:uppercase;background:var(--paper);color:var(--black);padding:5px 8px}.ba-tag.before{left:12px}.ba-tag.after{right:12px;background:var(--red);color:#fff}
+
+.calc{padding:100px 0;background:#0e0e0e;border-top:1px solid var(--line)}
+.calc-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.calc-copy h2{font-family:var(--display);font-size:clamp(48px,6.5vw,96px);line-height:.8;text-transform:uppercase;margin:10px 0 18px}.calc-copy h2 .red{color:var(--red)}
+.calc-copy p{font-size:11px;line-height:1.8;color:#a9a397;max-width:350px}
+.calc-facts{margin-top:24px;border-top:1px solid var(--line)}.calc-facts div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:7px;text-transform:uppercase;color:#8e897e}.calc-facts b{color:var(--red);font-weight:400}
+.panel{border:2px solid var(--paper);padding:28px;background:#111}
+.field{margin-bottom:20px}.field label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:#9d978b;margin-bottom:9px}.field output{color:var(--red);font-size:10px}
+input[type=range]{width:100%;-webkit-appearance:none;height:4px;background:#434038;outline:none}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:var(--red);border:2px solid var(--paper);cursor:grab}input[type=range]::-moz-range-thumb{width:12px;height:12px;background:var(--red);border:2px solid var(--paper);cursor:grab}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.seg label{border:1px solid var(--line);padding:11px 4px;text-align:center;font-family:var(--mono);font-size:7px;text-transform:uppercase;cursor:pointer;color:#aaa397}.seg input{display:none}.seg label:has(input:checked){background:var(--paper);color:var(--black);border-color:var(--paper)}
+.switch{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:13px 0;font-family:var(--mono);font-size:7px;text-transform:uppercase;color:#aaa397;gap:12px}.switch input{appearance:none;width:38px;height:20px;border:1px solid var(--line);background:#333;position:relative;cursor:pointer;transition:.2s;flex:0 0 auto}.switch input::after{content:"";position:absolute;width:14px;height:14px;background:var(--paper);top:2px;left:2px;transition:.2s}.switch input:checked{background:var(--red);border-color:var(--red)}.switch input:checked::after{left:20px}
+.total{border-top:2px solid var(--red);margin-top:14px;padding-top:16px;display:flex;justify-content:space-between;align-items:end;gap:14px}.total small{font-family:var(--mono);font-size:7px;text-transform:uppercase;color:#8e897e;display:block;margin-bottom:4px}.total strong{font-family:var(--display);font-size:36px;line-height:1;color:var(--red);white-space:nowrap}
+.panel .btn{width:100%;margin-top:16px}.fine{font-family:var(--mono);font-size:7px;line-height:1.6;color:#767166;margin-top:8px}
+
+footer{background:#070707;border-top:1px solid var(--line);padding:54px 0 22px}
+.foot{display:grid;grid-template-columns:1.4fr .8fr .9fr;gap:32px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.foot p{font-size:9px;line-height:1.8;color:#8f897e;max-width:320px;margin-top:10px}
+.foot h4{font-family:var(--mono);font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:#625e56;margin-bottom:11px}.foot a{display:block;font-size:11px;line-height:1.9;color:#c6c0b4}.foot a:hover{color:var(--red)}
+.foot-bottom{display:flex;justify-content:space-between;gap:12px;padding-top:16px;font-family:var(--mono);font-size:7px;text-transform:uppercase;color:#5f5b53;flex-wrap:wrap}
+
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;visibility:hidden;opacity:0;transition:.25s}.modal.open{visibility:visible;opacity:1}
+.modal-back{position:absolute;inset:0;background:rgba(5,5,5,.85);backdrop-filter:blur(6px)}
+.modal-card{position:relative;width:min(450px,100%);background:var(--paper);color:var(--black);padding:32px;border:3px solid var(--red);box-shadow:9px 9px 0 var(--red)}
+.modal-close{position:absolute;right:12px;top:12px;width:30px;height:30px;background:var(--black);color:var(--paper);display:grid;place-items:center;font-size:16px}
+.modal-card h3{font-family:var(--display);font-size:40px;line-height:.85;text-transform:uppercase;margin:8px 0 10px}
+.modal-card p{font-size:10px;line-height:1.7;color:#5e594f;margin-bottom:16px}
+.modal-card input{width:100%;border:2px solid var(--black);background:#f7f3e9;padding:12px;font-family:var(--mono);font-size:15px;outline:none;margin-bottom:5px}.modal-card input:focus{box-shadow:4px 4px 0 var(--red)}
+.form-error{font-family:var(--mono);font-size:8px;color:#a32c21;min-height:15px}.form-success{display:none;font-family:var(--mono);font-size:8px;line-height:1.6;color:#3b5635;margin-top:8px}.form-success.show{display:block}
+.modal-card .btn{width:100%;margin-top:7px;box-shadow:4px 4px 0 var(--black)}.modal-card .fine{color:#6f6a5f}
+
+@media(max-width:1000px){.wrap{width:min(100% - 38px,760px)}.menu{display:none}.mnav{display:grid}.head-phone{display:none}.hero-grid{grid-template-columns:1fr;gap:34px}.hero h1{font-size:clamp(80px,19vw,150px)}.hero-right{max-width:500px}.hero-stats{grid-template-columns:1fr 1fr}.hero-stats div:nth-child(2){border-right:0}.cards,.ba-grid,.calc-grid{grid-template-columns:1fr;gap:30px}.small-grid{grid-template-columns:1fr 1fr}.proj-grid{grid-template-columns:1fr}.proj{border-right:0;border-bottom:2px solid var(--black)}.foot{grid-template-columns:1fr 1fr}.proj .art{aspect-ratio:16/10}}
+@media(max-width:620px){.wrap{width:calc(100% - 28px)}.hero{padding-top:115px}.hero h1{font-size:clamp(68px,20vw,110px)}.small-grid{grid-template-columns:1fr}.hero-stats{grid-template-columns:1fr 1fr}.foot{grid-template-columns:1fr}.seg{grid-template-columns:1fr}.panel,.modal-card{padding:21px}.total strong{font-size:30px}.card-big h3{font-size:32px}.hero-right .stamp{width:66px;height:66px;right:-6px}}
+</style>
+</head>
+<body>
+<header id="header">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark">ПКП</span><span class="logo-text">Дракар<small>металл · конструкции · монтаж</small></span></a>
+    <nav class="menu" id="menu"><a href="#services">Услуги</a><a href="#projects">Объекты</a><a href="#transformation">До / после</a><a href="#calc">Расчёт</a><a href="#contacts">Контакты</a></nav>
+    <div class="head-right"><a class="head-phone" href="tel:+74952293548">+7 (495) 229-35-48</a><button class="btn red" data-open-modal>Обсудить проект</button><button class="mnav" id="mnav" aria-label="Меню"><b></b></button></div>
+  </div>
+</header>
+<main id="top">
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div><p class="eyebrow reveal">ПКП Дракар · с 2004</p><h1 class="reveal d1">Дракар<br><span class="out">делает</span><br><span class="red">металл.</span></h1><p class="hero-sub reveal d2">Проектируем, производим и монтируем металлоконструкции для складов, ангаров и производств. Без посредников: своё производство, свои монтажники.</p><div class="hero-actions reveal d3"><button class="btn red" data-open-modal>Рассчитать конструкцию</button><a class="btn" href="#projects">Смотреть объекты</a></div></div>
+      <div class="hero-right reveal d2" data-parallax=".015"><span class="stamp">СВОЁ<br>ПРОИЗВОДСТВО<br>МОСКВА</span><div class="card"><svg viewBox="0 0 480 350" xmlns="http://www.w3.org/2000/svg" aria-label="Металлокаркас"><rect width="480" height="350" fill="#141414"/><path d="M40 300 240 160l200 140M40 300h400M90 300V210l150-105 150 105v90" fill="none" stroke="#ede9df" stroke-width="2"/><path d="M90 210 240 105l150 105M90 210h300M140 300v-90h200v90M240 105v195M140 210v90M340 210v90" stroke="#e23b2e" stroke-width="1.5"/><path d="M160 140 240 80l80 60M200 170v40M280 170v40" stroke="#ede9df" stroke-width="1.2"/><circle cx="240" cy="80" r="5" fill="#e23b2e"/><text x="30" y="330" font-family="IBM Plex Mono" font-size="8" fill="#999488" letter-spacing="2">КАРКАС / ПРОЛЁТ 24 М</text></svg><div class="meta"><span>ангар 1 200 м²</span><span>срок 45 дней</span></div></div></div>
+    </div>
+    <div class="hero-stats reveal"><div><b><span data-count="20">0</span></b><span>лет производим металл</span></div><div><b><span data-count="640">0</span>+</b><span>объектов собрано</span></div><div><b><span data-count="24">0</span> м</b><span>максимальный пролёт</span></div><div><b><span data-count="100">0</span>%</b><span>свой монтаж</span></div></div>
+    <div class="ticker"><div class="ticker-track"><span>ангары</span><i>■</i><span>склады</span><i>■</i><span>металлокаркасы</span><i>■</i><span>козырьки</span><i>■</i><span>лестницы</span><i>■</i><span>ангары</span><i>■</i><span>склады</span><i>■</i><span>металлокаркасы</span><i>■</i><span>козырьки</span><i>■</i><span>лестницы</span></div></div>
+  </section>
+
+  <section class="wrap section" id="services">
+    <div class="head reveal"><div><p class="eyebrow">01 / Что производим</p><h2>От листа<br>до <span class="red">объекта.</span></h2></div><p>Полный цикл: КМД, производство, антикоррозийная обработка, доставка, монтаж. Один договор — одна ответственность.</p></div>
+    <div class="cards">
+      <article class="card-big reveal" data-tilt><div><span class="eyebrow">01 / Главное</span><h3>Металлокаркасы<br>и ангары</h3><p>Пролёты до 24 метров, любые снеговые и ветровые нагрузки. Считаем конструкцию под ваш объект, а не под типовой каталог.</p></div><svg class="visual" viewBox="0 0 500 160" xmlns="http://www.w3.org/2000/svg"><path d="M20 140 250 30l230 110M20 140h460M80 140V90l170-80 170 80v50M80 140h340" fill="none" stroke="#ede9df" stroke-width="1.2"/><path d="M250 30v110M80 90h340" stroke="#e23b2e" stroke-width="1.4"/><circle cx="250" cy="30" r="4" fill="#e23b2e"/></svg></article>
+      <div class="small-grid"><article class="card-small reveal d1"><span class="n">02</span><div><h3>Склады</h3><p>Быстровозводимые конструкции под логистику.</p></div><span class="arr">↗</span></article><article class="card-small reveal d2"><span class="n">03</span><div><h3>Козырьки<br>и лестницы</h3><p>Архитектурный металл для входных групп.</p></div><span class="arr">↗</span></article><article class="card-small reveal d1"><span class="n">04</span><div><h3>Антикор</h3><p>Дробеструй, грунт, полимерное покрытие.</p></div><span class="arr">↗</span></article><article class="card-small reveal d2"><span class="n">05</span><div><h3>Монтаж</h3><p>Свои бригады, краны, шеф-монтаж по РФ.</p></div><span class="arr">↗</span></article></div>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <div class="wrap"><div class="head reveal"><div><p class="eyebrow">02 / Объекты</p><h2>Стоит<br>и работает.</h2></div><p>Каждый объект — это сотни узлов, которые должны сойтись на площадке. Показываем то, что уже собрано.</p></div>
+      <div class="proj-grid">
+        <article class="proj reveal"><div class="art"><svg viewBox="0 0 500 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="500" height="500" fill="#a4a497"/><rect x="30" y="220" width="440" height="220" fill="#c9c4b7"/><path d="M30 220 250 80l220 140" fill="#7f8378"/><path d="M30 220h440M100 220v220M200 220v220M300 220v220M400 220v220" stroke="#5e6158"/><rect x="80" y="260" width="70" height="50" fill="#e23b2e"/><text x="30" y="475" font-family="IBM Plex Mono" font-size="9" fill="#3e403a">СКЛАД / 4 800 М²</text></svg></div><div class="txt"><div class="meta"><span>2025</span><span>4 800 м²</span></div><h3>Склад «Домодедово»</h3><p>Каркас, сэндвич-панели, монтаж за 54 дня.</p></div></article>
+        <article class="proj reveal d1"><div class="art"><svg viewBox="0 0 500 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="500" height="500" fill="#b5b3a5"/><path d="M40 420V240l210-130 210 130v180" fill="#d6d1c3" stroke="#6f7268"/><path d="M40 240h420M140 240v180M250 240v180M360 240v180" stroke="#8b8e82"/><rect x="90" y="280" width="80" height="60" fill="#e23b2e"/><rect x="300" y="300" width="60" height="120" fill="#3f423a"/><text x="40" y="465" font-family="IBM Plex Mono" font-size="9" fill="#3e403a">АНГАР / 1 200 М²</text></svg></div><div class="txt"><div class="meta"><span>2024</span><span>1 200 м²</span></div><h3>Ангар «Север»</h3><p>Пролёт 24 м, усиленный каркас под кран-балку.</p></div></article>
+        <article class="proj reveal d2"><div class="art"><svg viewBox="0 0 500 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="500" height="500" fill="#bdb9ab"/><rect x="50" y="300" width="400" height="140" fill="#dcd7c9"/><path d="M50 300h400" stroke="#777a6e" stroke-width="3"/><path d="M100 300V200h80v100M200 300V170h80v130M320 300V220h70v80" fill="#8d9084"/><rect x="70" y="340" width="360" height="30" fill="#e23b2e" opacity=".8"/><text x="50" y="475" font-family="IBM Plex Mono" font-size="9" fill="#3e403a">ПРОИЗВОДСТВО / 2 600 М²</text></svg></div><div class="txt"><div class="meta"><span>2023</span><span>2 600 м²</span></div><h3>Цех «Технопарк»</h3><p>Реконструкция с усилением существующего каркаса.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap manifesto"><blockquote class="reveal">Металл не прощает <span class="out">приблизительности.</span> Поэтому мы считаем <span class="red">точно.</span></blockquote><div class="sign reveal d1">ПКП Дракар · собственное производство · Москва</div></section>
+
+  <section class="wrap ba-section">
+    <div class="ba-grid">
+      <div class="ba reveal"><p class="eyebrow">03 / До и после</p><h2>Было<br><span class="red">пусто.</span><br>Стало<br>складом.</h2><p>Сборка каркаса ангара на подготовленной площадке. 45 дней от металла до кровли — с монтажом своими бригадами.</p><div class="spec"><span>пролёт · 24 м</span><span>срок · 45 дней</span></div></div>
+      <div class="reveal d1"><div class="ba" id="ba">
+        <div class="ba-layer ba-before"><svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-label="Площадка до"><rect width="800" height="500" fill="#8e8d81"/><rect x="40" y="380" width="720" height="80" fill="#78786c"/><path d="M40 380h720" stroke="#62635a" stroke-width="2"/><path d="M120 380V220l80-50M200 380V170M200 170l70 50M280 380V220M680 380V220M600 380V170M600 170l-80 50" stroke="#696a61" stroke-width="3" fill="none"/><rect x="320" y="300" width="90" height="80" fill="#6d6d62"/><path d="M450 380V280h60v100" fill="#77776b"/><path d="M80 120l60 60M140 120l-60 60" stroke="#5b5c53" stroke-width="3"/><text x="40" y="475" font-family="IBM Plex Mono" font-size="10" fill="#ede9df">ДО / ПУСТАЯ ПЛОЩАДКА</text></svg></div>
+        <div class="ba-layer ba-after"><svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-label="Ангар после"><rect width="800" height="500" fill="#b8b6a8"/><rect x="40" y="380" width="720" height="80" fill="#cfcabd"/><path d="M40 380 400 100l360 280" fill="#ded9cb" stroke="#4e5149" stroke-width="2"/><path d="M40 380h720M120 380V240l280-170 280 170v140M400 100v280M240 380V190M560 380V190" stroke="#4e5149" stroke-width="1.5"/><rect x="160" y="260" width="80" height="120" fill="#e23b2e"/><rect x="480" y="240" width="100" height="140" fill="#3b3d36"/><path d="M120 380h560" stroke="#e23b2e" stroke-width="3"/><text x="40" y="475" font-family="IBM Plex Mono" font-size="10" fill="#30322c">ПОСЛЕ / АНГАР 1 200 М²</text></svg></div>
+        <div class="ba-line"></div><div class="ba-knob">↔</div><input class="ba-range" type="range" min="0" max="100" value="55" aria-label="До и после"><span class="ba-tag before">до</span><span class="ba-tag after">после</span>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="calc" id="calc">
+    <div class="wrap calc-grid">
+      <div class="calc-copy reveal"><p class="eyebrow">04 / Расчёт</p><h2>Металл<br><span class="red">в цифрах.</span></h2><p>Предварительная стоимость каркаса по площади и пролёту. Точный расчёт — после КМД и уточнения нагрузок.</p><div class="calc-facts"><div><span>Выезд и замер</span><b>бесплатно</b></div><div><span>КМД</span><b>включено</b></div><div><span>Монтаж</span><b>своя бригада</b></div></div></div>
+      <div class="panel reveal d1">
+        <div class="field"><label>Тип объекта</label><div class="seg"><label><input type="radio" name="type" value="5200" checked data-calc>Ангар</label><label><input type="radio" name="type" value="4600" data-calc>Склад</label><label><input type="radio" name="type" value="6800" data-calc>Производство</label></div></div>
+        <div class="field"><label for="area">Площадь <output id="areav">1 200 м²</output></label><input id="area" type="range" min="200" max="10000" step="100" value="1200" data-calc></div>
+        <div class="field"><label for="span">Пролёт <output id="spanv">24 м</output></label><input id="span" type="range" min="12" max="36" step="3" value="24" data-calc></div>
+        <label class="switch"><span>Кран-балка и усиление <small style="display:block;color:#8e897e">+ 1 800 ₽ / м²</small></span><input type="checkbox" id="crane" data-calc></label>
+        <div class="total"><div><small>Ориентировочный бюджет</small><span style="font-family:var(--mono);font-size:7px;color:#8e897e" id="breakdown">1 200 м² × 5 200 ₽</span></div><strong id="price">0 ₽</strong></div>
+        <button class="btn red" data-open-modal>Получить КП</button><p class="fine">Расчёт не является офертой. Стоимость зависит от нагрузок, региона, фундамента и сроков.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="contacts">
+  <div class="wrap"><div class="foot"><div><a class="logo" href="#top"><span class="logo-mark">ПКП</span><span class="logo-text">Дракар<small>металл · конструкции · монтаж</small></span></a><p>Проектирование, производство и монтаж металлоконструкций. Ангары, склады, производственные здания, архитектурный металл.</p></div><div><h4>Контакты</h4><a href="tel:+74952293548">+7 (495) 229-35-48</a><a href="https://2gis.ru/moscow/firm/70000001035626892" target="_blank" rel="noopener">Карточка в 2ГИС ↗</a></div><div><h4>Офис</h4><p>Москва, 3-я улица Ямского Поля, 2 к1<br>309 офис, 3 этаж<br>Пн–Пт 9:00–18:00</p></div></div><div class="foot-bottom"><span>© <span id="year9">2026</span> ПКП Дракар</span><span>Москва · металлоконструкции</span><a href="#top">Наверх ↑</a></div></div>
+</footer>
+<div class="modal" id="modal9" role="dialog" aria-modal="true"><div class="modal-back" data-close-modal></div><div class="modal-card"><button class="modal-close" data-close-modal aria-label="Закрыть">×</button><p class="eyebrow">Заявка на КП</p><h3>Считаем<br>металл.</h3><p>Оставьте телефон — инженер уточнит пролёт, нагрузки и сроки, вышлем коммерческое предложение.</p><form id="lead9" novalidate><input type="tel" id="phone9" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required><div class="form-error" id="err9"></div><button class="btn red" type="submit">Отправить заявку</button><p class="fine">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p><div class="form-success" id="ok9">Заявка принята. Инженер свяжется в рабочее время.</div></form></div></div>
+<script>
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)],fmt=n=>new Intl.NumberFormat('ru-RU').format(Math.round(n));
+const hdr=$('#header');addEventListener('scroll',()=>{hdr.classList.toggle('scrolled',scrollY>20);$$('[data-parallax]').forEach(el=>{const r=el.getBoundingClientRect();el.style.transform=`translateY(${(r.top-innerHeight/2)*.015}px)`})},{passive:true});
+$('#mnav').addEventListener('click',()=>$('#menu').classList.toggle('open'));$$('#menu a').forEach(a=>a.addEventListener('click',()=>$('#menu').classList.remove('open')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.reveal').forEach(e=>io.observe(e));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,end=+el.dataset.count;let st=null;const tick=t=>{st??=t;const p=Math.min(1,(t-st)/1500);el.textContent=Math.round(end*(1-Math.pow(1-p,3))).toLocaleString('ru-RU');if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);cio.unobserve(el)}),{threshold:.5});$$('[data-count]').forEach(e=>cio.observe(e));
+$$('[data-tilt]').forEach(card=>{card.addEventListener('pointermove',e=>{if(innerWidth<760)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(900px) rotateY(${x*6}deg) rotateX(${-y*6}deg)`});card.addEventListener('pointerleave',()=>card.style.transform='')});
+const ba=$('#ba'),range=$('#ba .ba-range');range.addEventListener('input',()=>ba.style.setProperty('--pos',range.value+'%'));
+const area=$('#area'),areav=$('#areav'),span=$('#span'),spanv=$('#spanv'),price=$('#price'),crane=$('#crane'),breakdown=$('#breakdown');
+function calc9(){const a=+area.value,s=+span.value,type=+$('input[name=type]:checked').value,craneAdd=crane.checked?1800:0,spanAdd=Math.max(0,(s-24)/3)*450,total=a*(type+spanAdd+craneAdd);areav.textContent=fmt(a)+' м²';spanv.textContent=s+' м';price.textContent=fmt(total)+' ₽';breakdown.textContent=`${fmt(a)} м² × ${fmt(type+spanAdd+craneAdd)} ₽`}
+$$('[data-calc]').forEach(e=>e.addEventListener('input',calc9));calc9();
+const modal=$('#modal9'),phone=$('#phone9'),err=$('#err9'),form=$('#lead9');
+$$('[data-open-modal]').forEach(b=>b.addEventListener('click',()=>{modal.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>phone.focus(),200)}));
+$$('[data-close-modal]').forEach(b=>b.addEventListener('click',()=>{modal.classList.remove('open');document.body.style.overflow=''}));addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.remove('open');document.body.style.overflow=''}});
+phone.addEventListener('input',()=>{let d=phone.value.replace(/\D/g,'');if(!d){phone.value='';return}if(d[0]==='8')d='7'+d.slice(1);if(d[0]!=='7')d='7'+d;d=d.slice(0,11);let o='+7';if(d.length>1)o+=' ('+d.slice(1,4);if(d.length>=4)o+=') '+d.slice(4,7);if(d.length>=7)o+='-'+d.slice(7,9);if(d.length>=9)o+='-'+d.slice(9,11);phone.value=o});
+form.addEventListener('submit',e=>{e.preventDefault();if(phone.value.replace(/\D/g,'').length!==11){err.textContent='Введите номер полностью.';return}err.textContent='';form.querySelector('button[type=submit]').style.display='none';$('#ok9').classList.add('show')});$('#year9').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
