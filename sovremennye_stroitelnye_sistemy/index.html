@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Современные строительные системы — фасады, кровля, промышленные полы</title>
+<meta name="description" content="Современные строительные системы: вентилируемые фасады, кровля, промышленные полы и реконструкция. Инженерные решения для объектов любой сложности.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--concrete:#d8d4c9;--concrete2:#c5c0b4;--ink:#1b1c19;--orange:#f25a1f;--moss:#67705c;--paper:#efebe2;--muted:#75766c;--line:rgba(27,28,25,.3);--display:"Bebas Neue",Impact,sans-serif;--body:"IBM Plex Sans",Arial,sans-serif;--mono:"IBM Plex Mono",monospace;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--concrete);color:var(--ink);font-family:var(--body);line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence baseFrequency='.55' numOctaves='3'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)' opacity='.3'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}svg{display:block;max-width:100%}::selection{background:var(--orange);color:#fff}
+.wrap{width:min(1320px,calc(100% - 80px));margin:0 auto;position:relative;z-index:1}
+.eyebrow{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);font-weight:500}
+.reveal{opacity:0;transform:translateY(30px);transition:.8s var(--ease)}.reveal.in{opacity:1;transform:none}.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
+header.scrolled{background:rgba(216,212,201,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:11px}.logo-mark{width:38px;height:38px;background:var(--ink);color:var(--concrete);display:grid;place-items:center;font-family:var(--display);font-size:20px;letter-spacing:.04em}.logo-text{font-family:var(--display);font-size:19px;line-height:.95;letter-spacing:.025em}.logo-text small{display:block;font-family:var(--mono);font-size:6px;letter-spacing:.14em;color:var(--muted);margin-top:3px}
+.menu{display:flex;gap:25px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase}.menu a:hover{color:var(--orange)}
+.head-right{display:flex;align-items:center;gap:18px}.head-phone{font-family:var(--mono);font-size:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;background:var(--ink);color:var(--concrete);font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;transition:.25s;position:relative;overflow:hidden}.btn::after{content:"";position:absolute;inset:0;background:var(--orange);transform:translateX(-101%);transition:.3s var(--ease);z-index:0}.btn:hover::after{transform:none}.btn span{position:relative;z-index:1}.btn.orange{background:var(--orange);color:#fff}.btn.orange::after{background:var(--ink)}
+.mnav{display:none;width:40px;height:40px;background:var(--ink);place-items:center}.mnav b{width:16px;height:1px;background:var(--concrete);position:relative}.mnav b::before,.mnav b::after{content:"";position:absolute;left:0;width:16px;height:1px;background:var(--concrete)}.mnav b::before{top:-5px}.mnav b::after{top:5px}
+
+.hero{padding:130px 0 0;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:end}
+.hero-kicker{display:flex;align-items:center;gap:12px;margin-bottom:20px}.hero-kicker span{width:36px;height:1px;background:var(--orange)}
+.hero h1{font-family:var(--display);font-size:clamp(90px,15vw,220px);line-height:.77;letter-spacing:.01em;font-weight:400;text-transform:uppercase;position:relative;z-index:2}
+.hero h1 .row{display:block}.hero h1 .out{color:transparent;-webkit-text-stroke:2px var(--ink)}.hero h1 .orange{color:var(--orange)}
+.hero-copy{max-width:430px;margin-left:auto;padding-bottom:24px}
+.hero-copy p{font-size:13px;line-height:1.8;color:#4f5048;margin-bottom:24px}
+.hero-copy .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.hero-copy .note{font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.8}
+.hero-visual{position:relative;margin-top:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;background:rgba(239,235,226,.35)}
+.hero-visual .labels{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.hero-visual svg{width:100%;height:auto}
+.hero-strip{background:var(--orange);color:#fff;margin-top:0;padding:11px 0;overflow:hidden;transform:rotate(-.7deg);width:104%;margin-left:-2%}
+.strip-track{display:flex;width:max-content;gap:30px;animation:run 28s linear infinite;font-family:var(--display);font-size:22px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}.strip-track i{font-style:normal;align-self:center;font-size:9px}@keyframes run{to{transform:translateX(-50%)}}
+
+.section{padding:100px 0}
+.head{display:grid;grid-template-columns:.55fr 1.45fr;gap:40px;align-items:end;margin-bottom:42px}
+.head h2{font-family:var(--display);font-size:clamp(62px,8vw,120px);line-height:.82;letter-spacing:.01em;text-transform:uppercase;font-weight:400}
+.head h2 .orange{color:var(--orange)}
+.head p{max-width:420px;justify-self:end;font-size:12px;line-height:1.8;color:#56574e;border-left:2px solid var(--orange);padding-left:16px}
+.services{border-top:1px solid var(--ink)}
+.srow{display:grid;grid-template-columns:70px 1.2fr 1fr 34px;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);position:relative;overflow:hidden;transition:.25s}
+.srow::before{content:"";position:absolute;inset:0;background:var(--orange);transform:translateX(-101%);transition:.4s var(--ease);z-index:0}
+.srow:hover::before{transform:none}.srow:hover{color:#fff;padding-left:12px}.srow>*{position:relative;z-index:1}
+.srow .no{font-family:var(--mono);font-size:10px;color:var(--orange)}.srow:hover .no{color:#fff}
+.srow h3{font-family:var(--display);font-size:38px;line-height:.95;letter-spacing:.02em;text-transform:uppercase;font-weight:400}
+.srow p{font-size:11px;line-height:1.6;color:#5b5c52}.srow:hover p{color:rgba(255,255,255,.8)}
+.srow .arrow{font-family:var(--mono);font-size:18px;text-align:right}
+
+.manifesto{background:var(--ink);color:var(--concrete);padding:90px 0;position:relative;overflow:hidden}
+.manifesto::after{content:"ССС";position:absolute;right:-20px;bottom:-80px;font-family:var(--display);font-size:340px;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(216,212,201,.12);letter-spacing:.02em}
+.manifesto-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:70px;align-items:start;position:relative;z-index:1}
+.manifesto blockquote{font-family:var(--display);font-size:clamp(44px,5.5vw,82px);line-height:.9;letter-spacing:.015em;text-transform:uppercase;font-weight:400}
+.manifesto blockquote em{font-style:normal;color:var(--orange)}
+.manifesto .side{border-top:1px solid rgba(216,212,201,.3);padding-top:16px}.manifesto .side p{font-size:11px;line-height:1.8;color:#a8a79e}.manifesto .side b{display:block;font-family:var(--display);font-size:52px;line-height:1;color:var(--orange);margin:16px 0 3px}.manifesto .side span{font-family:var(--mono);font-size:7px;letter-spacing:.12em;text-transform:uppercase;color:#8d8c84}
+
+.projects{padding:100px 0;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.proj-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:14px}
+.proj{position:relative;overflow:hidden;border:1px solid var(--line);min-height:360px;background:var(--concrete2)}
+.proj svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .9s var(--ease)}.proj:hover svg{transform:scale(1.03)}
+.proj .info{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;display:flex;justify-content:space-between;align-items:end;gap:16px;background:rgba(27,28,25,.82);color:var(--concrete);padding:13px 15px;backdrop-filter:blur(8px)}
+.proj .info h3{font-family:var(--display);font-size:27px;line-height:1;text-transform:uppercase;font-weight:400}.proj .info span{font-family:var(--mono);font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:#b9b7ad}
+.proj.small{min-height:360px}.proj-grid .col{display:grid;gap:14px}.proj.wide{min-height:280px}
+
+.stats{padding:34px 0;border-bottom:1px solid var(--line)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.stat{border-left:1px solid var(--line);padding-left:18px}.stat:first-child{border-left:0;padding-left:0}
+.stat b{font-family:var(--display);font-size:48px;line-height:1;color:var(--ink);font-weight:400;display:block}.stat b span{color:var(--orange)}
+.stat > span{font-family:var(--mono);font-size:7px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-top:4px}
+
+.ba-section{padding:100px 0}
+.ba-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center}
+.ba h2{font-family:var(--display);font-size:clamp(58px,7vw,104px);line-height:.82;text-transform:uppercase;font-weight:400;margin:10px 0 18px}.ba h2 .orange{color:var(--orange)}
+.ba p{font-size:12px;line-height:1.8;color:#53544b;max-width:330px}
+.ba .spec{margin-top:22px;border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ba{position:relative;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--ink);--pos:55%;background:#7d7d72;box-shadow:10px 10px 0 rgba(27,28,25,.15)}
+.ba-layer{position:absolute;inset:0}.ba-layer svg{width:100%;height:100%}.ba-after{clip-path:inset(0 0 0 var(--pos))}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:var(--orange);z-index:3;pointer-events:none}
+.ba-knob{position:absolute;left:var(--pos);top:50%;transform:translate(-50%,-50%);width:50px;height:50px;background:var(--paper);border:1px solid var(--ink);display:grid;place-items:center;z-index:4;pointer-events:none;font-family:var(--mono);font-size:13px}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:6}
+.ba-tag{position:absolute;top:12px;z-index:3;font-family:var(--mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--concrete);padding:5px 8px}.ba-tag.before{left:12px}.ba-tag.after{right:12px;background:var(--orange);color:#fff}
+
+.calc{padding:100px 0;background:var(--ink);color:var(--concrete)}
+.calc .eyebrow{color:var(--orange)}
+.calc-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+.calc-copy h2{font-family:var(--display);font-size:clamp(60px,7vw,104px);line-height:.82;text-transform:uppercase;font-weight:400;margin:10px 0 18px}.calc-copy h2 .orange{color:var(--orange)}
+.calc-copy p{font-size:12px;line-height:1.8;color:#a5a49a;max-width:380px}
+.calc-list{margin-top:24px;border-top:1px solid rgba(216,212,201,.25)}.calc-list div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(216,212,201,.15);font-family:var(--mono);font-size:8px;letter-spacing:.06em;text-transform:uppercase;color:#9b9a90}.calc-list b{color:var(--orange);font-weight:400}
+.panel{border:1px solid rgba(216,212,201,.35);padding:28px;background:rgba(255,255,255,.025)}
+.field{margin-bottom:20px}.field label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:#a5a49a;margin-bottom:9px}.field output{color:var(--orange);font-size:10px}
+input[type=range]{width:100%;-webkit-appearance:none;height:3px;background:#4f5049;outline:none}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:var(--orange);border:3px solid var(--ink);box-shadow:0 0 0 1px var(--orange);cursor:grab}input[type=range]::-moz-range-thumb{width:12px;height:12px;background:var(--orange);border:3px solid var(--ink);cursor:grab}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.seg label{border:1px solid rgba(216,212,201,.3);padding:11px 4px;text-align:center;font-family:var(--mono);font-size:8px;text-transform:uppercase;cursor:pointer;color:#b0afa5}.seg input{display:none}.seg label:has(input:checked){background:var(--orange);border-color:var(--orange);color:#fff}
+.switch{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(216,212,201,.2);padding:13px 0;font-family:var(--mono);font-size:8px;text-transform:uppercase;color:#b0afa5;gap:12px}.switch input{appearance:none;width:38px;height:20px;background:#4f5049;border-radius:2px;position:relative;cursor:pointer;transition:.2s;flex:0 0 auto}.switch input::after{content:"";position:absolute;width:14px;height:14px;background:var(--concrete);top:3px;left:3px;transition:.2s}.switch input:checked{background:var(--orange)}.switch input:checked::after{left:21px}
+.total{border-top:1px solid var(--orange);margin-top:14px;padding-top:16px;display:flex;justify-content:space-between;align-items:end;gap:14px}.total small{font-family:var(--mono);font-size:7px;text-transform:uppercase;letter-spacing:.1em;color:#8d8c84;display:block;margin-bottom:4px}.total strong{font-family:var(--display);font-size:44px;font-weight:400;line-height:1;color:var(--orange);white-space:nowrap}
+.panel .btn{width:100%;margin-top:16px}.fine{font-family:var(--mono);font-size:7px;line-height:1.6;color:#727169;margin-top:8px}
+
+footer{background:#10110f;color:var(--concrete);padding:56px 0 22px}
+.foot{display:grid;grid-template-columns:1.4fr .8fr .9fr;gap:34px;padding-bottom:30px;border-bottom:1px solid rgba(216,212,201,.2)}
+.foot p{font-size:10px;line-height:1.8;color:#89887f;max-width:330px;margin-top:12px}
+.foot h4{font-family:var(--mono);font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:#626159;margin-bottom:12px}.foot a{display:block;font-size:11px;line-height:1.9;color:#bfbeb4}.foot a:hover{color:var(--orange)}
+.foot-bottom{display:flex;justify-content:space-between;gap:12px;padding-top:16px;font-family:var(--mono);font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:#626159;flex-wrap:wrap}
+
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;visibility:hidden;opacity:0;transition:.3s}.modal.open{visibility:visible;opacity:1}
+.modal-back{position:absolute;inset:0;background:rgba(16,17,15,.8);backdrop-filter:blur(8px)}
+.modal-card{position:relative;width:min(450px,100%);background:var(--concrete);color:var(--ink);padding:34px;border-top:4px solid var(--orange)}
+.modal-close{position:absolute;right:12px;top:12px;width:30px;height:30px;background:var(--ink);color:var(--concrete);display:grid;place-items:center;font-size:16px}
+.modal-card h3{font-family:var(--display);font-size:38px;line-height:.9;text-transform:uppercase;font-weight:400;margin:8px 0 9px}
+.modal-card p{font-size:10px;line-height:1.7;color:#5c5d53;margin-bottom:16px}
+.modal-card input{width:100%;border:1px solid var(--ink);background:var(--paper);padding:12px;font-family:var(--mono);font-size:15px;outline:none;margin-bottom:5px}.modal-card input:focus{box-shadow:3px 3px 0 var(--orange)}
+.form-error{font-family:var(--mono);font-size:8px;color:#b33f1b;min-height:15px}.form-success{display:none;font-family:var(--mono);font-size:8px;line-height:1.6;color:#3f5a3b;margin-top:8px}.form-success.show{display:block}
+.modal-card .btn{width:100%;margin-top:7px}.modal-card .fine{color:#6b6c61}
+
+@media(max-width:1000px){.wrap{width:min(100% - 38px,760px)}.menu{display:none}.mnav{display:grid}.head-phone{display:none}.hero-grid{grid-template-columns:1fr}.hero-copy{max-width:500px;margin:0}.hero h1{font-size:clamp(80px,20vw,160px)}.head{grid-template-columns:1fr;gap:18px}.head p{justify-self:start}.srow{grid-template-columns:45px 1fr 30px}.srow p{display:none}.manifesto-grid,.ba-grid,.calc-grid{grid-template-columns:1fr;gap:30px}.proj-grid{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}.stats-grid{grid-template-columns:1fr 1fr;gap:20px}.stat:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:620px){.wrap{width:calc(100% - 28px)}.hero{padding-top:110px}.hero h1{font-size:clamp(70px,22vw,110px)}.srow h3{font-size:28px}.proj .info{flex-direction:column;align-items:start;gap:5px}.foot{grid-template-columns:1fr}.seg{grid-template-columns:1fr}.stats-grid{grid-template-columns:1fr 1fr}.panel,.modal-card{padding:22px}.total strong{font-size:36px}.manifesto::after{font-size:220px}}
+</style>
+</head>
+<body>
+<header id="header">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark">S</span><span class="logo-text">Современные<br>строительные системы<small>фасады · кровля · полы</small></span></a>
+    <nav class="menu" id="menu"><a href="#systems">Системы</a><a href="#projects">Объекты</a><a href="#transformation">До / после</a><a href="#calc">Расчёт</a><a href="#contacts">Контакты</a></nav>
+    <div class="head-right"><a class="head-phone" href="tel:+79772572422">+7-977-257-24-22</a><button class="btn orange" data-open-modal><span>Обсудить объект</span></button><button class="mnav" id="mnav" aria-label="Меню"><b></b></button></div>
+  </div>
+</header>
+<main id="top">
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div><div class="hero-kicker reveal"><span></span><b class="eyebrow">Инженерные системы · Москва</b></div><h1 class="reveal d1"><span class="row">Современные</span><span class="row out">строительные</span><span class="row orange">системы</span></h1></div>
+      <div class="hero-copy reveal d2"><p>Фасады, кровля, промышленные полы и реконструкция. Работаем с объектами, где ошибка стоит дорого — и не позволяем ей случиться.</p><div class="row"><button class="btn orange" data-open-modal><span>Запросить расчёт</span></button><a class="btn" href="#systems"><span>Наши системы</span></a></div><div class="note" style="margin-top:18px">собственное производство · шеф-монтаж · гарантия 7 лет</div></div>
+    </div>
+    <div class="hero-visual reveal d3" data-tilt data-parallax=".015">
+      <div class="labels"><span>разрез / узел фасада</span><span>М 1:20</span></div>
+      <svg viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg" aria-label="Схема фасадной системы">
+        <rect x="30" y="30" width="1140" height="240" fill="none" stroke="#1b1c19" stroke-opacity=".3"/>
+        <path d="M70 260V80h300v180M370 260V120h280v140M650 260V60h230v200M880 260V100h250v160" stroke="#1b1c19" stroke-width="1.2"/>
+        <path d="M70 110h300M370 150h280M650 90h230M880 130h250" stroke="#1b1c19" stroke-opacity=".4"/>
+        <path d="M70 200h300M370 220h280M650 170h230M880 210h250" stroke="#f25a1f" stroke-width="2"/>
+        <path d="M50 80h1150M50 260h1150" stroke="#1b1c19" stroke-width=".7"/>
+        <circle cx="650" cy="60" r="5" fill="#f25a1f"/><circle cx="880" cy="100" r="5" fill="#f25a1f"/>
+        <text x="70" y="290" font-family="IBM Plex Mono" font-size="8" fill="#75766c">ВЕНТФАСАД / КЕРАМОГРАНИТ</text>
+        <text x="370" y="290" font-family="IBM Plex Mono" font-size="8" fill="#75766c">КРОВЛЯ / ПВХ-МЕМБРАНА</text>
+        <text x="650" y="290" font-family="IBM Plex Mono" font-size="8" fill="#75766c">ПОЛ / ТОППИНГ</text>
+        <text x="880" y="290" font-family="IBM Plex Mono" font-size="8" fill="#75766c">РЕКОНСТРУКЦИЯ</text>
+      </svg>
+    </div>
+  </section>
+  <div class="hero-strip"><div class="strip-track"><span>фасады</span><i>■</i><span>кровля</span><i>■</i><span>промышленные полы</span><i>■</i><span>реконструкция</span><i>■</i><span>шеф-монтаж</span><i>■</i><span>фасады</span><i>■</i><span>кровля</span><i>■</i><span>промышленные полы</span><i>■</i><span>реконструкция</span></div></div>
+
+  <section class="wrap section" id="systems">
+    <div class="head reveal"><div><p class="eyebrow">01 / Системы</p><h2>Пять<br><span class="orange">решений.</span></h2></div><p>Не продаём «материалы». Собираем систему, которая держит тепло, воду и время. С расчётом, узлами и гарантией.</p></div>
+    <div class="services">
+      <div class="srow reveal"><span class="no">01</span><h3>Вентилируемые фасады</h3><p>Керамогранит, металл, HPL. Расчёт ветровых нагрузок, узлы примыканий, шеф-монтаж.</p><span class="arrow">↗</span></div>
+      <div class="srow reveal"><span class="no">02</span><h3>Кровельные системы</h3><p>ПВХ-мембрана, наплавляемая кровля, водосток. От проекта до испытаний водой.</p><span class="arrow">↗</span></div>
+      <div class="srow reveal"><span class="no">03</span><h3>Промышленные полы</h3><p>Топпинг, эпоксид, полиуретан. Под нагрузку, а не «как обычно».</p><span class="arrow">↗</span></div>
+      <div class="srow reveal"><span class="no">04</span><h3>Реконструкция</h3><p>Замена фасадов и кровли на действующих объектах. Работаем без остановки производства.</p><span class="arrow">↗</span></div>
+      <div class="srow reveal"><span class="no">05</span><h3>Технический аудит</h3><p>Обследование, тепловизия, протоколы. Находим причину протечки, а не следствие.</p><span class="arrow">↗</span></div>
+    </div>
+  </section>
+
+  <section class="manifesto">
+    <div class="wrap manifesto-grid"><div class="reveal"><blockquote>Надёжность — это <em>не обещание.</em> Это расчёт.</blockquote></div><div class="side reveal d1"><p>Каждый узел проверен инженером, каждая партия — на входе. Поэтому мы даём гарантию 7 лет и не прячемся за производителем.</p><b><span data-count="21">0</span></b><span>лет в промышленном строительстве</span></div></div>
+  </section>
+
+  <section class="projects" id="projects">
+    <div class="wrap"><div class="head reveal"><div><p class="eyebrow">02 / Объекты</p><h2>Масштаб<br><span class="orange">и детали.</span></h2></div><p>Логистические комплексы, производственные цеха, торговые центры. Чем больше объект, тем важнее мелкий узел.</p></div>
+      <div class="proj-grid">
+        <div class="proj wide reveal"><svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="420" fill="#aeb0a4"/><rect x="40" y="180" width="720" height="190" fill="#d6d2c7"/><path d="M40 180 400 60l360 120" fill="#8e9185"/><path d="M40 180h720" stroke="#6e7167" stroke-width="2"/><path d="M120 180v190M240 180v190M360 180v190M480 180v190M600 180v190M720 180v190" stroke="#bfbbae"/><rect x="80" y="220" width="90" height="50" fill="#f25a1f" opacity=".7"/><rect x="300" y="220" width="90" height="50" fill="#c9c5ba"/><path d="M400 60v120" stroke="#6e7167" stroke-dasharray="4 4"/><text x="40" y="405" font-family="IBM Plex Mono" font-size="10" fill="#4f5148">ЛОГИСТИЧЕСКИЙ КОМПЛЕКС / 38 000 М²</text></svg><div class="info"><h3>Логистический хаб «Север»</h3><span>фасад · кровля · полы</span></div></div>
+        <div class="col"><div class="proj small reveal d1"><svg viewBox="0 0 500 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="500" height="360" fill="#b8b9ad"/><rect x="40" y="140" width="420" height="180" fill="#d8d4c9"/><path d="M40 140 250 50l210 90" fill="#85887d"/><rect x="70" y="180" width="90" height="60" fill="#f25a1f"/><rect x="220" y="180" width="90" height="60" fill="#bbb7ab"/><rect x="360" y="180" width="60" height="60" fill="#a9ab9f"/><text x="40" y="345" font-family="IBM Plex Mono" font-size="9" fill="#4f5148">ЦЕХ / 12 400 М²</text></svg><div class="info"><h3>Производственный цех</h3><span>полы · реконструкция</span></div></div><div class="proj small reveal d2"><svg viewBox="0 0 500 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="500" height="360" fill="#c9c5b9"/><rect x="40" y="120" width="420" height="200" fill="#e0dcd1"/><path d="M40 120 250 40l210 80" fill="#9c9e92"/><path d="M90 160h320v120H90z" fill="#c9c5b9" stroke="#8d8f83"/><path d="M120 200h80M120 230h140M120 260h100" stroke="#f25a1f" stroke-width="3"/><text x="40" y="345" font-family="IBM Plex Mono" font-size="9" fill="#4f5148">ТЦ / 21 000 М²</text></svg><div class="info"><h3>Торговый центр</h3><span>фасад · аудит</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats"><div class="wrap stats-grid"><div class="stat"><b><span data-count="21">0</span></b><span>лет опыта</span></div><div class="stat"><b><span data-count="380">0</span>+</b><span>объектов сдано</span></div><div class="stat"><b><span data-count="1.4">0</span> млн м²</b><span>систем смонтировано</span></div><div class="stat"><b><span data-count="7">0</span> лет</b><span>гарантия</span></div></div></section>
+
+  <section class="wrap ba-section">
+    <div class="ba-grid">
+      <div class="ba reveal"><p class="eyebrow">03 / До и после</p><h2>Старый цех.<br><span class="orange">Новая<br>система.</span></h2><p>Замена кровли и полов на действующем производстве. Без остановки линии — по этапам и с ежедневным контролем.</p><div class="spec"><span>площадь · 12 400 м²</span><span>срок · 74 дня</span></div></div>
+      <div class="reveal d1"><div class="ba" id="ba">
+        <div class="ba-layer ba-before"><svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-label="Цех до"><rect width="800" height="500" fill="#77786e"/><rect x="30" y="40" width="740" height="390" fill="#9d9e92"/><path d="M30 330h740" stroke="#5f6057" stroke-width="3"/><path d="M80 40v290M220 40v290M360 40v290M500 40v290M640 40v290" stroke="#85867a" stroke-width="2"/><path d="M100 120l60 60M160 120l-60 60M420 200l50 50M470 200l-50 50" stroke="#68695f" stroke-width="3"/><rect x="90" y="350" width="180" height="55" fill="#6b6c62"/><rect x="380" y="350" width="220" height="55" fill="#6b6c62"/><text x="30" y="470" font-family="IBM Plex Mono" font-size="10" fill="#d8d4c9">ДО / ИЗНОС КОНСТРУКЦИЙ</text></svg></div>
+        <div class="ba-layer ba-after"><svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-label="Цех после"><rect width="800" height="500" fill="#c9c5b9"/><rect x="30" y="40" width="740" height="390" fill="#e3dfd4"/><path d="M30 330h740" stroke="#b9b5aa" stroke-width="2"/><path d="M80 40v290M220 40v290M360 40v290M500 40v290M640 40v290" stroke="#cecabe" stroke-width="1"/><rect x="80" y="90" width="640" height="70" fill="#1b1c19"/><path d="M80 125h640" stroke="#f25a1f" stroke-width="3"/><rect x="90" y="350" width="180" height="55" fill="#f25a1f"/><rect x="380" y="350" width="220" height="55" fill="#a8ad9f"/><path d="M80 380h640" stroke="#ffffff" stroke-opacity=".3"/><text x="30" y="470" font-family="IBM Plex Mono" font-size="10" fill="#1b1c19">ПОСЛЕ / СИСТЕМА ССС</text></svg></div>
+        <div class="ba-line"></div><div class="ba-knob">↔</div><input class="ba-range" type="range" min="0" max="100" value="55" aria-label="До и после"><span class="ba-tag before">до</span><span class="ba-tag after">после</span>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="calc" id="calc">
+    <div class="wrap calc-grid">
+      <div class="calc-copy reveal"><p class="eyebrow">04 / Расчёт</p><h2>Площадь.<br><span class="orange">Система.</span><br>Цена.</h2><p>Предварительный бюджет по площади. Точный расчёт — после технического аудита и определения нагрузок.</p><div class="calc-list"><div><span>Выезд инженера</span><b>бесплатно</b></div><div><span>Технический аудит</span><b>от 18 000 ₽</b></div><div><span>Шеф-монтаж</span><b>включён</b></div></div></div>
+      <div class="panel reveal d1">
+        <div class="field"><label>Система</label><div class="seg"><label><input type="radio" name="sys" value="4200" checked data-calc>Фасад</label><label><input type="radio" name="sys" value="3600" data-calc>Кровля</label><label><input type="radio" name="sys" value="2900" data-calc>Полы</label></div></div>
+        <div class="field"><label for="area">Площадь <output id="areav">1 200 м²</output></label><input id="area" type="range" min="200" max="20000" step="100" value="1200" data-calc></div>
+        <div class="field"><label>Сложность объекта</label><div class="seg"><label><input type="radio" name="complex" value="1" checked data-calc>Типовой</label><label><input type="radio" name="complex" value="1.12" data-calc>Сложный</label><label><input type="radio" name="complex" value="1.25" data-calc>Уникальный</label></div></div>
+        <label class="switch"><span>Демонтаж старой системы <small style="display:block;color:#8d8c84">+ 1 200 ₽ / м²</small></span><input type="checkbox" id="demo" data-calc></label>
+        <div class="total"><div><small>Ориентировочный бюджет</small><span style="font-family:var(--mono);font-size:7px;color:#8d8c84" id="breakdown">1 200 м² × 4 200 ₽</span></div><strong id="price">0 ₽</strong></div>
+        <button class="btn orange" data-open-modal><span>Запросить точный расчёт</span></button><p class="fine">Расчёт не является офертой. Стоимость зависит от нагрузок, логистики и состояния основания.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="contacts">
+  <div class="wrap"><div class="foot"><div><a class="logo" href="#top"><span class="logo-mark">S</span><span class="logo-text">Современные<br>строительные системы<small>фасады · кровля · полы</small></span></a><p>Инженерные системы для промышленных и коммерческих объектов. Москва и Московская область.</p></div><div><h4>Контакты</h4><a href="tel:+79772572422">+7-977-257-24-22</a><a href="https://2gis.ru/moscow/firm/70000001113708349" target="_blank" rel="noopener">Карточка в 2ГИС ↗</a><p style="margin-top:8px">Москва · выезд по объекту</p></div><div><h4>Режим</h4><p>Пн–Пт 9:00–19:00<br>приём заявок круглосуточно<br>шеф-монтаж по РФ</p></div></div><div class="foot-bottom"><span>© <span id="year8">2026</span> Современные строительные системы</span><span>Москва · инженерные системы</span><a href="#top">Наверх ↑</a></div></div>
+</footer>
+<div class="modal" id="modal8" role="dialog" aria-modal="true"><div class="modal-back" data-close-modal></div><div class="modal-card"><button class="modal-close" data-close-modal aria-label="Закрыть">×</button><p class="eyebrow">Заявка на расчёт</p><h3>Обсудим<br>объект.</h3><p>Оставьте телефон — инженер свяжется, уточнит площадь и вышлет предварительное решение.</p><form id="lead8" novalidate><input type="tel" id="phone8" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required><div class="form-error" id="err8"></div><button class="btn orange" type="submit"><span>Отправить заявку</span></button><p class="fine">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p><div class="form-success" id="ok8">Заявка принята. Инженер свяжется с вами в рабочее время.</div></form></div></div>
+<script>
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)],fmt=n=>new Intl.NumberFormat('ru-RU').format(Math.round(n));
+const hdr=$('#header');addEventListener('scroll',()=>{hdr.classList.toggle('scrolled',scrollY>20);$$('[data-parallax]').forEach(el=>{const r=el.getBoundingClientRect();el.style.transform=`translateY(${(r.top-innerHeight/2)*.015}px)`})},{passive:true});
+$('#mnav').addEventListener('click',()=>$('#menu').classList.toggle('open'));$$('#menu a').forEach(a=>a.addEventListener('click',()=>$('#menu').classList.remove('open')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.reveal').forEach(e=>io.observe(e));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,end=+el.dataset.count;let st=null;const tick=t=>{st??=t;const p=Math.min(1,(t-st)/1500);el.textContent=(end%1?end*(1-Math.pow(1-p,3)):Math.round(end*(1-Math.pow(1-p,3)))).toLocaleString('ru-RU');if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);cio.unobserve(el)}),{threshold:.5});$$('[data-count]').forEach(e=>cio.observe(e));
+$$('[data-tilt]').forEach(card=>{card.addEventListener('pointermove',e=>{if(innerWidth<760)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(900px) rotateY(${x*6}deg) rotateX(${-y*6}deg)`});card.addEventListener('pointerleave',()=>card.style.transform='')});
+const ba=$('#ba'),range=$('#ba .ba-range');range.addEventListener('input',()=>ba.style.setProperty('--pos',range.value+'%'));
+const area=$('#area'),areav=$('#areav'),price=$('#price'),demo=$('#demo'),breakdown=$('#breakdown');
+function calc8(){const a=+area.value,sys=+$('input[name=sys]:checked').value,c=+$('input[name=complex]:checked').value,d=demo.checked?1200:0,total=a*(sys*c+d);areav.textContent=fmt(a)+' м²';price.textContent=fmt(total)+' ₽';breakdown.textContent=`${fmt(a)} м² × ${fmt(sys*c)} ₽${d?' + демонтаж':''}`}
+$$('[data-calc]').forEach(e=>e.addEventListener('input',calc8));calc8();
+const modal=$('#modal8'),phone=$('#phone8'),err=$('#err8'),form=$('#lead8');
+$$('[data-open-modal]').forEach(b=>b.addEventListener('click',()=>{modal.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>phone.focus(),200)}));
+$$('[data-close-modal]').forEach(b=>b.addEventListener('click',()=>{modal.classList.remove('open');document.body.style.overflow=''}));addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.remove('open');document.body.style.overflow=''}});
+phone.addEventListener('input',()=>{let d=phone.value.replace(/\D/g,'');if(!d){phone.value='';return}if(d[0]==='8')d='7'+d.slice(1);if(d[0]!=='7')d='7'+d;d=d.slice(0,11);let o='+7';if(d.length>1)o+=' ('+d.slice(1,4);if(d.length>=4)o+=') '+d.slice(4,7);if(d.length>=7)o+='-'+d.slice(7,9);if(d.length>=9)o+='-'+d.slice(9,11);phone.value=o});
+form.addEventListener('submit',e=>{e.preventDefault();if(phone.value.replace(/\D/g,'').length!==11){err.textContent='Введите номер полностью.';return}err.textContent='';form.querySelector('button[type=submit]').style.display='none';$('#ok8').classList.add('show')});$('#year8').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
