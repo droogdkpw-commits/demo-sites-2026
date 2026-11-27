@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Московский строительный холдинг — комплексное строительство и реконструкция</title>
+<meta name="description" content="Московский строительный холдинг: монолит, фасады, реконструкция и комплексная застройка. Инженерная точность, авторский надзор, сдача в срок.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f2ed;--ink:#122027;--navy:#0c1a22;--stone:#d8d8cf;--grey:#8b9494;--gold:#b08d57;--line:rgba(18,32,39,.17);--display:"Syne",sans-serif;--body:"Inter",Arial,sans-serif;--mono:"IBM Plex Mono",monospace;--ease:cubic-bezier(.22,.75,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(90deg,transparent calc(100% - 1px),rgba(18,32,39,.055) 1px);background-size:8.3333% 100%}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}svg{display:block;max-width:100%}::selection{background:var(--gold);color:var(--navy)}
+.wrap{width:min(1320px,calc(100% - 86px));margin:0 auto;position:relative;z-index:1}
+.eyebrow{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.reveal{opacity:0;transform:translateY(26px);transition:.85s var(--ease)}.reveal.in{opacity:1;transform:none}.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+header{position:fixed;inset:0 0 auto;z-index:50;border-bottom:1px solid transparent;transition:.3s}
+header.scrolled{background:rgba(242,242,237,.93);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav{height:88px;display:flex;align-items:center;justify-content:space-between;gap:26px}
+.logo{display:flex;align-items:center;gap:13px}
+.logo-mark{width:42px;height:42px;border:1px solid var(--ink);display:grid;place-items:center;font-family:var(--display);font-size:11px;font-weight:600;letter-spacing:.03em}
+.logo-text{font-family:var(--display);font-size:13px;font-weight:600;line-height:1.2;max-width:180px;text-transform:uppercase;letter-spacing:.03em}
+.menu{display:flex;gap:28px;font-size:11px;letter-spacing:.03em}.menu a{position:relative;padding:7px 0;color:#4f5d60}.menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:.25s}.menu a:hover::after{width:100%}
+.head-right{display:flex;align-items:center;gap:22px}.head-phone{font-family:var(--mono);font-size:11px;letter-spacing:.03em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border:1px solid var(--ink);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:500;transition:.25s;background:transparent}
+.btn:hover{background:var(--ink);color:var(--bg)}.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}.btn.gold:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.mnav{display:none;width:42px;height:42px;border:1px solid var(--line);place-items:center}.mnav b{width:17px;height:1px;background:var(--ink);position:relative}.mnav b::before,.mnav b::after{content:"";position:absolute;left:0;width:17px;height:1px;background:var(--ink)}.mnav b::before{top:-5px}.mnav b::after{top:5px}
+
+.rail{position:fixed;left:20px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;z-index:20;font-family:var(--mono);font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:#7c8889;display:flex;align-items:center;gap:14px}
+.rail::before{content:"";width:1px;height:54px;background:var(--line)}
+.hero{padding:170px 0 40px;position:relative}
+.hero-outline{position:absolute;right:-10px;top:80px;font-family:var(--display);font-size:clamp(160px,24vw,360px);font-weight:700;line-height:.75;color:transparent;-webkit-text-stroke:1px rgba(18,32,39,.09);letter-spacing:-.08em;pointer-events:none;user-select:none}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:60px;align-items:end;position:relative}
+.hero-copy{padding-bottom:12px}
+.hero-index{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:9px;letter-spacing:.17em;color:var(--grey);margin-bottom:26px}.hero-index span{width:32px;height:1px;background:var(--gold)}
+.hero h1{font-family:var(--display);font-size:clamp(55px,7.2vw,106px);line-height:.88;font-weight:500;letter-spacing:-.06em}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero-sub{max-width:430px;margin-top:30px;font-size:14px;line-height:1.8;color:#526064}
+.hero-actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:34px;margin-top:44px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap}.hero-meta div{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}.hero-meta b{display:block;font-family:var(--display);font-size:19px;color:var(--ink);letter-spacing:-.02em;margin-bottom:3px}
+.elevation{border:1px solid var(--line);background:rgba(216,216,207,.4);padding:22px 22px 14px;position:relative;min-height:470px;display:flex;flex-direction:column;justify-content:space-between}
+.elevation .cap{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:var(--grey);text-transform:uppercase}
+.elevation svg{margin:18px auto;width:100%;max-width:460px}
+.elevation .dim{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8px;color:var(--grey);letter-spacing:.1em;border-top:1px solid var(--line);padding-top:10px}
+.draw{stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 3s .3s var(--ease) forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;overflow:hidden;margin-top:48px}.marquee-inner{display:flex;width:max-content;gap:30px;animation:run 35s linear infinite;font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#657174}.marquee-inner i{color:var(--gold);font-style:normal}@keyframes run{to{transform:translateX(-50%)}}
+
+.section{padding:110px 0}
+.head{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;margin-bottom:50px;align-items:end}
+.head h2{font-family:var(--display);font-weight:500;font-size:clamp(38px,4.7vw,64px);line-height:.96;letter-spacing:-.05em}
+.head p{max-width:480px;justify-self:end;font-size:13px;line-height:1.8;color:#566367;border-left:1px solid var(--gold);padding-left:20px}
+.manifesto{background:var(--navy);color:var(--bg);padding:100px 0;position:relative;overflow:hidden}
+.manifesto::after{content:"";position:absolute;width:560px;height:560px;border:1px solid rgba(242,242,237,.1);border-radius:50%;right:-200px;top:-220px}
+.manifesto .eyebrow{color:var(--gold)}
+.manifesto-grid{display:grid;grid-template-columns:1.4fr .6fr;gap:70px;align-items:start}
+.manifesto h2{font-family:var(--display);font-weight:400;font-size:clamp(34px,4.3vw,58px);line-height:1.08;letter-spacing:-.04em;max-width:850px}
+.manifesto h2 em{font-style:normal;color:var(--gold)}
+.manifesto-side{border-top:1px solid rgba(242,242,237,.25);padding-top:18px}
+.manifesto-side p{font-size:12px;line-height:1.8;color:#9eabad;margin-bottom:22px}
+.manifesto-side .num{font-family:var(--display);font-size:58px;line-height:1;color:var(--gold);letter-spacing:-.05em}
+.manifesto-side small{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:#718184;margin-top:6px}
+
+.services{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:start}
+.service-index{border-top:1px solid var(--line)}
+.srow{display:grid;grid-template-columns:48px 1fr auto;gap:18px;padding:24px 0;border-bottom:1px solid var(--line);align-items:start;transition:.25s;cursor:default}
+.srow:hover{padding-left:10px;background:rgba(176,141,87,.05)}
+.srow .n{font-family:var(--mono);font-size:9px;color:var(--gold);padding-top:5px}
+.srow h3{font-family:var(--display);font-size:25px;font-weight:500;line-height:1.1;letter-spacing:-.03em;margin-bottom:6px}
+.srow p{font-size:11px;line-height:1.65;color:#687578;max-width:370px}
+.srow .arrow{font-family:var(--mono);font-size:14px;color:var(--gold);padding-top:3px}
+.service-visual{border:1px solid var(--line);background:#e7e7df;min-height:430px;position:relative;overflow:hidden;display:grid;place-items:center}
+.service-visual svg{width:88%;height:auto}
+.service-visual .tag{position:absolute;left:16px;bottom:14px;font-family:var(--mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:#667174}
+
+.projects{padding:110px 0;background:#e8e8e0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.project-table{border-top:1px solid var(--ink)}
+.pr-head,.pr-row{display:grid;grid-template-columns:2.2fr .8fr .7fr .5fr;gap:20px;align-items:center}
+.pr-head{padding:12px 0;font-family:var(--mono);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:#7a8688;border-bottom:1px solid var(--line)}
+.pr-row{padding:23px 0;border-bottom:1px solid var(--line);transition:.25s;position:relative;overflow:hidden}
+.pr-row::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:.35s var(--ease);z-index:0}
+.pr-row:hover::before{transform:none}.pr-row>*{position:relative;z-index:1;transition:.3s}.pr-row:hover{color:var(--bg);padding-left:12px}
+.pr-row h3{font-family:var(--display);font-size:23px;font-weight:500;letter-spacing:-.03em}
+.pr-row span{font-size:11px;color:#677477;transition:.3s}.pr-row:hover span{color:#aeb9b9}
+.pr-row .go{font-family:var(--mono);font-size:15px;text-align:right;color:var(--gold)}
+
+.ba-section{padding:110px 0}
+.ba-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:54px;align-items:center}
+.ba h2{font-family:var(--display);font-weight:500;font-size:clamp(36px,4.4vw,60px);line-height:.98;letter-spacing:-.05em;margin:12px 0 18px}
+.ba p{font-size:13px;line-height:1.8;color:#5d696c;max-width:330px}
+.ba legend{font-family:var(--mono);font-size:8px;letter-spacing:.15em;color:var(--grey);text-transform:uppercase;margin-top:22px;display:block}
+.ba{position:relative;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);--pos:56%;background:#c8ccc8;box-shadow:0 24px 60px rgba(18,32,39,.13)}
+.ba-layer{position:absolute;inset:0}.ba-layer svg{width:100%;height:100%}.ba-after{clip-path:inset(0 0 0 var(--pos))}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:1px;background:var(--gold);z-index:3;pointer-events:none;box-shadow:0 0 16px rgba(176,141,87,.7)}
+.ba-knob{position:absolute;left:var(--pos);top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:var(--bg);border:1px solid var(--gold);display:grid;place-items:center;z-index:4;pointer-events:none;font-family:var(--mono);font-size:11px;color:var(--gold)}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:6}
+.ba-tag{position:absolute;top:14px;z-index:3;font-family:var(--mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;padding:6px 9px;border:1px solid var(--line);background:rgba(242,242,237,.92)}.ba-tag.before{left:14px}.ba-tag.after{right:14px;background:var(--gold);border-color:var(--gold);color:var(--navy)}
+
+.calc{padding:110px 0;background:var(--navy);color:var(--bg)}
+.calc .eyebrow{color:var(--gold)}
+.calc-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+.calc-copy h2{font-family:var(--display);font-weight:500;font-size:clamp(36px,4.4vw,60px);line-height:.98;letter-spacing:-.05em;margin:12px 0 20px}
+.calc-copy p{font-size:13px;line-height:1.8;color:#9caaac;max-width:400px}
+.calc-list{margin-top:26px;border-top:1px solid rgba(242,242,237,.18)}
+.calc-list div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid rgba(242,242,237,.12);font-size:10px;color:#9caaac}.calc-list b{color:var(--bg);font-weight:400}
+.panel{border:1px solid rgba(242,242,237,.22);background:rgba(255,255,255,.025);padding:30px;backdrop-filter:blur(10px)}
+.field{margin-bottom:22px}.field label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:#93a1a3;margin-bottom:10px}.field output{color:var(--gold);font-size:11px;letter-spacing:.03em}
+input[type=range]{width:100%;-webkit-appearance:none;height:1px;background:#526266;outline:none}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--gold);border:4px solid var(--navy);box-shadow:0 0 0 1px var(--gold);cursor:grab}input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--gold);border:4px solid var(--navy);cursor:grab}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.seg label{border:1px solid rgba(242,242,237,.25);padding:12px 6px;text-align:center;font-size:10px;cursor:pointer;color:#a8b3b5;transition:.2s}.seg input{display:none}.seg label:has(input:checked){border-color:var(--gold);background:rgba(176,141,87,.15);color:var(--gold)}
+.checks{display:grid;gap:8px}.checks label{display:flex;justify-content:space-between;align-items:center;border:1px solid rgba(242,242,237,.18);padding:11px 12px;font-size:10px;color:#bcc6c7;cursor:pointer}.checks input{appearance:none;width:16px;height:16px;border:1px solid #728184;position:relative}.checks input:checked{background:var(--gold);border-color:var(--gold)}.checks input:checked::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:var(--navy);font-size:11px}
+.total{border-top:1px solid rgba(242,242,237,.25);margin-top:20px;padding-top:18px;display:flex;justify-content:space-between;align-items:end;gap:16px}.total small{font-family:var(--mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#93a1a3;display:block;margin-bottom:6px}.total strong{font-family:var(--display);font-size:38px;font-weight:500;line-height:1;color:var(--gold);letter-spacing:-.05em;white-space:nowrap}.panel .btn{width:100%;margin-top:18px;border-color:var(--gold);background:var(--gold);color:var(--navy)}.panel .btn:hover{background:var(--bg);border-color:var(--bg)}
+.fine{font-family:var(--mono);font-size:7px;line-height:1.6;color:#718184;margin-top:9px;letter-spacing:.02em}
+
+.steps{padding:100px 0}
+.step-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.step{padding:22px 22px 26px 0;border-right:1px solid var(--line);min-height:200px}.step:last-child{border-right:0;padding-right:0}.step .n{font-family:var(--mono);font-size:9px;color:var(--gold);letter-spacing:.1em}.step h3{font-family:var(--display);font-size:21px;font-weight:500;line-height:1.1;margin:28px 0 8px;letter-spacing:-.02em}.step p{font-size:11px;line-height:1.7;color:#657275;max-width:240px}
+
+footer{background:#0a151b;color:var(--bg);padding:60px 0 24px}
+.foot{display:grid;grid-template-columns:1.5fr .8fr .9fr;gap:40px;padding-bottom:36px;border-bottom:1px solid rgba(242,242,237,.16)}
+.foot .logo-mark{border-color:var(--gold);color:var(--gold)}.foot .logo-text{color:var(--bg)}
+.foot p{font-size:11px;line-height:1.8;color:#8d9b9d;max-width:340px;margin-top:14px}
+.foot h4{font-family:var(--mono);font-size:8px;letter-spacing:.17em;text-transform:uppercase;color:#6f8184;margin-bottom:13px}.foot a{display:block;font-size:12px;color:#c2cccc;line-height:1.9}.foot a:hover{color:var(--gold)}
+.foot-bottom{display:flex;justify-content:space-between;gap:14px;padding-top:18px;font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:#64777a;flex-wrap:wrap}
+
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;visibility:hidden;opacity:0;transition:.3s}.modal.open{visibility:visible;opacity:1}
+.modal-back{position:absolute;inset:0;background:rgba(8,17,22,.78);backdrop-filter:blur(9px)}
+.modal-card{position:relative;width:min(460px,100%);background:var(--bg);color:var(--ink);padding:36px;border-top:2px solid var(--gold)}
+.modal-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border:1px solid var(--line);display:grid;place-items:center;font-size:18px}.modal-close:hover{background:var(--ink);color:var(--bg)}
+.modal-card h3{font-family:var(--display);font-size:30px;font-weight:500;line-height:1.05;letter-spacing:-.04em;margin:9px 0 10px}
+.modal-card p{font-size:11px;line-height:1.7;color:#5e6b6e;margin-bottom:18px}
+.modal-card input{width:100%;border:1px solid var(--line);background:#e9e9e2;padding:13px;font-size:17px;outline:none;margin-bottom:5px}.modal-card input:focus{border-color:var(--gold)}
+.form-error{font-size:10px;color:#b0442e;min-height:16px}.form-success{display:none;font-size:11px;color:#53714f;font-weight:600;margin-top:9px}.form-success.show{display:block}
+.modal-card .btn{width:100%;margin-top:8px}.modal-card .fine{color:#7c8889}
+
+@media(max-width:1000px){.wrap{width:min(100% - 38px,760px)}.rail{display:none}.menu{display:none}.mnav{display:grid}.head-right .head-phone{display:none}.hero-grid,.head,.manifesto-grid,.services,.ba-grid,.calc-grid{grid-template-columns:1fr;gap:36px}.head p{justify-self:start}.step-grid{grid-template-columns:1fr 1fr}.step:nth-child(2){border-right:0}.foot{grid-template-columns:1fr 1fr}.elevation{min-height:400px}}
+@media(max-width:640px){.wrap{width:calc(100% - 30px)}.hero{padding-top:130px}.hero h1{font-size:clamp(48px,13vw,72px)}.pr-head{display:none}.pr-row{grid-template-columns:1.5fr 1fr;gap:10px}.pr-row .kind{grid-column:1}.pr-row .go{grid-column:2;text-align:right}.step-grid{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line);padding:20px 0}.foot{grid-template-columns:1fr}.seg{grid-template-columns:1fr}.total strong{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="rail">Москва · 55.7558° N · строительный холдинг</div>
+<header id="header">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark">МСХ</span><span class="logo-text">Московский<br>строительный холдинг</span></a>
+    <nav class="menu" id="menu"><a href="#approach">Подход</a><a href="#services">Компетенции</a><a href="#projects">Объекты</a><a href="#calc">Расчёт</a><a href="#contacts">Контакты</a></nav>
+    <div class="head-right"><a class="head-phone" href="tel:+74955322750">+7 (495) 532-27-50</a><button class="btn" data-open-modal>Обсудить объект</button><button class="mnav" id="mnav" aria-label="Меню"><b></b></button></div>
+  </div>
+</header>
+<main id="top">
+  <section class="hero wrap">
+    <div class="hero-outline" data-parallax=".015">МСХ</div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="hero-index reveal"><span></span>01 / полный цикл · с 2007</div>
+        <h1 class="reveal d1">Строим<br>на <em>десятилетия.</em></h1>
+        <p class="hero-sub reveal d2">Монолит, фасады, реконструкция и комплексная застройка. Берём объект от геологии до передачи ключей — с одной точкой ответственности.</p>
+        <div class="hero-actions reveal d3"><button class="btn gold" data-open-modal>Запросить презентацию</button><a class="btn" href="#projects">Смотреть объекты</a></div>
+        <div class="hero-meta reveal"><div><b><span data-count="18">0</span> лет</b>на рынке</div><div><b><span data-count="42">0</span></b>сданных объекта</div><div><b><span data-count="1.2">0</span> млн м²</b>построено</div></div>
+      </div>
+      <div class="elevation reveal d2" data-tilt>
+        <div class="cap"><span>фасад / север</span><span>М 1:500</span></div>
+        <svg viewBox="0 0 480 380" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Архитектурный фасад">
+          <path class="draw" d="M34 330h412M60 330V96h360v234M60 160h360M60 226h360M60 292h360" stroke="#122027" stroke-width="1.2"/>
+          <path class="draw" d="M116 96V60h82v36M300 96V52h92v44" stroke="#122027" stroke-width="1.2"/>
+          <path d="M78 120h32v28H78zM132 120h32v28h-32zM186 120h32v28h-32zM240 120h32v28h-32zM294 120h32v28h-32zM348 120h32v28h-32z" fill="#b08d57" opacity=".45"/>
+          <path d="M78 186h32v28H78zM132 186h32v28h-32zM186 186h32v28h-32zM240 186h32v28h-32zM294 186h32v28h-32zM348 186h32v28h-32z" fill="#122027" opacity=".18"/>
+          <path d="M78 252h32v28H78zM132 252h32v28h-32zM186 252h32v28h-32zM240 252h32v28h-32zM294 252h32v28h-32zM348 252h32v28h-32z" fill="#122027" opacity=".18"/>
+          <path d="M20 330V96M34 96H20M20 160h14M20 226h14M20 292h14" stroke="#8b9494" stroke-width=".7"/>
+          <path d="M34 348v-18M60 348v-18M420 348v-18M445 348v-18" stroke="#8b9494" stroke-width=".7"/>
+          <path d="M60 356h360" stroke="#8b9494" stroke-width=".7"/>
+          <text x="226" y="374" font-family="IBM Plex Mono" font-size="7" fill="#647174" letter-spacing="1">72 000 мм</text>
+        </svg>
+        <div class="dim"><span>ЖК «Якиманка» · 2025</span><span>монолит / вентилируемый фасад</span></div>
+      </div>
+    </div>
+    <div class="marquee"><div class="marquee-inner"><span>монолит</span><i>◆</i><span>фасады</span><i>◆</i><span>реконструкция</span><i>◆</i><span>инженерия</span><i>◆</i><span>авторский надзор</span><i>◆</i><span>сдача в срок</span><i>◆</i><span>монолит</span><i>◆</i><span>фасады</span><i>◆</i><span>реконструкция</span><i>◆</i><span>инженерия</span><i>◆</i><span>авторский надзор</span></div></div>
+  </section>
+
+  <section class="manifesto" id="approach">
+    <div class="wrap">
+      <div class="manifesto-grid">
+        <div class="reveal"><p class="eyebrow">02 / Принцип</p><h2 style="margin-top:20px">Строительство — это не набор работ. Это <em>управление рисками</em>, которые вы не должны видеть.</h2></div>
+        <div class="manifesto-side reveal d1"><p>Собственный инженерный штат, проектный отдел и служба технического заказчика. Мы отвечаем за сроки, бюджет и качество на каждом этапе.</p><div class="num">0</div><small>передач объекта с просрочкой за 2025 год</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="services">
+    <div class="head reveal"><div><p class="eyebrow">03 / Компетенции</p><h2>Полный<br>цикл.</h2></div><p>От предпроектной аналитики до эксплуатации. Один договор, один график, одна ответственность.</p></div>
+    <div class="services">
+      <div class="service-index">
+        <div class="srow reveal"><span class="n">01</span><div><h3>Монолит и каркас</h3><p>Несущие конструкции, опалубка, армирование, бетонирование. Контроль прочности и геометрии на каждом захвате.</p></div><span class="arrow">↗</span></div>
+        <div class="srow reveal"><span class="n">02</span><div><h3>Фасадные системы</h3><p>Вентилируемые фасады, НФС, светопрозрачные конструкции. Теплотехника, узлы, испытания.</p></div><span class="arrow">↗</span></div>
+        <div class="srow reveal"><span class="n">03</span><div><h3>Реконструкция</h3><p>Усиление, перепланировка, замена инженерии. Работаем с действующими зданиями без остановки эксплуатации.</p></div><span class="arrow">↗</span></div>
+        <div class="srow reveal"><span class="n">04</span><div><h3>Инженерные системы</h3><p>ОВиК, электрика, водоснабжение, автоматизация. Проектирование и монтаж под ключ.</p></div><span class="arrow">↗</span></div>
+        <div class="srow reveal"><span class="n">05</span><div><h3>Технический заказчик</h3><p>Контроль подрядчиков, бюджета и сроков. Прозрачная отчётность для собственника и инвестора.</p></div><span class="arrow">↗</span></div>
+      </div>
+      <div class="service-visual reveal d1">
+        <svg viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Конструктивная схема">
+          <rect x="42" y="42" width="436" height="436" stroke="#122027" stroke-opacity=".18"/>
+          <path d="M82 410V126h356v284M82 198h356M82 270h356M82 342h356" stroke="#122027" stroke-width="1"/>
+          <path d="M82 126 260 52l178 74M82 198l178 74 178-74M82 270l178 74 178-74M82 342l178 74 178-74" stroke="#b08d57" stroke-width=".8" stroke-dasharray="4 4"/>
+          <circle cx="260" cy="126" r="4" fill="#b08d57"/><circle cx="260" cy="198" r="4" fill="#b08d57"/><circle cx="260" cy="270" r="4" fill="#b08d57"/><circle cx="260" cy="342" r="4" fill="#b08d57"/>
+          <path d="M60 440h400" stroke="#122027"/>
+          <text x="82" y="464" font-family="IBM Plex Mono" font-size="8" fill="#647174" letter-spacing="1">КОНСТРУКТИВНАЯ СХЕМА / 24 ЭТАЖА</text>
+          <text x="382" y="100" font-family="Syne" font-size="26" fill="#122027" opacity=".3">МСХ</text>
+        </svg>
+        <span class="tag">точность · допуск 2 мм</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <div class="wrap">
+      <div class="head reveal"><div><p class="eyebrow">04 / Избранные объекты</p><h2>42 объекта.<br>Ни одного<br>случайного.</h2></div><p>Жилые комплексы, офисы, производственные площадки. Каждый проект — отдельная инженерная история.</p></div>
+      <div class="project-table reveal">
+        <div class="pr-head"><span>объект</span><span>тип</span><span>площадь</span><span>год</span></div>
+        <div class="pr-row"><h3>ЖК «Якиманка»</h3><span class="kind">жилой комплекс</span><span>72 000 м²</span><span class="go">2025 ↗</span></div>
+        <div class="pr-row"><h3>БЦ «Северный порт»</h3><span class="kind">офисный центр</span><span>38 400 м²</span><span class="go">2024 ↗</span></div>
+        <div class="pr-row"><h3>Резиденции «Патриаршие»</h3><span class="kind">премиум-жильё</span><span>19 800 м²</span><span class="go">2024 ↗</span></div>
+        <div class="pr-row"><h3>Завод «Технополис»</h3><span class="kind">реконструкция</span><span>54 200 м²</span><span class="go">2023 ↗</span></div>
+        <div class="pr-row"><h3>Клубный дом «Остоженка»</h3><span class="kind">жилой дом</span><span>11 600 м²</span><span class="go">2022 ↗</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap ba-section">
+    <div class="ba-grid">
+      <div class="ba reveal"><p class="eyebrow">05 / До и после</p><h2>Старое здание.<br><span style="color:var(--gold)">Новая жизнь.</span></h2><p>Реконструкция фасада и входной группы. Сохранили историческую геометрию, заменили конструкции и вернули дому статус.</p><legend>потяните шторку →</legend></div>
+      <div class="reveal d1"><div class="ba" id="ba">
+        <div class="ba-layer ba-before"><svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-label="Фасад до реконструкции"><rect width="800" height="500" fill="#a9ada8"/><rect x="60" y="80" width="680" height="360" fill="#c3c6bf"/><path d="M60 440h680M60 350h680" stroke="#7f857f"/><path d="M140 80v270M260 80v270M380 80v270M500 80v270M620 80v270" stroke="#8b908a" stroke-width="2"/><path d="M100 180h60v70h-60zM220 180h60v70h-60zM340 180h60v70h-60zM460 180h60v70h-60zM580 180h60v70h-60z" fill="#737a74"/><path d="M120 130l50 50M300 120l40 40M520 140l50 50" stroke="#6f756f" stroke-width="3"/><rect x="330" y="380" width="120" height="60" fill="#777d77"/><text x="60" y="470" font-family="IBM Plex Mono" font-size="10" fill="#5c625c" letter-spacing="2">ДО / ИЗНОС ФАСАДА</text></svg></div>
+        <div class="ba-layer ba-after"><svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-label="Фасад после реконструкции"><rect width="800" height="500" fill="#d9d9d0"/><rect x="60" y="80" width="680" height="360" fill="#e9e9e1"/><path d="M60 440h680M60 350h680" stroke="#b08d57" stroke-width="2"/><path d="M140 80v270M260 80v270M380 80v270M500 80v270M620 80v270" stroke="#b0b3aa" stroke-width="1"/><path d="M100 180h60v70h-60zM220 180h60v70h-60zM340 180h60v70h-60zM460 180h60v70h-60zM580 180h60v70h-60z" fill="#b08d57" opacity=".7"/><path d="M60 80h680" stroke="#b08d57" stroke-width="3"/><rect x="330" y="380" width="120" height="60" fill="#122027"/><path d="M390 380v60" stroke="#b08d57"/><circle cx="700" cy="120" r="18" fill="#b08d57" opacity=".25"/><text x="60" y="470" font-family="IBM Plex Mono" font-size="10" fill="#6b6f65" letter-spacing="2">ПОСЛЕ / РЕКОНСТРУКЦИЯ 2025</text></svg></div>
+        <div class="ba-line"></div><div class="ba-knob">↔</div><input class="ba-range" type="range" min="0" max="100" value="56" aria-label="До и после"><span class="ba-tag before">до</span><span class="ba-tag after">после</span>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="calc" id="calc">
+    <div class="wrap calc-grid">
+      <div class="calc-copy reveal"><p class="eyebrow">06 / Предварительный расчёт</p><h2>Понятный<br>бюджет.</h2><p>Оцените порядок стоимости до встречи. Точная смета — после анализа проекта, геологии и технического задания.</p><div class="calc-list"><div><span>Монолит / каркас</span><b>от 85 000 ₽/м²</b></div><div><span>Фасадные системы</span><b>от 32 000 ₽/м²</b></div><div><span>Инженерия</span><b>от 18 000 ₽/м²</b></div><div><span>Технический заказчик</span><b>от 4% бюджета</b></div></div></div>
+      <div class="panel reveal d1">
+        <div class="field"><label>Тип объекта</label><div class="seg"><label><input type="radio" name="obj" value="1" checked data-calc>Жилой</label><label><input type="radio" name="obj" value="1.08" data-calc>Офис</label><label><input type="radio" name="obj" value="1.18" data-calc>Промышленный</label></div></div>
+        <div class="field"><label for="area">Площадь объекта <output id="areav">8 000 м²</output></label><input id="area" type="range" min="500" max="30000" step="500" value="8000" data-calc></div>
+        <div class="field"><label>Состав работ</label><div class="seg"><label><input type="radio" name="scope" value="85000" checked data-calc>Монолит</label><label><input type="radio" name="scope" value="62000" data-calc>Фасад</label><label><input type="radio" name="scope" value="118000" data-calc>Под ключ</label></div></div>
+        <div class="checks"><label><span>Инженерные системы</span><input type="checkbox" id="eng" data-calc></label><label><span>Технический заказчик и надзор</span><input type="checkbox" id="sup" data-calc checked></label></div>
+        <div class="total"><div><small>Ориентировочный бюджет</small><span style="font-family:var(--mono);font-size:8px;color:#819092" id="breakdown">8 000 м² × 85 000 ₽</span></div><strong id="price">0 ₽</strong></div>
+        <button class="btn" data-open-modal>Запросить точную смету</button><p class="fine">Расчёт ориентировочный. Не является публичной офертой. Стоимость зависит от региона, сроков и проектных решений.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap steps">
+    <div class="head reveal"><div><p class="eyebrow">07 / Процесс</p><h2>Четыре<br>контрольные точки.</h2></div><p>Каждый этап закрывается документом и приёмкой. Вы всегда знаете, в какой точке проекта находитесь.</p></div>
+    <div class="step-grid"><div class="step reveal"><span class="n">01</span><h3>Аудит и концепция</h3><p>Геология, ограничения, экономика. Понимаем, что и за сколько можно построить.</p></div><div class="step reveal d1"><span class="n">02</span><h3>Проект и смета</h3><p>Рабочая документация, узлы, график, фиксированный бюджет.</p></div><div class="step reveal d2"><span class="n">03</span><h3>Строительство</h3><p>Еженедельные отчёты, контроль качества, фотофиксация скрытых работ.</p></div><div class="step reveal d3"><span class="n">04</span><h3>Сдача и эксплуатация</h3><p>Исполнительная документация, гарантия, сервисное сопровождение.</p></div></div>
+  </section>
+</main>
+<footer id="contacts">
+  <div class="wrap"><div class="foot"><div><a class="logo" href="#top"><span class="logo-mark">МСХ</span><span class="logo-text">Московский<br>строительный холдинг</span></a><p>Комплексное строительство и реконструкция в Москве и регионах. Полный цикл: проект, стройка, инженерия, сдача.</p></div><div><h4>Контакты</h4><a href="tel:+74955322750">+7 (495) 532-27-50</a><a href="https://2gis.ru/moscow/firm/70000001117598805" target="_blank" rel="noopener">Карточка в 2ГИС ↗</a></div><div><h4>Офис</h4><p>Москва, улица Большая Якиманка, 32<br>Пн–Пт 9:00–19:00</p></div></div><div class="foot-bottom"><span>© <span id="year4">2026</span> Московский строительный холдинг</span><span>Москва · полный цикл строительства</span><a href="#top">Наверх ↑</a></div></div>
+</footer>
+<div class="modal" id="modal4" role="dialog" aria-modal="true"><div class="modal-back" data-close-modal></div><div class="modal-card"><button class="modal-close" data-close-modal aria-label="Закрыть">×</button><p class="eyebrow">Запрос презентации</p><h3>Обсудим<br>ваш объект.</h3><p>Оставьте телефон — директор по развитию свяжется и вышлет релевантные кейсы.</p><form id="lead4" novalidate><input type="tel" id="phone4" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required><div class="form-error" id="err4"></div><button class="btn gold" type="submit">Отправить запрос</button><p class="fine">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p><div class="form-success" id="ok4">Запрос принят. Свяжемся в течение рабочего дня.</div></form></div></div>
+<script>
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)],fmt=n=>new Intl.NumberFormat('ru-RU').format(Math.round(n));
+const hdr=$('#header');addEventListener('scroll',()=>{hdr.classList.toggle('scrolled',scrollY>20);$$('[data-parallax]').forEach(el=>{const r=el.getBoundingClientRect();el.style.transform=`translateY(${(r.top-innerHeight/2)*.015}px)`})},{passive:true});
+$('#mnav').addEventListener('click',()=>$('#menu').classList.toggle('open'));$$('#menu a').forEach(a=>a.addEventListener('click',()=>$('#menu').classList.remove('open')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.reveal').forEach(e=>io.observe(e));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,end=+el.dataset.count;let st=null;const tick=t=>{st??=t;const p=Math.min(1,(t-st)/1500);el.textContent=(end%1?end*(1-Math.pow(1-p,3)):Math.round(end*(1-Math.pow(1-p,3)))).toLocaleString('ru-RU');if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);cio.unobserve(el)}),{threshold:.5});$$('[data-count]').forEach(e=>cio.observe(e));
+$$('[data-tilt]').forEach(card=>{card.addEventListener('pointermove',e=>{if(innerWidth<760)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(900px) rotateY(${x*6}deg) rotateX(${-y*6}deg)`});card.addEventListener('pointerleave',()=>card.style.transform='')});
+const ba=$('#ba'),range=$('#ba .ba-range');range.addEventListener('input',()=>ba.style.setProperty('--pos',range.value+'%'));
+const area=$('#area'),areav=$('#areav'),price=$('#price'),eng=$('#eng'),sup=$('#sup'),breakdown=$('#breakdown');
+function calc4(){const a=+area.value,obj=+$('input[name=obj]:checked').value,scope=+$('input[name=scope]:checked').value;let total=a*scope*obj;if(eng.checked)total+=a*18000;if(sup.checked)total*=1.04;areav.textContent=fmt(a)+' м²';price.textContent=fmt(total)+' ₽';breakdown.textContent=`${fmt(a)} м² × ${fmt(scope)} ₽${eng.checked?' + инженерия':''}${sup.checked?' + надзор':''}`}
+$$('[data-calc]').forEach(e=>e.addEventListener('input',calc4));calc4();
+const modal=$('#modal4'),phone=$('#phone4'),err=$('#err4'),form=$('#lead4');
+$$('[data-open-modal]').forEach(b=>b.addEventListener('click',()=>{modal.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>phone.focus(),200)}));
+$$('[data-close-modal]').forEach(b=>b.addEventListener('click',()=>{modal.classList.remove('open');document.body.style.overflow=''}));addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.remove('open');document.body.style.overflow=''}});
+phone.addEventListener('input',()=>{let d=phone.value.replace(/\D/g,'');if(!d){phone.value='';return}if(d[0]==='8')d='7'+d.slice(1);if(d[0]!=='7')d='7'+d;d=d.slice(0,11);let o='+7';if(d.length>1)o+=' ('+d.slice(1,4);if(d.length>=4)o+=') '+d.slice(4,7);if(d.length>=7)o+='-'+d.slice(7,9);if(d.length>=9)o+='-'+d.slice(9,11);phone.value=o});
+form.addEventListener('submit',e=>{e.preventDefault();if(phone.value.replace(/\D/g,'').length!==11){err.textContent='Введите номер полностью.';return}err.textContent='';form.querySelector('button[type=submit]').style.display='none';$('#ok4').classList.add('show')});$('#year4').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
