@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Агава-строй — дом как система | ремонт и строительство в Москве</title>
+<meta name="description" content="Агава-строй: ремонт квартир, домов и террас как единая система. Проект, инженерия, отделка и сервис. Москва, улица Литвина-Седого, 7а.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3efe6; --paper2:#eae4d8; --ink:#132018; --forest:#1b513b; --forest2:#2c6b50;
+  --lime:#d7ff5d; --peach:#ffb993; --blue:#5d7cff; --muted:#788077; --line:rgba(19,32,24,.14);
+  --sans:"Manrope",sans-serif; --serif:"Instrument Serif",Georgia,serif; --mono:"DM Mono",monospace;
+  --r:26px; --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.5;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.32;background-image:radial-gradient(rgba(19,32,24,.14) .6px,transparent .6px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000,transparent 85%)}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+svg{display:block;max-width:100%}
+::selection{background:var(--forest);color:var(--lime)}
+.ag-shell{position:relative;z-index:1}
+.ag-wrap{width:min(1360px,calc(100% - 80px));margin:0 auto;position:relative}
+.ag-eyebrow{font-family:var(--mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--forest);font-weight:400}
+.ag-serif{font-family:var(--serif);font-style:italic;font-weight:400}
+
+/* cursor */
+.ag-cursor,.ag-cursor-dot,.ag-cursor-trail{position:fixed;left:0;top:0;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);display:none}
+.ag-cursor{width:34px;height:34px;border-radius:50%;border:1px solid var(--forest);background:rgba(215,255,93,.18);box-shadow:0 0 28px rgba(215,255,93,.5);transition:width .35s var(--ease),height .35s var(--ease),background .35s,border-color .35s;mix-blend-mode:multiply}
+.ag-cursor-dot{width:4px;height:4px;border-radius:50%;background:var(--forest);z-index:10001}
+.ag-cursor-trail{width:9px;height:9px;border-radius:50%;background:rgba(27,81,59,.28);filter:blur(1px);z-index:9998}
+body.ag-hover .ag-cursor{width:62px;height:62px;background:rgba(215,255,93,.5);border-color:var(--forest)}
+@media(pointer:fine){.ag-cursor,.ag-cursor-dot,.ag-cursor-trail{display:block}body{cursor:none}button,input,select{cursor:none}}
+@media(pointer:coarse){.ag-cursor,.ag-cursor-dot,.ag-cursor-trail{display:none!important}}
+
+/* preloader */
+.ag-pre{position:fixed;inset:0;z-index:10010;background:var(--paper);display:flex;flex-direction:column;justify-content:space-between;padding:30px 34px;transition:transform 1s var(--ease),visibility 1s}
+.ag-pre.done{transform:translateY(-101%);visibility:hidden}
+.ag-pre-top,.ag-pre-bottom{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:#7b8178}
+.ag-pre-center{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+.ag-pre-word{display:flex;gap:.02em;font-size:clamp(80px,17vw,250px);line-height:.8;font-weight:800;letter-spacing:-.09em;color:var(--forest);overflow:hidden}
+.ag-pre-word span{display:inline-block;transform:translateY(110%)}
+.ag-pre-bottom .ag-pre-line{width:min(320px,48vw);height:1px;background:rgba(19,32,24,.15);position:relative;overflow:hidden;align-self:center}
+.ag-pre-line i{position:absolute;inset:0;background:var(--forest);transform:scaleX(0);transform-origin:left}
+.ag-pre-num{font-size:12px;color:var(--forest)}
+
+/* header */
+.ag-header{position:fixed;inset:0 0 auto;z-index:100;transition:.35s;border-bottom:1px solid transparent}
+.ag-header.scrolled{background:rgba(243,239,230,.86);backdrop-filter:blur(20px);border-color:var(--line)}
+.ag-nav{height:92px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.ag-logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;letter-spacing:-.06em}
+.ag-logo-mark{width:29px;height:29px;border-radius:50%;background:var(--forest);display:grid;place-items:center;position:relative;color:var(--lime);font-size:11px;font-weight:700}
+.ag-logo-mark::after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:var(--lime);right:4px;top:4px}
+.ag-logo small{display:block;font-family:var(--mono);font-size:6px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-top:1px}
+.ag-menu{display:flex;gap:27px;font-size:11px;color:#4c594e}
+.ag-menu a{position:relative}
+.ag-menu a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:1px;background:var(--forest);transition:.3s}
+.ag-menu a:hover::after{width:100%}
+.ag-head-right{display:flex;align-items:center;gap:13px}
+.ag-head-phone{font-family:var(--mono);font-size:9px;white-space:nowrap}
+.ag-head-cta{display:inline-flex;align-items:center;gap:9px;background:var(--forest);color:var(--paper);border-radius:30px;padding:12px 17px;font-size:9px;font-weight:600;transition:.25s}
+.ag-head-cta span{width:15px;height:15px;border-radius:50%;background:var(--lime);color:var(--forest);display:grid;place-items:center;font-size:9px;line-height:1}
+.ag-head-cta:hover{background:var(--ink);transform:translateY(-1px)}
+.ag-burger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;place-items:center;background:rgba(243,239,230,.6)}
+.ag-burger i{width:15px;height:1px;background:var(--ink);position:relative;display:block}
+.ag-burger i::before,.ag-burger i::after{content:"";position:absolute;left:0;width:15px;height:1px;background:var(--ink)}
+.ag-burger i::before{top:-4px}.ag-burger i::after{top:4px}
+
+/* hero */
+.ag-hero{padding:138px 0 34px;min-height:100svh;position:relative;overflow:hidden}
+.ag-hero::before{content:"";position:absolute;width:48vw;height:48vw;border-radius:50%;background:radial-gradient(circle,rgba(215,255,93,.35),rgba(255,185,147,.18) 40%,transparent 70%);right:-10vw;top:-14vw;filter:blur(20px);pointer-events:none}
+.ag-hero::after{content:"";position:absolute;width:34vw;height:34vw;border-radius:50%;background:radial-gradient(circle,rgba(93,124,255,.12),transparent 65%);left:-12vw;bottom:-10vw;filter:blur(15px);pointer-events:none}
+.ag-hero-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto auto auto;gap:12px;align-items:stretch;position:relative;z-index:2}
+.ag-hero-copy{grid-column:1/7;grid-row:1/3;padding:20px 30px 10px 0}
+.ag-hero-copy .ag-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:27px}
+.ag-hero-copy .ag-eyebrow::before{content:"";width:24px;height:1px;background:var(--forest)}
+.ag-hero h1{font-size:clamp(54px,7vw,104px);line-height:.92;letter-spacing:-.075em;font-weight:800;text-transform:uppercase;margin-bottom:25px}
+.ag-hero h1 .ag-line{display:block;overflow:hidden}
+.ag-hero h1 .ag-line > span{display:block}
+.ag-hero h1 em{font-family:var(--serif);text-transform:none;font-weight:400;color:var(--forest);font-size:1.08em;letter-spacing:-.025em}
+.ag-hero h1 .ag-dot{display:inline;color:var(--forest)}
+.ag-hero-sub{max-width:420px;font-size:13px;line-height:1.8;color:#637065}
+.ag-hero-actions{display:flex;align-items:center;gap:10px;margin-top:27px;flex-wrap:wrap}
+.ag-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:30px;background:var(--forest);color:var(--paper);font-size:10px;font-weight:600;transition:.3s var(--ease)}
+.ag-btn span{width:20px;height:20px;border-radius:50%;background:var(--lime);color:var(--forest);display:grid;place-items:center;font-size:11px;line-height:1}
+.ag-btn:hover{background:var(--ink);transform:translateY(-2px)}
+.ag-btn.out{background:transparent;color:var(--forest);border:1px solid rgba(27,81,59,.3)}
+.ag-btn.out span{background:var(--forest);color:var(--lime)}
+.ag-btn.out:hover{background:var(--forest);color:var(--paper)}
+.ag-hero-note{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;font-family:var(--mono);font-size:7px;letter-spacing:.04em;text-transform:uppercase;color:#7a8178}
+.ag-hero-note span::before{content:"✓";color:var(--forest);margin-right:5px}
+.ag-mini-row{grid-column:1/7;grid-row:3;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ag-mini{border-radius:22px;background:rgba(255,255,255,.42);border:1px solid var(--line);padding:17px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;backdrop-filter:blur(10px);transition:.3s}
+.ag-mini:hover{background:#fff}
+.ag-mini b{font-size:30px;line-height:1;letter-spacing:-.06em;font-weight:800;color:var(--forest)}
+.ag-mini b span{color:var(--ink)}
+.ag-mini small{font-family:var(--mono);font-size:7px;letter-spacing:.06em;text-transform:uppercase;color:#7b8178;line-height:1.5}
+.ag-mini .ag-mini-tag{font-family:var(--mono);font-size:5px;letter-spacing:.1em;color:var(--forest);text-transform:uppercase;margin-bottom:7px;display:block}
+
+.ag-plan-card{grid-column:7/13;grid-row:1/4;background:rgba(255,255,255,.54);border:1px solid rgba(27,81,59,.18);border-radius:30px;padding:16px;display:flex;flex-direction:column;min-height:620px;box-shadow:0 24px 70px rgba(30,61,44,.09);backdrop-filter:blur(16px);position:relative;overflow:hidden}
+.ag-plan-card::before{content:"";position:absolute;inset:7px;border:1px solid rgba(27,81,59,.08);border-radius:24px;pointer-events:none;z-index:2}
+.ag-plan-top{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 12px;font-family:var(--mono);font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:#72796f;position:relative;z-index:3}
+.ag-plan-top b{color:var(--forest);font-weight:400}.ag-plan-top .live{display:flex;align-items:center;gap:5px}.ag-plan-top .live i{width:5px;height:5px;border-radius:50%;background:var(--forest);box-shadow:0 0 0 4px rgba(27,81,59,.08)}
+.ag-plan-viewport{position:relative;flex:1;min-height:390px;border-radius:20px;background:radial-gradient(circle at 60% 40%,#f9f6ee,#e7e1d5);border:1px solid rgba(27,81,59,.1);overflow:hidden;perspective:1200px}
+.ag-plan-viewport::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(27,81,59,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(27,81,59,.07) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(circle at 50% 55%,#000 10%,transparent 75%)}
+.ag-plan-coord{position:absolute;left:14px;top:12px;z-index:3;font-family:var(--mono);font-size:6px;letter-spacing:.08em;color:#8a9085;line-height:1.7}
+.ag-plan-coord b{color:var(--forest);font-weight:400}
+.ag-plan-hint{position:absolute;right:14px;bottom:12px;z-index:3;font-family:var(--mono);font-size:6px;letter-spacing:.08em;text-transform:uppercase;color:#8a9085;display:flex;align-items:center;gap:6px}
+.ag-plan-hint::before{content:"";width:14px;height:14px;border:1px solid rgba(27,81,59,.25);border-radius:50%;display:block}
+.ag-plan-3d{position:absolute;left:50%;top:50%;width:62%;height:60%;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-38deg);will-change:transform}
+.ag-ground{position:absolute;inset:-28%;border:1px solid rgba(27,81,59,.17);background-image:linear-gradient(rgba(27,81,59,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(27,81,59,.11) 1px,transparent 1px);background-size:26px 26px;opacity:.8;border-radius:3px}
+.ag-ground::after{content:"";position:absolute;inset:15%;border:1px dashed rgba(27,81,59,.35)}
+.ag-foundation{position:absolute;inset:8%;background:rgba(27,81,59,.14);border:1.5px solid rgba(27,81,59,.65);transform:translateZ(4px);border-radius:2px;transition:.6s var(--ease)}
+.ag-foundation::before{content:"";position:absolute;inset:14%;background:rgba(215,255,93,.2);border:1px solid rgba(27,81,59,.35)}
+.ag-frame{position:absolute;inset:16%;transform:translateZ(38px);transition:.65s var(--ease);opacity:0}
+.ag-frame .post{position:absolute;width:3px;height:100%;background:var(--forest);box-shadow:0 0 0 1px rgba(27,81,59,.1)}
+.ag-frame .post:nth-child(1){left:0;top:0}.ag-frame .post:nth-child(2){right:0;top:0}.ag-frame .post:nth-child(3){left:0;bottom:0}.ag-frame .post:nth-child(4){right:0;bottom:0}
+.ag-frame .beam{position:absolute;height:3px;background:var(--forest);left:0;right:0;box-shadow:0 0 0 1px rgba(27,81,59,.12)}
+.ag-frame .beam.a{top:0}.ag-frame .beam.b{bottom:0}
+.ag-walls{position:absolute;inset:20%;border:1.5px solid rgba(27,81,59,.65);background:rgba(255,255,255,.38);transform:translateZ(72px);transition:.65s var(--ease);opacity:0}
+.ag-walls::before,.ag-walls::after{content:"";position:absolute;background:rgba(27,81,59,.35)}
+.ag-walls::before{width:1px;top:0;bottom:0;left:42%}.ag-walls::after{height:1px;left:0;right:0;top:56%}
+.ag-partitions{position:absolute;inset:20%;transform:translateZ(73px);opacity:0;transition:.65s var(--ease)}
+.ag-partitions i{position:absolute;background:rgba(27,81,59,.45)}.ag-partitions i:nth-child(1){width:1px;height:53%;left:42%;top:0}.ag-partitions i:nth-child(2){height:1px;width:58%;left:42%;top:56%}.ag-partitions i:nth-child(3){width:1px;height:40%;left:70%;top:56%}
+.ag-roof{position:absolute;inset:14%;background:rgba(27,81,59,.17);border:1.5px solid var(--forest);clip-path:polygon(0 12%,60% 0,100% 28%,100% 100%,0 100%);transform:translateZ(94px);opacity:0;transition:.65s var(--ease)}
+.ag-roof::before{content:"";position:absolute;inset:16%;border:1px solid rgba(27,81,59,.28)}
+.ag-pipes{position:absolute;inset:22%;transform:translateZ(75px);opacity:0;transition:.65s var(--ease)}
+.ag-pipes i{position:absolute;border:1px dashed rgba(93,124,255,.8);border-radius:20px}.ag-pipes i:nth-child(1){width:42%;height:34%;left:6%;top:12%}.ag-pipes i:nth-child(2){width:26%;height:30%;right:4%;bottom:8%}
+.ag-plan-3d[data-stage="2"] .ag-frame,.ag-plan-3d[data-stage="3"] .ag-frame,.ag-plan-3d[data-stage="4"] .ag-frame{opacity:1}
+.ag-plan-3d[data-stage="3"] .ag-walls,.ag-plan-3d[data-stage="3"] .ag-partitions,.ag-plan-3d[data-stage="4"] .ag-walls,.ag-plan-3d[data-stage="4"] .ag-partitions{opacity:1}
+.ag-plan-3d[data-stage="3"] .ag-pipes,.ag-plan-3d[data-stage="4"] .ag-pipes{opacity:1}
+.ag-plan-3d[data-stage="4"] .ag-roof{opacity:1}
+.ag-plan-3d[data-stage="1"] .ag-foundation{background:rgba(215,255,93,.35)}
+.ag-plan-label{position:absolute;z-index:3;font-family:var(--mono);font-size:6px;letter-spacing:.08em;text-transform:uppercase;color:var(--forest);background:rgba(243,239,230,.85);border:1px solid rgba(27,81,59,.18);border-radius:4px;padding:4px 6px;white-space:nowrap}
+.ag-plan-label.a{left:26%;top:24%}.ag-plan-label.b{right:18%;bottom:24%}
+.ag-plan-bottom{padding:13px 7px 2px;position:relative;z-index:3}
+.ag-plan-caption{display:flex;justify-content:space-between;gap:18px;align-items:start;border-bottom:1px solid var(--line);padding-bottom:11px}
+.ag-plan-caption h3{font-size:15px;font-weight:700;letter-spacing:-.03em;margin-bottom:3px}
+.ag-plan-caption p{font-size:9px;line-height:1.5;color:#748077;max-width:300px}
+.ag-plan-caption .ag-step-num{font-family:var(--mono);font-size:9px;color:var(--forest);white-space:nowrap}
+.ag-stages{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px}
+.ag-stage-btn{border:1px solid transparent;border-radius:9px;padding:7px 4px;text-align:left;font-family:var(--mono);font-size:6px;letter-spacing:.05em;color:#899087;transition:.25s;display:flex;flex-direction:column;gap:2px;background:transparent}
+.ag-stage-btn b{font-family:var(--sans);font-size:9px;font-weight:600;color:var(--ink)}.ag-stage-btn:hover{background:rgba(27,81,59,.06)}.ag-stage-btn.active{background:var(--forest);border-color:var(--forest);color:#cbd6cd}.ag-stage-btn.active b{color:var(--lime)}
+.ag-scroll{position:absolute;left:50%;bottom:21px;transform:translateX(-50%);z-index:4;font-family:var(--mono);font-size:6px;letter-spacing:.12em;text-transform:uppercase;color:#7b8178;display:flex;align-items:center;gap:7px}
+.ag-scroll::before{content:"";width:1px;height:24px;background:linear-gradient(var(--forest),transparent);display:block}
+.ag-hero-curve{position:absolute;left:-40px;bottom:0;width:380px;opacity:.55;z-index:1;pointer-events:none}
+
+/* marquee */
+.ag-marquee{background:var(--forest);color:var(--paper);overflow:hidden;border-top:1px solid var(--forest);border-bottom:1px solid var(--forest)}
+.ag-marquee-track{display:flex;width:max-content;animation:agRun 30s linear infinite}
+.ag-marquee-track span{display:flex;align-items:center;gap:28px;padding:14px 0;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.ag-marquee-track i{width:5px;height:5px;border-radius:50%;background:var(--lime);display:block;margin:0 28px}
+@keyframes agRun{to{transform:translateX(-50%)}}
+
+/* sections */
+.ag-section{padding:118px 0}
+.ag-section-head{display:flex;justify-content:space-between;align-items:end;gap:38px;margin-bottom:48px;flex-wrap:wrap}
+.ag-section-head h2{font-size:clamp(40px,5.4vw,78px);line-height:.94;letter-spacing:-.065em;font-weight:800;text-transform:uppercase}
+.ag-section-head h2 em{font-family:var(--serif);font-style:italic;text-transform:none;color:var(--forest);font-weight:400;letter-spacing:-.02em}
+.ag-section-head p{max-width:360px;font-size:12px;line-height:1.8;color:#68736a}
+.ag-reveal{will-change:transform,opacity}
+
+/* bento */
+.ag-bento-section{background:linear-gradient(180deg,var(--paper),#ece7dc);border-top:1px solid var(--line);overflow:hidden}
+.ag-bento{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;perspective:1200px}
+.ag-bento-item{position:relative;border-radius:var(--r);border:1px solid rgba(27,81,59,.12);background:rgba(255,255,255,.46);overflow:hidden;padding:24px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;backdrop-filter:blur(10px);box-shadow:0 12px 35px rgba(27,81,59,.04);transform-style:preserve-3d;will-change:transform}
+.ag-bento-item:hover{border-color:rgba(27,81,59,.3)}
+.ag-bento-item .ag-card-tag{font-family:var(--mono);font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:#7a8379;display:flex;justify-content:space-between;gap:14px}
+.ag-bento-item .ag-card-tag b{color:var(--forest);font-weight:400}
+.ag-bento-item h3{font-size:clamp(22px,2.1vw,30px);line-height:1.02;letter-spacing:-.055em;font-weight:700;margin:20px 0 7px}
+.ag-bento-item p{font-size:10px;line-height:1.6;color:#727b71;max-width:280px}
+.ag-bento-item .ag-big{font-size:clamp(52px,6vw,94px);line-height:.75;font-weight:800;letter-spacing:-.1em;color:var(--forest)}
+.ag-bento-item .ag-big small{font-size:.22em;font-family:var(--mono);letter-spacing:.04em;font-weight:400;color:#6f786d;display:block;margin-top:12px}
+.ag-bento-item.green{background:var(--forest);color:var(--paper);border-color:var(--forest)}
+.ag-bento-item.green .ag-card-tag,.ag-bento-item.green p{color:#b8c9bb}.ag-bento-item.green .ag-card-tag b{color:var(--lime)}.ag-bento-item.green .ag-big{color:var(--lime)}.ag-bento-item.green h3{color:var(--paper)}
+.ag-bento-item.peach{background:#ffd9c5;border-color:#f6c8ae}
+.ag-bento-item.lime{background:var(--lime);border-color:#c8f151}
+.ag-bento-item.blue{background:#e5e9ff;border-color:#d2d8ff}
+.ag-bento-item.wide{grid-column:span 5}.ag-bento-item.large{grid-column:span 4;grid-row:span 2}.ag-bento-item.small{grid-column:span 3}.ag-bento-item.half{grid-column:span 6}
+.ag-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:18px}
+.ag-chip{border-radius:30px;border:1px solid rgba(27,81,59,.18);padding:6px 9px;font-family:var(--mono);font-size:6px;letter-spacing:.05em;text-transform:uppercase;color:#626c62;background:rgba(255,255,255,.4)}
+.ag-swatches{display:flex;gap:6px;margin-top:16px}.ag-swatches i{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(19,32,24,.1)}
+.ag-bento-item .ag-arrow{position:absolute;right:18px;bottom:16px;width:24px;height:24px;border-radius:50%;border:1px solid rgba(27,81,59,.22);display:grid;place-items:center;font-size:11px;color:var(--forest)}
+.ag-bento-item.green .ag-arrow{border-color:rgba(215,255,93,.4);color:var(--lime)}
+.ag-bento-art{position:absolute;right:-10%;bottom:-15%;width:55%;opacity:.7;pointer-events:none}
+
+/* stages */
+.ag-process{background:var(--paper);border-top:1px solid var(--line)}
+.ag-process-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:60px;align-items:start}
+.ag-process-copy{position:sticky;top:140px}
+.ag-process-copy h2{font-size:clamp(40px,5vw,74px);line-height:.94;letter-spacing:-.065em;font-weight:800;text-transform:uppercase;margin:16px 0 20px}
+.ag-process-copy h2 em{font-family:var(--serif);font-style:italic;text-transform:none;color:var(--forest);font-weight:400}
+.ag-process-copy p{font-size:12px;line-height:1.8;color:#69736a;max-width:320px}
+.ag-process-copy .ag-btn{margin-top:26px}
+.ag-steps{border-top:1px solid var(--line)}
+.ag-step{display:grid;grid-template-columns:76px 1fr;gap:22px;padding:29px 0;border-bottom:1px solid var(--line);position:relative}
+.ag-step::after{content:"";position:absolute;left:76px;right:0;bottom:-1px;height:1px;background:var(--forest);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.ag-step:hover::after{transform:scaleX(1)}
+.ag-step .ag-step-no{font-family:var(--mono);font-size:9px;color:var(--forest);padding-top:7px;display:flex;flex-direction:column;gap:8px}
+.ag-step .ag-step-no i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(27,81,59,.3);display:grid;place-items:center;font-style:normal;font-size:8px}
+.ag-step h3{font-size:clamp(23px,2.5vw,34px);line-height:1.05;letter-spacing:-.05em;font-weight:700}
+.ag-step p{font-size:11px;line-height:1.75;color:#727b71;max-width:430px;margin-top:7px}
+.ag-step .ag-step-meta{font-family:var(--mono);font-size:7px;letter-spacing:.05em;text-transform:uppercase;color:#8b9289;margin-top:12px}
+
+/* stacked projects */
+.ag-projects{background:var(--forest);color:var(--paper);padding:100px 0 120px;position:relative;overflow:hidden}
+.ag-projects::before{content:"";position:absolute;width:60vw;height:60vw;border:1px solid rgba(215,255,93,.12);border-radius:50%;left:-20vw;top:-30vw;pointer-events:none}
+.ag-projects .ag-section-head h2{color:var(--paper)}.ag-projects .ag-section-head h2 em{color:var(--lime)}.ag-projects .ag-section-head p{color:#aebdaf}
+.ag-stack{display:grid;gap:24px}
+.ag-project{position:sticky;top:105px;border-radius:28px;overflow:hidden;border:1px solid rgba(243,239,230,.18);background:#123326;min-height:clamp(420px,58vh,560px);box-shadow:0 22px 60px rgba(0,0,0,.18)}
+.ag-project:nth-child(2){background:#173a2a}.ag-project:nth-child(3){background:#1f4632}
+.ag-project svg{position:absolute;inset:0;width:100%;height:100%}
+.ag-project .ag-project-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,28,20,.86),rgba(9,28,20,.18) 58%,transparent)}
+.ag-project .ag-project-copy{position:absolute;left:0;bottom:0;top:0;width:52%;padding:34px;display:flex;flex-direction:column;justify-content:end;z-index:2}
+.ag-project .ag-project-copy .ag-card-tag{font-family:var(--mono);font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:#b6c9b8;display:flex;gap:12px;margin-bottom:18px}
+.ag-project .ag-project-copy .ag-card-tag b{color:var(--lime);font-weight:400}
+.ag-project h3{font-size:clamp(34px,4.2vw,60px);line-height:.92;letter-spacing:-.06em;font-weight:700;margin-bottom:12px}
+.ag-project h3 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--lime)}
+.ag-project p{font-size:11px;line-height:1.7;color:#c2d1c2;max-width:370px;margin-bottom:18px}
+.ag-project .ag-project-meta{display:flex;gap:22px;border-top:1px solid rgba(243,239,230,.22);padding-top:12px;font-family:var(--mono);font-size:7px;letter-spacing:.06em;text-transform:uppercase;color:#aebdaf;flex-wrap:wrap}
+.ag-project .ag-project-meta b{color:var(--paper);font-weight:400}
+.ag-project .ag-project-index{position:absolute;right:28px;top:24px;font-family:var(--mono);font-size:9px;color:#b6c9b8;z-index:2}
+
+/* calculator */
+.ag-calc{background:var(--paper);border-top:1px solid var(--line)}
+.ag-calc-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
+.ag-calc-copy h2{font-size:clamp(40px,5vw,74px);line-height:.94;letter-spacing:-.065em;font-weight:800;text-transform:uppercase;margin:16px 0 20px}
+.ag-calc-copy h2 em{font-family:var(--serif);font-style:italic;text-transform:none;color:var(--forest);font-weight:400}
+.ag-calc-copy p{font-size:12px;line-height:1.8;color:#69736a;max-width:340px}
+.ag-calc-facts{margin-top:30px;border-top:1px solid var(--line)}.ag-calc-facts div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:7px;letter-spacing:.04em;text-transform:uppercase;color:#7b8278}.ag-calc-facts b{color:var(--forest);font-weight:400}
+.ag-calc-card{background:#fbf8f1;border:1px solid rgba(27,81,59,.16);border-radius:30px;padding:28px;box-shadow:0 24px 60px rgba(27,81,59,.08);position:relative;overflow:hidden}
+.ag-calc-card::before{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(215,255,93,.3),transparent 70%);right:-80px;top:-90px;pointer-events:none}
+.ag-field{margin-bottom:22px;position:relative;z-index:1}.ag-field label{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:#778076;margin-bottom:10px}.ag-field output{font-family:var(--sans);font-size:12px;font-weight:700;color:var(--forest);letter-spacing:-.02em;text-transform:none}
+.ag-objects{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.ag-objects button{border:1px solid rgba(27,81,59,.15);border-radius:12px;padding:11px 6px;font-size:9px;font-weight:600;color:#687268;transition:.25s;background:rgba(255,255,255,.3)}
+.ag-objects button:hover{background:#fff}.ag-objects button.active{background:var(--forest);color:var(--paper);border-color:var(--forest)}
+.ag-finishes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.ag-finishes button{border:1px solid rgba(27,81,59,.15);border-radius:12px;padding:10px 4px;font-family:var(--mono);font-size:7px;text-transform:uppercase;color:#758075;transition:.25s}.ag-finishes button.active{background:var(--lime);border-color:var(--lime);color:var(--ink);font-weight:500}
+input[type=range]{width:100%;-webkit-appearance:none;height:4px;border-radius:4px;background:rgba(27,81,59,.14);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:21px;height:21px;border-radius:50%;background:var(--forest);border:4px solid #fbf8f1;box-shadow:0 0 0 1px var(--forest);cursor:none}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--forest);border:4px solid #fbf8f1;cursor:none}
+.ag-switch{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid rgba(27,81,59,.12);padding:13px 0;font-size:10px;color:#657065}.ag-switch small{display:block;font-family:var(--mono);font-size:6px;color:#8b9288;margin-top:2px}.ag-switch input{appearance:none;width:44px;height:24px;border-radius:20px;background:#d9d4c7;position:relative;cursor:none;transition:.25s;flex:0 0 auto}.ag-switch input::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.25s}.ag-switch input:checked{background:var(--forest)}.ag-switch input:checked::after{left:23px}
+.ag-total{border-top:1px solid var(--forest);margin-top:12px;padding-top:16px;display:flex;justify-content:space-between;align-items:end;gap:12px}
+.ag-total small{font-family:var(--mono);font-size:6px;letter-spacing:.08em;text-transform:uppercase;color:#7b8278;display:block;margin-bottom:5px}.ag-total strong{font-size:clamp(29px,3.8vw,42px);line-height:1;letter-spacing:-.065em;color:var(--forest);white-space:nowrap;font-weight:800}.ag-total strong span{font-size:.55em;font-weight:500}
+.ag-calc-card .ag-btn{width:100%;margin-top:16px}.ag-fine{font-family:var(--mono);font-size:6px;line-height:1.7;color:#8b9288;margin-top:9px}
+
+/* contact */
+.ag-contact{background:var(--forest);color:var(--paper);padding:100px 0 0;position:relative;overflow:hidden}
+.ag-contact::before{content:"";position:absolute;width:820px;height:820px;border:1px solid rgba(215,255,93,.14);border-radius:50%;right:-300px;top:-420px}
+.ag-contact::after{content:"";position:absolute;width:500px;height:500px;border:1px solid rgba(215,255,93,.09);border-radius:50%;left:-200px;bottom:-320px}
+.ag-contact-top{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:end;padding-bottom:70px;position:relative;z-index:2}
+.ag-contact h2{font-size:clamp(54px,8vw,120px);line-height:.83;letter-spacing:-.075em;font-weight:800;text-transform:uppercase}
+.ag-contact h2 em{font-family:var(--serif);font-style:italic;text-transform:none;color:var(--lime);font-weight:400}
+.ag-contact-side p{font-size:12px;line-height:1.8;color:#c3d1c4;max-width:330px;margin-bottom:24px}
+.ag-contact-side .ag-btn{background:var(--lime);color:var(--ink)}.ag-contact-side .ag-btn span{background:var(--forest);color:var(--lime)}
+.ag-contact-data{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-top:1px solid rgba(243,239,230,.22);padding-top:20px}
+.ag-contact-data div{font-family:var(--mono);font-size:7px;line-height:1.9;text-transform:uppercase;letter-spacing:.05em;color:#9fb4a3}
+.ag-contact-data b{display:block;font-family:var(--sans);font-size:12px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--paper);margin:3px 0}
+.ag-contact-data a{color:var(--lime);border-bottom:1px solid rgba(215,255,93,.4);padding-bottom:1px}
+.ag-footer{position:relative;z-index:2;border-top:1px solid rgba(243,239,230,.18);padding:22px 0;display:flex;justify-content:space-between;gap:18px;font-family:var(--mono);font-size:7px;letter-spacing:.06em;text-transform:uppercase;color:#8fa595;flex-wrap:wrap}
+
+/* drawer */
+.ag-drawer-back{position:fixed;inset:0;z-index:200;background:rgba(19,32,24,.45);backdrop-filter:blur(9px);opacity:0;visibility:hidden;transition:.4s}
+.ag-drawer-back.open{opacity:1;visibility:visible}
+.ag-drawer{position:fixed;right:0;top:0;bottom:0;width:min(490px,100%);z-index:201;background:var(--paper);border-left:1px solid rgba(27,81,59,.2);padding:34px;transform:translateX(104%);transition:transform .8s var(--ease);overflow-y:auto}
+.ag-drawer.open{transform:none}
+.ag-drawer-close{position:absolute;right:18px;top:18px;width:38px;height:38px;border:1px solid rgba(27,81,59,.2);border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--forest);transition:.3s}
+.ag-drawer-close:hover{background:var(--forest);color:var(--lime);transform:rotate(90deg)}
+.ag-drawer .ag-eyebrow{display:block;margin-bottom:14px}
+.ag-drawer h3{font-size:clamp(34px,4vw,48px);line-height:.95;letter-spacing:-.06em;font-weight:800;text-transform:uppercase;margin-bottom:12px}
+.ag-drawer h3 em{font-family:var(--serif);font-style:italic;text-transform:none;color:var(--forest);font-weight:400}
+.ag-drawer > p{font-size:11px;line-height:1.75;color:#6e786e;max-width:350px;margin-bottom:24px}
+.ag-drawer label{display:block;font-family:var(--mono);font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:#7b8278;margin-bottom:6px}
+.ag-drawer input,.ag-drawer select{width:100%;border:1px solid rgba(27,81,59,.18);border-radius:12px;background:#fbf8f1;padding:12px 13px;font-size:13px;outline:none;margin-bottom:14px;color:var(--ink);border-radius:12px}
+.ag-drawer input:focus,.ag-drawer select:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(27,81,59,.07)}
+.ag-drawer .ag-btn{width:100%;margin-top:2px}
+.ag-error{font-family:var(--mono);font-size:7px;color:#b25138;min-height:15px;margin-bottom:4px}
+.ag-success{display:none;font-family:var(--mono);font-size:9px;line-height:1.7;color:var(--forest);border:1px solid rgba(27,81,59,.2);border-radius:12px;padding:13px;margin-top:8px}
+.ag-success.show{display:block}
+.ag-drawer-fine{font-family:var(--mono);font-size:6px;line-height:1.7;color:#8b9288;margin-top:11px}
+body.ag-lock{overflow:hidden}
+
+/* responsive */
+@media(max-width:1100px){
+  .ag-wrap{width:min(100% - 40px,780px)}
+  .ag-menu{display:none}.ag-menu.mobile-open{display:flex;position:fixed;left:14px;right:14px;top:78px;z-index:90;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;flex-direction:column;gap:16px;box-shadow:0 22px 60px rgba(27,81,59,.18)}.ag-menu.mobile-open a{font-size:15px;font-weight:600;color:var(--ink)}.ag-burger{display:grid}.ag-head-phone{display:none}
+  .ag-hero-grid{grid-template-columns:1fr 1fr}.ag-hero-copy{grid-column:1/2;grid-row:1/3;padding-right:0}.ag-plan-card{grid-column:2/3;grid-row:1/4;min-height:540px}.ag-mini-row{grid-column:1/2;grid-row:3}.ag-mini-row{grid-template-columns:1fr 1fr 1fr}.ag-hero h1{font-size:clamp(46px,7.6vw,78px)}
+  .ag-bento-item.large{grid-column:span 6;grid-row:span 1}.ag-bento-item.wide{grid-column:span 6}.ag-bento-item.half{grid-column:span 6}.ag-bento-item.small{grid-column:span 4}
+  .ag-process-grid,.ag-calc-grid,.ag-contact-top{grid-template-columns:1fr;gap:34px}.ag-process-copy{position:relative;top:0}.ag-calc-copy{max-width:600px}
+  .ag-project .ag-project-copy{width:64%}.ag-contact-top{padding-bottom:44px}
+}
+@media(max-width:760px){
+  .ag-wrap{width:calc(100% - 28px)}
+  .ag-nav{height:76px}.ag-head-cta{padding:10px 12px;font-size:8px}.ag-head-cta span{width:13px;height:13px}
+  .ag-hero{padding-top:107px;min-height:0}
+  .ag-hero-grid{display:block}
+  .ag-hero-copy{padding:0}
+  .ag-hero h1{font-size:clamp(44px,13vw,70px);margin-bottom:20px}
+  .ag-hero-sub{font-size:12px}.ag-hero-actions{margin-top:22px}
+  .ag-mini-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:26px}.ag-mini{min-height:104px;padding:14px;border-radius:18px}.ag-mini b{font-size:24px}
+  .ag-plan-card{margin-top:14px;min-height:520px;border-radius:24px;padding:12px}
+  .ag-plan-viewport{min-height:330px}.ag-plan-3d{width:72%;height:64%}
+  .ag-plan-caption{display:block}.ag-plan-caption .ag-step-num{display:block;margin-top:5px}
+  .ag-stages{grid-template-columns:1fr 1fr}.ag-plan-label{display:none}
+  .ag-hero-curve{display:none}
+  .ag-section{padding:78px 0}.ag-section-head{display:block}.ag-section-head p{margin-top:16px}
+  .ag-bento-item.large,.ag-bento-item.wide,.ag-bento-item.half,.ag-bento-item.small{grid-column:span 12}.ag-bento-item{min-height:190px;padding:20px}.ag-bento-item h3{font-size:26px}
+  .ag-step{grid-template-columns:52px 1fr;gap:14px;padding:22px 0}.ag-step p{font-size:10px}
+  .ag-project{position:relative;top:0;min-height:500px}.ag-project .ag-project-copy{width:100%;padding:22px}.ag-project .ag-project-overlay{background:linear-gradient(0deg,rgba(9,28,20,.9),rgba(9,28,20,.15) 70%,transparent)}
+  .ag-objects,.ag-finishes{grid-template-columns:1fr}.ag-calc-card,.ag-drawer{padding:22px}
+  .ag-contact h2{font-size:clamp(52px,15vw,86px)}.ag-contact-data{grid-template-columns:1fr}
+  .ag-footer{flex-direction:column;align-items:start;gap:6px}
+  body{cursor:auto}button,input,select{cursor:pointer}.ag-cursor,.ag-cursor-dot,.ag-cursor-trail{display:none!important}
+  .ag-pre{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="ag-pre" id="agPre">
+  <div class="ag-pre-top"><span>AGAVA / SYSTEM 01</span><span>Москва · 55.7558° N</span></div>
+  <div class="ag-pre-center"><div class="ag-pre-word" id="agPreWord"><span>A</span><span>G</span><span>A</span><span>V</span><span>A</span></div></div>
+  <div class="ag-pre-bottom"><div class="ag-pre-line"><i id="agPreBar"></i></div><div class="ag-pre-num"><span id="agPreNum">0</span>%</div></div>
+</div>
+
+<div class="ag-cursor" id="agCursor" aria-hidden="true"></div>
+<div class="ag-cursor-dot" id="agCursorDot" aria-hidden="true"></div>
+<div class="ag-cursor-trail" id="agTrail1" aria-hidden="true"></div>
+<div class="ag-cursor-trail" id="agTrail2" aria-hidden="true"></div>
+
+<header class="ag-header" id="agHeader">
+  <div class="ag-wrap ag-nav">
+    <a class="ag-logo" href="#agTop" aria-label="Агава-строй — на главную"><span class="ag-logo-mark">A</span><span>AGAVA<small>строй · системы</small></span></a>
+    <nav class="ag-menu" aria-label="Навигация">
+      <a href="#agBento">Состав</a><a href="#agProcess">Этапы</a><a href="#agProjects">Проекты</a><a href="#agCalc">Смета</a><a href="#agContact">Контакты</a>
+    </nav>
+    <div class="ag-head-right">
+      <a class="ag-head-phone" href="tel:+79661290947">+7-966-129-09-47</a>
+      <button class="ag-head-cta" data-ag-drawer>Обсудить дом <span>↗</span></button>
+      <button class="ag-burger" id="agBurger" aria-label="Меню"><i></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="ag-shell" id="agTop">
+<main>
+  <section class="ag-hero" aria-label="Агава-строй — дом как система">
+    <div class="ag-wrap">
+      <div class="ag-hero-grid">
+        <div class="ag-hero-copy">
+          <p class="ag-eyebrow ag-reveal">Проект · инженерия · отделка · Москва</p>
+          <h1>
+            <span class="ag-line"><span>Дом</span></span>
+            <span class="ag-line"><span><em>как</em></span></span>
+            <span class="ag-line"><span>система<span class="ag-dot">.</span></span></span>
+          </h1>
+          <p class="ag-hero-sub ag-reveal">Строим квартиры, дома и террасы как единый организм: проект, инженерия, отделка и сервис работают на один сценарий жизни.</p>
+          <div class="ag-hero-actions ag-reveal">
+            <button class="ag-btn" data-ag-drawer>Собрать смету <span>↗</span></button>
+            <a class="ag-btn out" href="#agProcess">Как мы строим <span>↓</span></a>
+          </div>
+          <div class="ag-hero-note ag-reveal"><span>12 лет практики</span><span>свои мастера</span><span>фиксированная смета</span></div>
+        </div>
+
+        <article class="ag-plan-card ag-reveal" id="agPlanCard" aria-label="Интерактивный 3D-план этапов">
+          <div class="ag-plan-top"><span>PLAN / 01 — 3D</span><span class="live"><i></i> live</span></div>
+          <div class="ag-plan-viewport" id="agPlanViewport">
+            <div class="ag-plan-coord">X 37.58°<br><b>Y 55.74°</b><br>Z +0.00</div>
+            <div class="ag-plan-3d" id="agPlan3d" data-stage="4">
+              <div class="ag-ground"></div>
+              <div class="ag-foundation"></div>
+              <div class="ag-frame"><i class="post"></i><i class="post"></i><i class="post"></i><i class="post"></i><i class="beam a"></i><i class="beam b"></i></div>
+              <div class="ag-walls"></div>
+              <div class="ag-partitions"><i></i><i></i><i></i></div>
+              <div class="ag-pipes"><i></i><i></i></div>
+              <div class="ag-roof"></div>
+              <span class="ag-plan-label a">ТЕРРАСА</span><span class="ag-plan-label b">ДОМ 124 М²</span>
+            </div>
+            <div class="ag-plan-hint">двигайте курсором</div>
+          </div>
+          <div class="ag-plan-bottom">
+            <div class="ag-plan-caption">
+              <div><h3 id="agPlanTitle">Отделка</h3><p id="agPlanText">Материалы, свет и финальная сборка. Заходите с чемоданом.</p></div>
+              <span class="ag-step-num" id="agPlanNum">04 / 04</span>
+            </div>
+            <div class="ag-stages" id="agStages">
+              <button class="ag-stage-btn" data-stage="1"><span>01</span><b>Участок</b></button>
+              <button class="ag-stage-btn" data-stage="2"><span>02</span><b>Каркас</b></button>
+              <button class="ag-stage-btn" data-stage="3"><span>03</span><b>Инженерия</b></button>
+              <button class="ag-stage-btn active" data-stage="4"><span>04</span><b>Отделка</b></button>
+            </div>
+          </div>
+        </article>
+
+        <div class="ag-mini-row">
+          <div class="ag-mini ag-reveal"><span class="ag-mini-tag">опыт</span><b><span data-ag-count="12">0</span> лет</b><small>от первого эскиза до ключей</small></div>
+          <div class="ag-mini ag-reveal"><span class="ag-mini-tag">объекты</span><b><span data-ag-count="146">0</span>+</b><small>квартир, домов и террас</small></div>
+          <div class="ag-mini ag-reveal"><span class="ag-mini-tag">гарантия</span><b>3 года</b><small>на работы и инженерию</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="ag-scroll">scroll / system map</div>
+    <svg class="ag-hero-curve" viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M-20 330C80 280 100 170 210 200s120 80 190 20" fill="none" stroke="#1b513b" stroke-width="1" stroke-dasharray="4 7"/><circle cx="210" cy="200" r="5" fill="#1b513b"/></svg>
+  </section>
+
+  <div class="ag-marquee" aria-hidden="true"><div class="ag-marquee-track">
+    <span>квартиры <i></i> дома <i></i> террасы <i></i> инженерия <i></i> отделка <i></i> комплектация <i></i> сервис <i></i> </span>
+    <span>квартиры <i></i> дома <i></i> террасы <i></i> инженерия <i></i> отделка <i></i> комплектация <i></i> сервис <i></i> </span>
+  </div></div>
+
+  <section class="ag-bento-section ag-section" id="agBento">
+    <div class="ag-wrap">
+      <div class="ag-section-head">
+        <div><p class="ag-eyebrow ag-reveal">01 / Состав системы</p><h2 class="ag-reveal">Всё <em>связано.</em></h2></div>
+        <p class="ag-reveal">Ремонт — не набор работ. Это система, в которой проект, инженерия, материалы и люди работают на один результат.</p>
+      </div>
+      <div class="ag-bento">
+        <article class="ag-bento-item large green ag-reveal" data-from="left">
+          <div class="ag-card-tag"><span>01 / смета</span><b>0</b></div>
+          <div class="ag-big">0<small>скрытых доплат после подписания</small></div>
+          <h3>Смета, которая не растёт.</h3><p>Фиксируем стоимость в договоре. Любое изменение — только по согласованию.</p>
+          <span class="ag-arrow">↗</span>
+          <svg class="ag-bento-art" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="100" cy="100" r="74" fill="none" stroke="#d7ff5d" stroke-opacity=".25"/><circle cx="100" cy="100" r="45" fill="none" stroke="#d7ff5d" stroke-opacity=".35"/><path d="M100 26v148M26 100h148" stroke="#d7ff5d" stroke-opacity=".14"/></svg>
+        </article>
+        <article class="ag-bento-item wide ag-reveal" data-from="right">
+          <div class="ag-card-tag"><span>02 / команда</span><b>in-house</b></div>
+          <h3>Свои мастера, а не «бригада с рынка».</h3><p>Прораб, инженер и отделочники в штате. Поэтому качество не зависит от настроения подрядчика.</p>
+          <div class="ag-chips"><span class="ag-chip">14 человек</span><span class="ag-chip">свой склад</span><span class="ag-chip">фотоотчёты</span></div>
+          <span class="ag-arrow">↗</span>
+        </article>
+        <article class="ag-bento-item small peach ag-reveal" data-from="right">
+          <div class="ag-card-tag"><span>03 / срок</span><b>fast</b></div>
+          <div class="ag-big">8<small>недель — средний срок</small></div>
+          <h3>Без «ещё пару недель».</h3>
+          <span class="ag-arrow">↗</span>
+        </article>
+        <article class="ag-bento-item small lime ag-reveal" data-from="left">
+          <div class="ag-card-tag"><span>04 / материалы</span><b>natural</b></div>
+          <h3>Дерево. Камень. Глина.</h3>
+          <div class="ag-swatches"><i style="background:#c9ab80"></i><i style="background:#72836d"></i><i style="background:#c46f4d"></i><i style="background:#e7d9c4"></i></div>
+          <p>Пять фактур на выбор.</p><span class="ag-arrow">↗</span>
+        </article>
+        <article class="ag-bento-item small blue ag-reveal" data-from="bottom">
+          <div class="ag-card-tag"><span>05 / инженерия</span><b>smart</b></div>
+          <h3>Дом думает сам.</h3><p>Климат, свет, вода и безопасность — в одном контуре.</p><span class="ag-arrow">↗</span>
+        </article>
+        <article class="ag-bento-item half ag-reveal" data-from="left">
+          <div class="ag-card-tag"><span>06 / сервис</span><b>after</b></div>
+          <h3>После сдачи мы не исчезаем.</h3><p>Сервисная команда на связи 12 месяцев. Мелкие вопросы решаем без нового договора.</p>
+          <div class="ag-chips"><span class="ag-chip">12 месяцев</span><span class="ag-chip">один звонок</span></div>
+          <span class="ag-arrow">↗</span>
+        </article>
+        <article class="ag-bento-item wide ag-reveal" data-from="right">
+          <div class="ag-card-tag"><span>07 / свет</span><b>2700k</b></div>
+          <h3>Свет — это отдельный материал.</h3><p>Сценарии освещения проектируем вместе с розетками и мебелью, а не после.</p>
+          <svg class="ag-bento-art" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="130" cy="80" r="38" fill="#d7ff5d" opacity=".55"/><circle cx="130" cy="80" r="70" fill="none" stroke="#1b513b" stroke-opacity=".16"/><path d="M130 118v62M105 180h50" stroke="#1b513b" stroke-opacity=".4"/></svg>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="ag-process ag-section" id="agProcess">
+    <div class="ag-wrap ag-process-grid">
+      <div class="ag-process-copy">
+        <p class="ag-eyebrow ag-reveal">02 / Этапы</p>
+        <h2 class="ag-reveal">Четыре<br>этапа.<br><em>Один дом.</em></h2>
+        <p class="ag-reveal">Каждый этап заканчивается понятным результатом и вашим «да». Никаких работ «вслепую».</p>
+        <a class="ag-btn out ag-reveal" href="#agCalc">Посчитать этапы <span>↓</span></a>
+      </div>
+      <div class="ag-steps">
+        <article class="ag-step ag-reveal"><div class="ag-step-no"><i>01</i>этап</div><div><h3>Участок и сценарий</h3><p>Геология, инсоляция, маршруты семьи. Определяем посадку дома и будущую террасу до первой линии на плане.</p><div class="ag-step-meta">1–2 недели · геология · эскиз</div></div></article>
+        <article class="ag-step ag-reveal"><div class="ag-step-no"><i>02</i>этап</div><div><h3>Каркас и оболочка</h3><p>Фундамент, каркас, кровля, фасад. Работаем по проекту и фиксируем скрытые узлы на фото.</p><div class="ag-step-meta">6–10 недель · конструктив · фасад</div></div></article>
+        <article class="ag-step ag-reveal"><div class="ag-step-no"><i>03</i>этап</div><div><h3>Инженерия и отделка</h3><p>Электрика, климат, вода — до чистовой отделки. Поэтому ничего не приходится вскрывать потом.</p><div class="ag-step-meta">8–12 недель · инженерия · материалы</div></div></article>
+        <article class="ag-step ag-reveal"><div class="ag-step-no"><i>04</i>этап</div><div><h3>Заезд и сервис</h3><p>Свет, мебель, декор, клининг. Передаём дом с инструкцией и остаёмся на связи 12 месяцев.</p><div class="ag-step-meta">2 недели · комплектация · сервис</div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="ag-projects" id="agProjects">
+    <div class="ag-wrap">
+      <div class="ag-section-head">
+        <div><p class="ag-eyebrow ag-reveal" style="color:var(--lime)">03 / Проекты</p><h2 class="ag-reveal">Места, где<br><em>хочется жить.</em></h2></div>
+        <p class="ag-reveal">Квартиры, дома и террасы. Каждый проект — свой свет, своя температура и своя система.</p>
+      </div>
+      <div class="ag-stack">
+        <article class="ag-project ag-reveal">
+          <span class="ag-project-index">01 / 03</span>
+          <svg viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-label="Дом в Истре">
+            <defs><linearGradient id="agP1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#486b54"/><stop offset="1" stop-color="#183b2b"/></linearGradient><linearGradient id="agP1w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e9dfcd"/><stop offset="1" stop-color="#b5a58e"/></linearGradient></defs>
+            <rect width="1400" height="700" fill="url(#agP1)"/><rect x="680" y="170" width="600" height="390" fill="url(#agP1w)"/><path d="M650 170 980 40l330 130" fill="#2f4f3d"/><rect x="750" y="250" width="140" height="100" fill="#3d5f4c"/><rect x="940" y="250" width="150" height="100" fill="#3d5f4c"/><rect x="1120" y="250" width="100" height="100" fill="#3d5f4c"/><rect x="900" y="390" width="120" height="170" fill="#1d3d2d"/><path d="M680 560h600" stroke="#d7ff5d" stroke-opacity=".45" stroke-width="3"/><circle cx="1210" cy="110" r="65" fill="#d7ff5d" opacity=".18"/><path d="M80 580c200-80 300 20 500-50s200-20 340-70" stroke="#d7ff5d" stroke-opacity=".25" stroke-width="2" fill="none"/><rect x="80" y="470" width="320" height="120" fill="#244634" opacity=".8"/><rect x="110" y="440" width="260" height="30" fill="#3a5d49"/><text x="80" y="660" font-family="DM Mono" font-size="12" fill="#d7ff5d" letter-spacing="4">HOUSE / ISTRA / 242 M²</text>
+          </svg>
+          <div class="ag-project-overlay"></div>
+          <div class="ag-project-copy"><div class="ag-card-tag"><span>частный дом</span><b>Истра · 2025</b></div><h3>Дом, который<br><em>дышит лесом.</em></h3><p>Каркас, панорамное остекление и терраса, которая продолжает гостиную. Инженерия спрятана, воздух — нет.</p><div class="ag-project-meta"><span>площадь <b>242 м²</b></span><span>срок <b>9 месяцев</b></span><span>материал <b>дерево / камень</b></span></div></div>
+        </article>
+        <article class="ag-project ag-reveal">
+          <span class="ag-project-index">02 / 03</span>
+          <svg viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-label="Квартира на Соколе">
+            <defs><linearGradient id="agP2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9c7aa"/><stop offset="1" stop-color="#a98f6e"/></linearGradient></defs>
+            <rect width="1400" height="700" fill="#1e372a"/><rect x="640" y="80" width="720" height="560" fill="#efe5d4"/><rect x="700" y="160" width="280" height="240" fill="url(#agP2)"/><rect x="1020" y="160" width="280" height="240" fill="#c8b293"/><path d="M640 480h720" stroke="#b8a78f" stroke-width="2"/><rect x="700" y="500" width="350" height="100" rx="14" fill="#d8c4a8"/><rect x="720" y="480" width="310" height="28" rx="14" fill="#c0aa8b"/><circle cx="1150" cy="420" r="60" fill="#d7ff5d" opacity=".35"/><path d="M1150 480v80M1115 560h70" stroke="#1e372a" stroke-width="3"/><rect x="80" y="300" width="360" height="260" fill="#2d4c3b"/><rect x="110" y="270" width="300" height="35" fill="#d7ff5d" opacity=".35"/><text x="80" y="650" font-family="DM Mono" font-size="12" fill="#d7ff5d" letter-spacing="4">APARTMENT / SOKOL / 104 M²</text>
+          </svg>
+          <div class="ag-project-overlay"></div>
+          <div class="ag-project-copy"><div class="ag-card-tag"><span>квартира</span><b>Москва · 2026</b></div><h3>Тёплый<br><em>минимализм.</em></h3><p>Квартира для семьи, которая ценит тишину. Известь, дуб, лён и продуманные места хранения.</p><div class="ag-project-meta"><span>площадь <b>104 м²</b></span><span>срок <b>14 недель</b></span><span>материал <b>известь / дуб</b></span></div></div>
+        </article>
+        <article class="ag-project ag-reveal">
+          <span class="ag-project-index">03 / 03</span>
+          <svg viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-label="Терраса в Одинцово">
+            <defs><linearGradient id="agP3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#466a52"/><stop offset="1" stop-color="#17372a"/></linearGradient></defs>
+            <rect width="1400" height="700" fill="url(#agP3)"/><rect x="600" y="280" width="720" height="260" fill="#c39d70"/><path d="M600 280h720M700 280v260M820 280v260M940 280v260M1060 280v260M1180 280v260" stroke="#9f7b55" stroke-width="2"/><path d="M640 280V120h590v160" fill="none" stroke="#e9dcc8" stroke-opacity=".4" stroke-width="2"/><path d="M680 150h510M680 190h510" stroke="#e9dcc8" stroke-opacity=".15"/><circle cx="1180" cy="90" r="65" fill="#e7ce95" opacity=".55"/><path d="M1000 540c0-90-20-150-100-190 30 80 45 125 45 190M1000 540c0-90 20-150 100-190-30 80-45 125-45 190" stroke="#1b513b" stroke-width="7" fill="none"/><rect x="720" y="440" width="160" height="100" fill="#bd6b4b"/><rect x="750" y="420" width="100" height="25" fill="#d7ff5d"/><text x="80" y="650" font-family="DM Mono" font-size="12" fill="#d7ff5d" letter-spacing="4">TERRACE / ODINTSOVO / 48 M²</text>
+          </svg>
+          <div class="ag-project-overlay"></div>
+          <div class="ag-project-copy"><div class="ag-card-tag"><span>терраса</span><b>Одинцово · 2025</b></div><h3>Лето<br><em>начинается здесь.</em></h3><p>Деревянный настил, пергола, свет и агавы. Место, где дом продолжается на улице.</p><div class="ag-project-meta"><span>площадь <b>48 м²</b></span><span>срок <b>34 дня</b></span><span>материал <b>лиственница</b></span></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="ag-calc ag-section" id="agCalc">
+    <div class="ag-wrap ag-calc-grid">
+      <div class="ag-calc-copy">
+        <p class="ag-eyebrow ag-reveal">04 / Смета</p>
+        <h2 class="ag-reveal">Соберите<br><em>свой дом.</em></h2>
+        <p class="ag-reveal">Выберите объект, площадь и уровень отделки. Калькулятор даст ориентир, а после замера мы зафиксируем смету.</p>
+        <div class="ag-calc-facts ag-reveal"><div><span>Замер и консультация</span><b>бесплатно</b></div><div><span>Проект</span><b>от 3 500 ₽/м²</b></div><div><span>Срок</span><b>от 8 недель</b></div></div>
+      </div>
+      <div class="ag-calc-card ag-reveal" id="agCalcCard">
+        <div class="ag-field"><label>Объект</label><div class="ag-objects" id="agObjects"><button class="active" data-rate="68000" data-name="Квартира">Квартира</button><button data-rate="78000" data-name="Дом">Дом</button><button data-rate="52000" data-name="Терраса">Терраса</button></div></div>
+        <div class="ag-field"><label for="agArea">Площадь <output id="agAreaOut">104 м²</output></label><input id="agArea" type="range" min="20" max="350" value="104" step="1"></div>
+        <div class="ag-field"><label>Отделка</label><div class="ag-finishes" id="agFinishes"><button class="active" data-mult="1">Тёплая</button><button data-mult="1.18">Премиум</button><button data-mult="1.42">Авторская</button></div></div>
+        <label class="ag-switch"><span>Дизайн-проект и комплектация<small>+ 3 500 ₽ / м²</small></span><input type="checkbox" id="agDesign" checked></label>
+        <div class="ag-total"><div><small>Ориентировочный бюджет</small><span id="agBreakdown" style="font-family:var(--mono);font-size:7px;color:#7b8278">104 м² × 78 000 ₽</span></div><strong><span id="agPrice">0</span> <span>₽</span></strong></div>
+        <button class="ag-btn" data-ag-drawer>Получить точную смету <span>↗</span></button>
+        <p class="ag-fine">Расчёт не является офертой. Стоимость зависит от состояния объекта, инженерии и материалов.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ag-contact" id="agContact">
+    <div class="ag-wrap">
+      <div class="ag-contact-top">
+        <h2 class="ag-reveal">Начнём<br><em>с участка.</em></h2>
+        <div class="ag-contact-side ag-reveal">
+          <p>Расскажите, что хотите построить или изменить. Встретимся на объекте, посчитаем и предложим систему — без давления.</p>
+          <button class="ag-btn" data-ag-drawer>Обсудить проект <span>↗</span></button>
+          <div class="ag-contact-data" style="margin-top:24px">
+            <div>Москва<b>улица Литвина-Седого, 7а</b><a href="https://2gis.ru/moscow/firm/70000001116189160" target="_blank" rel="noopener">Карточка в 2ГИС ↗</a></div>
+            <div>Связаться<b><a href="tel:+79661290947">+7-966-129-09-47</a></b>ежедневно 9:00–20:00</div>
+          </div>
+        </div>
+      </div>
+      <div class="ag-footer"><span>© <span id="agYear">2026</span> Агава-строй</span><span>Москва · дом как система</span><a href="#agTop">Наверх ↑</a></div>
+    </div>
+  </section>
+</main>
+</div>
+
+<aside class="ag-drawer" id="agDrawer" role="dialog" aria-modal="true" aria-labelledby="agDrawerTitle" aria-hidden="true">
+  <button class="ag-drawer-close" id="agDrawerClose" aria-label="Закрыть">×</button>
+  <p class="ag-eyebrow">Заявка на встречу</p>
+  <h3 id="agDrawerTitle">Соберём<br><em>ваш дом.</em></h3>
+  <p>Оставьте телефон — свяжемся, зададим несколько точных вопросов и предложим время замера.</p>
+  <form id="agLead" novalidate>
+    <label for="agName">Имя</label>
+    <input id="agName" name="name" type="text" placeholder="Как к вам обращаться">
+    <label for="agPhone">Телефон</label>
+    <input id="agPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required>
+    <label for="agObject">Что планируете</label>
+    <select id="agObject" name="object"><option>Квартира</option><option>Дом</option><option>Терраса</option><option>Пока не определился</option></select>
+    <div class="ag-error" id="agError"></div>
+    <button class="ag-btn" type="submit">Отправить заявку <span>↗</span></button>
+    <div class="ag-success" id="agSuccess">Спасибо! Свяжемся в рабочее время и согласуем встречу.</div>
+    <p class="ag-drawer-fine">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+  </form>
+</aside>
+<div class="ag-drawer-back" id="agDrawerBack"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+<script>
+(() => {
+  "use strict";
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+  const hasGsap = typeof window.gsap !== "undefined";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (hasGsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+  /* preloader */
+  const pre = $("#agPre"), preNum = $("#agPreNum"), preBar = $("#agPreBar"), preWord = $("#agPreWord");
+  if (hasGsap) {
+    gsap.to("#agPreWord span", { yPercent: 0, duration: 1.1, stagger: .08, ease: "power4.out", delay: .15 });
+    gsap.fromTo("#agPreWord span", { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: .08, ease: "power4.out", delay: .15 });
+  }
+  let lp = 0;
+  const preTick = setInterval(() => {
+    lp = Math.min(100, lp + Math.random() * 12 + 4);
+    preNum.textContent = Math.floor(lp);
+    preBar.style.transform = `scaleX(${lp / 100})`;
+    if (lp >= 100) {
+      clearInterval(preTick);
+      setTimeout(() => {
+        pre.classList.add("done");
+        document.body.classList.add("ag-ready");
+        if (hasGsap) heroIntro();
+      }, 280);
+    }
+  }, 85);
+  setTimeout(() => { if (!document.body.classList.contains("ag-ready")) { pre.classList.add("done"); document.body.classList.add("ag-ready"); } }, 3800);
+
+  /* cursor */
+  const fine = matchMedia("(pointer: fine)").matches;
+  if (fine) {
+    const cursor = $("#agCursor"), dot = $("#agCursorDot"), t1 = $("#agTrail1"), t2 = $("#agTrail2");
+    let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my, tx = mx, ty = my;
+    addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; });
+    const cursorLoop = () => {
+      cx += (mx - cx) * .18; cy += (my - cy) * .18;
+      tx += (mx - tx) * .1; ty += (my - ty) * .1;
+      cursor.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`;
+      dot.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`;
+      t1.style.transform = `translate(${tx}px,${ty}px) translate(-50%,-50%)`;
+      t2.style.transform = `translate(${tx * .92 + mx * .08}px,${ty * .92 + my * .08}px) translate(-50%,-50%)`;
+      requestAnimationFrame(cursorLoop);
+    };
+    cursorLoop();
+    $$("a,button,.ag-plan-card,.ag-bento-item,.ag-project").forEach(el => {
+      el.addEventListener("pointerenter", () => document.body.classList.add("ag-hover"));
+      el.addEventListener("pointerleave", () => document.body.classList.remove("ag-hover"));
+    });
+  }
+
+  /* header */
+  const header = $("#agHeader");
+  addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 26), { passive: true });
+  $("#agBurger")?.addEventListener("click", () => {
+    const menu = $(".ag-menu");
+    menu.classList.toggle("mobile-open");
+    $("#agBurger").setAttribute("aria-expanded", menu.classList.contains("mobile-open") ? "true" : "false");
+  });
+  $$(".ag-menu a").forEach(a => a.addEventListener("click", () => $(".ag-menu").classList.remove("mobile-open")));
+
+  /* hero intro */
+  function heroIntro() {
+    const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+    tl.from(".ag-hero-copy .ag-reveal", { y: 28, opacity: 0, duration: .9, stagger: .08 })
+      .from(".ag-hero h1 .ag-line > span", { yPercent: 115, duration: 1.1, stagger: .1 }, "-=.7")
+      .from(".ag-plan-card", { x: 70, opacity: 0, scale: .96, duration: 1.2 }, "-=1.05");
+    gsap.fromTo(".ag-mini", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: .8, stagger: .08, ease: "power3.out", delay: .85, clearProps: "transform" });
+    $$("[data-ag-count]").forEach(el => {
+      const end = +el.dataset.agCount;
+      const state = { v: 0 };
+      gsap.to(state, { v: end, duration: 1.6, delay: .9, ease: "power3.out", onUpdate: () => el.textContent = Math.round(state.v).toLocaleString("ru-RU") });
+    });
+    gsap.set(".ag-plan-card", { clearProps: "transform" });
+  }
+
+  /* plan 3D pointer + stages */
+  const planViewport = $("#agPlanViewport"), plan = $("#agPlan3d");
+  const stageData = [
+    { title: "Участок", text: "Геология, инсоляция и посадка дома. Определяем, где будет свет и терраса.", num: "01 / 04" },
+    { title: "Каркас", text: "Фундамент, каркас и кровля. Скрытые узлы фиксируем на фото до закрытия.", num: "02 / 04" },
+    { title: "Инженерия", text: "Электрика, вода, климат и автоматизация — до чистовой отделки.", num: "03 / 04" },
+    { title: "Отделка", text: "Материалы, свет и финальная сборка. Заходите с чемоданом.", num: "04 / 04" }
+  ];
+  const stageTitle = $("#agPlanTitle"), stageText = $("#agPlanText"), stageNum = $("#agPlanNum");
+  const setStage = n => {
+    plan.dataset.stage = n;
+    $$(".ag-stage-btn").forEach(b => b.classList.toggle("active", +b.dataset.stage === n));
+    stageTitle.textContent = stageData[n - 1].title;
+    stageText.textContent = stageData[n - 1].text;
+    stageNum.textContent = stageData[n - 1].num;
+    if (hasGsap) gsap.to(plan, { rotationZ: -38 + (n - 1) * 2, duration: .8, ease: "power3.out" });
+  };
+  $$(".ag-stage-btn").forEach(b => b.addEventListener("click", () => setStage(+b.dataset.stage)));
+  if (hasGsap && fine) {
+    const setRX = gsap.quickTo(plan, "rotationX", { duration: .8, ease: "power3.out" });
+    const setRZ = gsap.quickTo(plan, "rotationZ", { duration: .8, ease: "power3.out" });
+    planViewport.addEventListener("pointermove", e => {
+      const r = planViewport.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - .5;
+      const py = (e.clientY - r.top) / r.height - .5;
+      setRX(58 - py * 10);
+      setRZ(-38 + px * 12);
+    });
+    planViewport.addEventListener("pointerleave", () => {
+      setRX(58); setRZ(-38 + (Number(plan.dataset.stage) - 1) * 2);
+    });
+  }
+
+  /* bento cards: enter from sides + spread on scroll */
+  function setupBento() {
+    if (!hasGsap) return;
+    $$(".ag-bento-item").forEach((card, i) => {
+      const from = card.dataset.from || "bottom";
+      const x = from === "left" ? -115 : from === "right" ? 115 : 0;
+      const y = from === "bottom" ? 75 : 0;
+      gsap.from(card, {
+        x, y, opacity: 0, scale: .87, rotate: from === "left" ? -2 : from === "right" ? 2 : 0,
+        duration: 1, ease: "power3.out",
+        scrollTrigger: { trigger: card, start: "top 88%", once: true }
+      });
+      gsap.to(card, {
+        y: i % 2 === 0 ? -14 : 16, scale: 1.012, ease: "none",
+        scrollTrigger: { trigger: ".ag-bento", start: "top 70%", end: "bottom 30%", scrub: 1 }
+      });
+    });
+    $$(".ag-section-head").forEach(head => {
+      gsap.from(head.children, { y: 30, opacity: 0, duration: .9, stagger: .12, ease: "power3.out", scrollTrigger: { trigger: head, start: "top 86%" } });
+    });
+    $$(".ag-process .ag-reveal").forEach(el => {
+      gsap.from(el, { y: 34, opacity: 0, duration: .9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 87%", once: true } });
+    });
+    $$(".ag-project").forEach((card, i) => {
+      gsap.from(card, { y: 60, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: card, start: "top 88%", once: true } });
+      gsap.to(card, { scale: .94, opacity: .65, ease: "none", scrollTrigger: { trigger: card, start: "bottom 78%", end: "bottom 18%", scrub: true } });
+    });
+    $$(".ag-contact .ag-reveal").forEach(el => {
+      gsap.from(el, { y: 34, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 87%", once: true } });
+    });
+    gsap.to(".ag-hero-curve", { y: -55, ease: "none", scrollTrigger: { trigger: ".ag-hero", start: "top top", end: "bottom top", scrub: 1.2 } });
+    gsap.to(".ag-hero", { backgroundPositionY: "18%", ease: "none", scrollTrigger: { trigger: ".ag-hero", start: "top top", end: "bottom top", scrub: 1.2 } });
+    ScrollTrigger.refresh();
+  }
+  setupBento();
+
+  /* VanillaTilt: only cards without scroll transforms, to avoid fighting GSAP */
+  if (window.VanillaTilt) {
+    VanillaTilt.init($$(".ag-plan-card, .ag-calc-card"), { max: 3.5, speed: 800, glare: false, scale: 1, gyroscope: false });
+  }
+
+  /* project image pointer parallax */
+  if (hasGsap && fine) {
+    $$(".ag-project").forEach(card => {
+      const art = card.querySelector("svg");
+      card.addEventListener("pointermove", e => {
+        const r = card.getBoundingClientRect();
+        gsap.to(art, { x: ((e.clientX - r.left) / r.width - .5) * 18, y: ((e.clientY - r.top) / r.height - .5) * 14, duration: .8, ease: "power2.out" });
+      });
+      card.addEventListener("pointerleave", () => gsap.to(art, { x: 0, y: 0, duration: 1, ease: "power3.out" }));
+    });
+  }
+
+  /* calculator + animated total */
+  const area = $("#agArea"), areaOut = $("#agAreaOut"), design = $("#agDesign");
+  const price = $("#agPrice"), breakdown = $("#agBreakdown");
+  let rate = 68000, mult = 1, current = 0;
+  const num = v => Math.round(v).toLocaleString("ru-RU");
+  const animateTotal = target => {
+    if (hasGsap && !reduce) {
+      const s = { v: current };
+      gsap.to(s, { v: target, duration: .65, ease: "power3.out", onUpdate: () => price.textContent = num(s.v) });
+      current = target;
+    } else { price.textContent = num(target); current = target; }
+  };
+  const calc = () => {
+    const a = +area.value, d = design.checked ? 3500 : 0;
+    const total = a * (rate * mult + d);
+    areaOut.textContent = a + " м²";
+    breakdown.textContent = `${a} м² × ${num(rate * mult)} ₽${d ? " + проект" : ""}`;
+    animateTotal(total);
+  };
+  $("#agObjects").addEventListener("click", e => {
+    const b = e.target.closest("button[data-rate]"); if (!b) return;
+    $$("#agObjects button").forEach(x => x.classList.remove("active")); b.classList.add("active");
+    rate = +b.dataset.rate; calc();
+  });
+  $("#agFinishes").addEventListener("click", e => {
+    const b = e.target.closest("button[data-mult]"); if (!b) return;
+    $$("#agFinishes button").forEach(x => x.classList.remove("active")); b.classList.add("active");
+    mult = +b.dataset.mult; calc();
+  });
+  [area, design].forEach(el => el.addEventListener("input", calc));
+  calc();
+
+  /* drawer + phone mask */
+  const drawer = $("#agDrawer"), back = $("#agDrawerBack");
+  const phone = $("#agPhone"), error = $("#agError"), form = $("#agLead"), success = $("#agSuccess");
+  const openDrawer = () => {
+    drawer.classList.add("open"); back.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false"); document.body.classList.add("ag-lock");
+    setTimeout(() => phone.focus(), 550);
+  };
+  const closeDrawer = () => {
+    drawer.classList.remove("open"); back.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true"); document.body.classList.remove("ag-lock");
+  };
+  $$("[data-ag-drawer]").forEach(b => b.addEventListener("click", openDrawer));
+  $("#agDrawerClose").addEventListener("click", closeDrawer);
+  back.addEventListener("click", closeDrawer);
+  addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+  phone.addEventListener("input", () => {
+    let d = phone.value.replace(/\D/g, "");
+    if (!d) { phone.value = ""; return; }
+    if (d[0] === "8") d = "7" + d.slice(1);
+    if (d[0] !== "7") d = "7" + d;
+    d = d.slice(0, 11);
+    let out = "+7";
+    if (d.length > 1) out += " (" + d.slice(1, 4);
+    if (d.length >= 4) out += ") " + d.slice(4, 7);
+    if (d.length >= 7) out += "-" + d.slice(7, 9);
+    if (d.length >= 9) out += "-" + d.slice(9, 11);
+    phone.value = out;
+  });
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (phone.value.replace(/\D/g, "").length !== 11) { error.textContent = "Введите номер полностью — 11 цифр."; phone.focus(); return; }
+    error.textContent = "";
+    form.querySelector("button[type=submit]").style.display = "none";
+    success.classList.add("show");
+  });
+  $("#agYear").textContent = new Date().getFullYear();
+  addEventListener("load", () => { if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 250); });
+})();
+</script>
+</body>
+</html>
