@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интегра — инженерия, ремонт и интеграция пространства</title>
+<meta name="description" content="Интегра — комплексная инженерия и ремонт: электрика, климат, автоматизация, отделка. Один интегратор вместо пяти подрядчиков. Москва.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a1011;--panel:#0f191a;--panel2:#132224;--lime:#d7ff4f;--cyan:#58e6ff;--ice:#e8edf0;--muted:#8a9b9e;--line:rgba(232,237,240,.13);--display:"Inter Tight",sans-serif;--mono:"JetBrains Mono",monospace;--ease:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ice);font-family:var(--display);line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(88,230,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(88,230,255,.035) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse at 50% 15%,#000,transparent 80%)}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}svg{display:block;max-width:100%}::selection{background:var(--lime);color:var(--bg)}
+.wrap{width:min(1280px,calc(100% - 80px));margin:0 auto;position:relative;z-index:1}
+.eyebrow{font-family:var(--mono);font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}
+.reveal{opacity:0;transform:translateY(28px);transition:.85s var(--ease)}.reveal.in{opacity:1;transform:none}.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
+header.scrolled{background:rgba(10,16,17,.86);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{height:80px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:11px}.logo-mark{width:38px;height:38px;border:1px solid var(--lime);display:grid;place-items:center;position:relative}.logo-mark::before{content:"";width:10px;height:10px;background:var(--lime);box-shadow:0 0 14px rgba(215,255,79,.5)}.logo-mark::after{content:"";position:absolute;inset:5px;border:1px solid rgba(215,255,79,.35)}
+.logo-text{font-size:16px;font-weight:600;letter-spacing:-.02em;line-height:1}.logo-text small{display:block;font-family:var(--mono);font-size:6px;letter-spacing:.14em;color:var(--muted);margin-top:4px;font-weight:400}
+.menu{display:flex;gap:25px;font-family:var(--mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:#a8b8ba}.menu a:hover{color:var(--lime)}
+.head-right{display:flex;align-items:center;gap:16px}.head-phone{font-family:var(--mono);font-size:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid var(--lime);background:var(--lime);color:var(--bg);font-family:var(--mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;transition:.2s}.btn:hover{background:transparent;color:var(--lime)}.btn.ghost{background:transparent;border-color:var(--line);color:var(--ice)}.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.mnav{display:none;width:40px;height:40px;border:1px solid var(--line);place-items:center;background:var(--panel)}.mnav b{width:16px;height:1px;background:var(--ice);position:relative}.mnav b::before,.mnav b::after{content:"";position:absolute;left:0;width:16px;height:1px;background:var(--ice)}.mnav b::before{top:-5px}.mnav b::after{top:5px}
+
+.hero{padding:145px 0 46px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.hero-status{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(88,230,255,.04);padding:7px 10px;font-family:var(--mono);font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.hero-status i{width:6px;height:6px;background:var(--lime);box-shadow:0 0 9px var(--lime);animation:pulse 1.8s infinite}@keyframes pulse{50%{opacity:.3}}
+.hero h1{font-size:clamp(48px,6vw,90px);line-height:.94;font-weight:500;letter-spacing:-.06em;margin:22px 0 22px}.hero h1 .lime{color:var(--lime)}.hero h1 .out{color:transparent;-webkit-text-stroke:1px var(--cyan)}.hero h1 .thin{font-weight:300;color:#a8b8ba}
+.hero-sub{max-width:440px;font-size:13px;line-height:1.8;color:#a8b8ba}
+.hero-actions{display:flex;gap:8px;margin-top:28px;flex-wrap:wrap}
+.hero-meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:32px;border-top:1px solid var(--line);padding-top:16px}.hero-meta b{font-family:var(--mono);font-size:15px;color:var(--lime);display:block;font-weight:500}.hero-meta span{font-family:var(--mono);font-size:6px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-top:3px}
+.terminal{position:relative;border:1px solid var(--line);background:linear-gradient(155deg,rgba(19,34,36,.95),rgba(8,15,16,.98));box-shadow:0 30px 80px rgba(0,0,0,.4);overflow:hidden}
+.terminal::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--lime),var(--cyan),transparent)}
+.term-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:7px;color:var(--muted)}.dots{display:flex;gap:4px}.dots i{width:6px;height:6px;border-radius:50%;background:#435254}.term-head b{color:var(--cyan);font-weight:400}
+.term-body{padding:16px;font-family:var(--mono);font-size:8px;line-height:2;color:#9eb0b3;min-height:240px}
+.term-body .g{color:var(--lime)}.term-body .c{color:var(--cyan)}.term-body .dim{color:#5d7073}.term-body .cursor{display:inline-block;width:6px;height:10px;background:var(--lime);animation:blink 1s steps(2) infinite;vertical-align:-1px}@keyframes blink{50%{opacity:0}}
+.diagram{border-top:1px solid var(--line);padding:16px;background:rgba(10,16,17,.6)}.diagram svg{width:100%;height:auto}
+.term-foot{display:flex;justify-content:space-between;padding:10px 14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:6px;letter-spacing:.06em;color:#65777a}.term-foot span{display:flex;align-items:center;gap:5px}.term-foot i{width:5px;height:5px;border-radius:50%;background:var(--lime)}
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;overflow:hidden;margin-top:38px;background:rgba(88,230,255,.025)}.ticker-track{display:flex;width:max-content;gap:26px;animation:run 28s linear infinite;font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:#83979a;white-space:nowrap}.ticker-track i{color:var(--lime);font-style:normal}@keyframes run{to{transform:translateX(-50%)}}
+
+.section{padding:100px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:38px;margin-bottom:42px;flex-wrap:wrap}
+.head h2{font-size:clamp(36px,4.7vw,64px);line-height:1;font-weight:500;letter-spacing:-.05em}.head h2 .lime{color:var(--lime)}
+.head p{max-width:360px;font-size:11px;line-height:1.8;color:var(--muted)}
+.modules{display:grid;grid-template-columns:1.1fr .9fr .9fr;grid-auto-rows:minmax(200px,auto);gap:10px;perspective:1200px}
+.module{border:1px solid var(--line);padding:20px;background:linear-gradient(155deg,var(--panel2),var(--panel));position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .3s var(--ease),border-color .3s;display:flex;flex-direction:column;justify-content:space-between}
+.module:hover{border-color:rgba(215,255,79,.35)}
+.module .top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:7px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}.module .top b{color:var(--lime);font-weight:400}
+.module h3{font-size:23px;font-weight:500;line-height:1.1;letter-spacing:-.03em;margin:13px 0 7px}.module p{font-size:10px;line-height:1.65;color:var(--muted)}
+.module .big-num{font-family:var(--mono);font-size:32px;color:var(--lime);line-height:1;margin-top:14px}.module .big-num small{display:block;font-size:6px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+.module.large{grid-row:span 2;min-height:410px;background:linear-gradient(155deg,#1a2a25,#0c1718);justify-content:space-between}.module.large h3{font-size:32px}.module.large svg{width:100%;margin-top:16px}
+.module.wide{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
+.module .tagline{font-family:var(--mono);font-size:6px;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-top:12px}
+
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0;background:rgba(255,255,255,.012)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.stat{border-left:1px solid var(--line);padding-left:17px}.stat:first-child{border-left:0;padding-left:0}.stat b{font-family:var(--mono);font-size:32px;font-weight:500;line-height:1;display:block;color:var(--cyan)}.stat b span{color:var(--lime)}.stat > span{font-family:var(--mono);font-size:6px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-top:5px}
+
+.projects{padding:100px 0;background:#080d0e;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.proj{border:1px solid var(--line);background:var(--panel);overflow:hidden;position:relative;min-height:320px}
+.proj svg{width:100%;height:100%;position:absolute;inset:0;transition:transform .8s var(--ease)}.proj:hover svg{transform:scale(1.03)}
+.proj .info{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;background:rgba(10,16,17,.82);border:1px solid var(--line);backdrop-filter:blur(8px);padding:10px 12px;display:flex;justify-content:space-between;align-items:end;gap:10px}
+.proj .info h3{font-size:19px;font-weight:500;line-height:1.1}.proj .info span{font-family:var(--mono);font-size:6px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}
+
+.ba-section{padding:100px 0}
+.ba-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:52px;align-items:center}
+.ba h2{font-size:clamp(36px,4.6vw,62px);line-height:1;font-weight:500;letter-spacing:-.05em;margin:11px 0 18px}.ba h2 .lime{color:var(--lime)}
+.ba p{font-size:11px;line-height:1.85;color:var(--muted);max-width:330px}
+.ba .spec{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:11px;margin-top:20px;font-family:var(--mono);font-size:7px;text-transform:uppercase;color:#6f8487}
+.ba{position:relative;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);--pos:55%;background:#122527;box-shadow:0 26px 60px rgba(0,0,0,.35)}
+.ba-layer{position:absolute;inset:0}.ba-layer svg{width:100%;height:100%}.ba-after{clip-path:inset(0 0 0 var(--pos))}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:1px;background:var(--lime);z-index:3;pointer-events:none;box-shadow:0 0 16px var(--lime)}
+.ba-knob{position:absolute;left:var(--pos);top:50%;transform:translate(-50%,-50%);width:48px;height:48px;background:var(--bg);border:1px solid var(--lime);color:var(--lime);display:grid;place-items:center;z-index:4;pointer-events:none;font-family:var(--mono);font-size:11px}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:6}
+.ba-tag{position:absolute;top:12px;z-index:3;font-family:var(--mono);font-size:7px;letter-spacing:.08em;text-transform:uppercase;background:rgba(10,16,17,.85);padding:5px 8px;border:1px solid var(--line)}.ba-tag.before{left:12px}.ba-tag.after{right:12px;background:var(--lime);color:var(--bg);border-color:var(--lime)}
+
+.calc{padding:100px 0;background:linear-gradient(180deg,transparent,rgba(215,255,79,.03),transparent)}
+.calc-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.calc-copy h2{font-size:clamp(36px,4.6vw,62px);line-height:1;font-weight:500;letter-spacing:-.05em;margin:11px 0 18px}.calc-copy h2 .lime{color:var(--lime)}
+.calc-copy p{font-size:11px;line-height:1.85;color:var(--muted);max-width:360px}
+.calc-list{margin-top:22px;border-top:1px solid var(--line)}.calc-list div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:7px;text-transform:uppercase;color:#788d90}.calc-list b{color:var(--cyan);font-weight:400}
+.panel{border:1px solid var(--line);background:linear-gradient(155deg,rgba(19,34,36,.9),rgba(8,15,16,.95));padding:28px;position:relative}
+.panel::before{content:"";position:absolute;top:-1px;left:-1px;width:22px;height:22px;border-top:1px solid var(--lime);border-left:1px solid var(--lime)}
+.field{margin-bottom:20px}.field label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:#8b9fa2;margin-bottom:9px}.field output{color:var(--lime);font-size:9px}
+input[type=range]{width:100%;-webkit-appearance:none;height:2px;background:#33474a;outline:none}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;background:var(--lime);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--lime);cursor:grab}input[type=range]::-moz-range-thumb{width:11px;height:11px;background:var(--lime);border:3px solid var(--bg);cursor:grab}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.seg label{border:1px solid var(--line);padding:9px 3px;text-align:center;font-family:var(--mono);font-size:7px;text-transform:uppercase;cursor:pointer;color:#9cafb2}.seg input{display:none}.seg label:has(input:checked){background:var(--lime);color:var(--bg);border-color:var(--lime);font-weight:500}
+.systems{display:grid;grid-template-columns:1fr 1fr;gap:5px}.systems label{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);padding:9px 10px;font-family:var(--mono);font-size:7px;text-transform:uppercase;color:#9cafb2;cursor:pointer}.systems input{appearance:none;width:13px;height:13px;border:1px solid #53696c;position:relative}.systems input:checked{background:var(--cyan);border-color:var(--cyan)}.systems input:checked::after{content:"✓";position:absolute;inset:0;color:var(--bg);font-size:8px;display:grid;place-items:center}
+.total{border-top:1px solid var(--lime);margin-top:14px;padding-top:15px;display:flex;justify-content:space-between;align-items:end;gap:12px}.total small{font-family:var(--mono);font-size:6px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}.total strong{font-family:var(--mono);font-size:30px;font-weight:500;line-height:1;color:var(--lime);white-space:nowrap}
+.panel .btn{width:100%;margin-top:15px}.fine{font-family:var(--mono);font-size:6px;line-height:1.6;color:#687c7f;margin-top:8px}
+.switch input{appearance:none;width:36px;height:20px;background:#2b3f42;position:relative;cursor:pointer;transition:.2s;flex:0 0 auto}.switch input::after{content:"";position:absolute;width:14px;height:14px;background:#8a9b9e;top:3px;left:3px;transition:.2s}.switch input:checked{background:var(--lime);border-color:var(--lime)}.switch input:checked::after{left:19px;background:var(--bg)}
+
+footer{background:#060a0b;border-top:1px solid var(--line);padding:54px 0 22px}
+.foot{display:grid;grid-template-columns:1.4fr .8fr .9fr;gap:34px;padding-bottom:30px;border-bottom:1px solid var(--line)}
+.foot p{font-size:9px;line-height:1.8;color:#7f9396;max-width:330px;margin-top:10px}
+.foot h4{font-family:var(--mono);font-size:6px;letter-spacing:.14em;text-transform:uppercase;color:#5c7174;margin-bottom:11px}.foot a{display:block;font-size:10px;line-height:1.9;color:#c0d0d2}.foot a:hover{color:var(--lime)}
+.foot-bottom{display:flex;justify-content:space-between;gap:12px;padding-top:16px;font-family:var(--mono);font-size:6px;text-transform:uppercase;color:#5c7174;flex-wrap:wrap}
+
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;visibility:hidden;opacity:0;transition:.3s}.modal.open{visibility:visible;opacity:1}
+.modal-back{position:absolute;inset:0;background:rgba(3,7,8,.82);backdrop-filter:blur(8px)}
+.modal-card{position:relative;width:min(450px,100%);background:var(--panel);border:1px solid rgba(215,255,79,.35);padding:32px;box-shadow:0 0 70px rgba(215,255,79,.07)}
+.modal-close{position:absolute;right:12px;top:12px;width:30px;height:30px;border:1px solid var(--line);display:grid;place-items:center;font-size:16px}
+.modal-card h3{font-size:26px;font-weight:500;line-height:1.05;letter-spacing:-.04em;margin:8px 0 9px}.modal-card h3 .lime{color:var(--lime)}
+.modal-card p{font-size:10px;line-height:1.7;color:var(--muted);margin-bottom:16px}
+.modal-card input{width:100%;border:1px solid var(--line);background:#081011;padding:12px;font-family:var(--mono);font-size:14px;outline:none;margin-bottom:5px}.modal-card input:focus{border-color:var(--lime)}
+.form-error{font-family:var(--mono);font-size:7px;color:#ff9d7c;min-height:14px}.form-success{display:none;font-family:var(--mono);font-size:8px;line-height:1.6;color:var(--lime);margin-top:8px}.form-success.show{display:block}
+.modal-card .btn{width:100%;margin-top:7px}.modal-card .fine{color:#687c7f}
+
+@media(max-width:1000px){.wrap{width:min(100% - 38px,760px)}.menu{display:none}.mnav{display:grid}.head-phone{display:none}.hero-grid,.ba-grid,.calc-grid{grid-template-columns:1fr;gap:32px}.hero h1{font-size:clamp(42px,11vw,70px)}.modules{grid-template-columns:1fr 1fr}.module.large{grid-row:span 1;grid-column:span 2;min-height:340px}.module.wide{grid-column:span 2}.stats-grid{grid-template-columns:1fr 1fr;gap:20px}.stat:nth-child(3){border-left:0;padding-left:0}.pgrid{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.wrap{width:calc(100% - 28px)}.hero{padding-top:115px}.hero h1{font-size:clamp(38px,12vw,54px)}.modules{grid-template-columns:1fr}.module.large,.module.wide{grid-column:span 1}.module.wide{display:block}.systems{grid-template-columns:1fr}.seg{grid-template-columns:1fr}.foot{grid-template-columns:1fr}.panel,.modal-card{padding:21px}.total strong{font-size:25px}.hero-meta{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header id="header">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark"></span><span class="logo-text">Интегра<small>инженерия · ремонт · системы</small></span></a>
+    <nav class="menu" id="menu"><a href="#modules">Модули</a><a href="#projects">Объекты</a><a href="#transformation">До / после</a><a href="#calc">Расчёт</a><a href="#contacts">Контакты</a></nav>
+    <div class="head-right"><a class="head-phone" href="tel:+79160075109">+7-916-007-51-09</a><button class="btn" data-open-modal>Собрать систему</button><button class="mnav" id="mnav" aria-label="Меню"><b></b></button></div>
+  </div>
+</header>
+<main id="top">
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div><span class="hero-status reveal"><i></i> системный интегратор · Москва</span><h1 class="reveal d1">Один<br><span class="lime">интегратор.</span><br><span class="thin">Вместо</span> <span class="out">пяти.</span></h1><p class="hero-sub reveal d2">Инженерия, ремонт и автоматизация в одной системе. Электрика, климат, вода, отделка и умные сценарии — с одной точкой ответственности.</p><div class="hero-actions reveal d3"><button class="btn" data-open-modal>Рассчитать интеграцию</button><a class="btn ghost" href="#modules">Смотреть модули</a></div><div class="hero-meta reveal d3"><div><b>14</b><span>лет интеграции</span></div><div><b>190+</b><span>объектов</span></div><div><b>0</b><span>передач без акта</span></div></div></div>
+      <div class="reveal d2"><div class="terminal" data-tilt data-parallax=".012"><div class="term-head"><span class="dots"><i></i><i></i><i></i></span><span>integra / system_status</span><b>online</b></div><div class="term-body"><div><span class="dim">$</span> integra scan --object "Шмитовский 34"</div><div><span class="g">✓</span> электрика <span class="dim">................</span> ok</div><div><span class="g">✓</span> климат <span class="dim">..................</span> ok</div><div><span class="g">✓</span> вода / протечки <span class="dim">...........</span> ok</div><div><span class="g">✓</span> свет / сценарии <span class="dim">..........</span> ok</div><div><span class="g">✓</span> отделка <span class="dim">.................</span> ok</div><div><span class="c">→</span> 6 систем связаны в один контур</div><div><span class="dim">$</span> <span class="cursor"></span></div></div><div class="diagram"><svg viewBox="0 0 480 150" xmlns="http://www.w3.org/2000/svg" aria-label="Схема интеграции"><rect x="10" y="10" width="460" height="130" fill="none" stroke="#2b3f42"/><circle cx="240" cy="75" r="24" fill="none" stroke="#d7ff4f"/><circle cx="240" cy="75" r="7" fill="#d7ff4f"/><path d="M240 51V20M240 99v31M216 75H60M264 75h156" stroke="#58e6ff" stroke-opacity=".55"/><circle cx="60" cy="75" r="6" fill="#58e6ff"/><circle cx="420" cy="75" r="6" fill="#58e6ff"/><circle cx="240" cy="20" r="6" fill="#58e6ff"/><circle cx="240" cy="130" r="6" fill="#58e6ff"/><text x="145" y="70" font-family="JetBrains Mono" font-size="7" fill="#8a9b9e">КЛИМАТ</text><text x="285" y="70" font-family="JetBrains Mono" font-size="7" fill="#8a9b9e">СВЕТ</text><text x="215" y="145" font-family="JetBrains Mono" font-size="7" fill="#8a9b9e">ВОДА</text><text x="215" y="16" font-family="JetBrains Mono" font-size="7" fill="#8a9b9e">ЭЛЕКТРИКА</text></svg></div><div class="term-foot"><span><i></i> все системы в норме</span><span>uptime 99,98%</span></div></div></div>
+    </div>
+    <div class="ticker"><div class="ticker-track"><span>электрика</span><i>◆</i><span>климат</span><i>◆</i><span>вода</span><i>◆</i><span>свет</span><i>◆</i><span>автоматизация</span><i>◆</i><span>отделка</span><i>◆</i><span>электрика</span><i>◆</i><span>климат</span><i>◆</i><span>вода</span><i>◆</i><span>свет</span><i>◆</i><span>автоматизация</span></div></div>
+  </section>
+
+  <section class="wrap section" id="modules">
+    <div class="head reveal"><div><p class="eyebrow">01 / Модули</p><h2>Система<br><span class="lime">из модулей.</span></h2></div><p>Каждый модуль работает отдельно, но ценность появляется, когда они связаны. Проектируем связку, а не набор работ.</p></div>
+    <div class="modules">
+      <article class="module large reveal" data-tilt><div><div class="top"><span>01 / ЯДРО</span><b>INTEGRA CORE</b></div><h3>Дом как<br>единый контур.</h3><p>Электрика, вода, климат и свет связаны в один проект. Один диспетчер, один акт, одна гарантия.</p></div><svg viewBox="0 0 380 220" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="340" height="180" fill="none" stroke="#2b3f42"/><circle cx="190" cy="110" r="46" fill="none" stroke="#d7ff4f"/><circle cx="190" cy="110" r="12" fill="#d7ff4f"/><path d="M190 64V36M190 156v28M144 110H60M236 110h130" stroke="#58e6ff" stroke-opacity=".5"/><rect x="40" y="90" width="40" height="40" fill="none" stroke="#58e6ff"/><rect x="300" y="90" width="40" height="40" fill="none" stroke="#58e6ff"/><rect x="170" y="20" width="40" height="16" fill="none" stroke="#58e6ff"/><rect x="170" y="184" width="40" height="16" fill="none" stroke="#58e6ff"/><text x="170" y="112" font-family="JetBrains Mono" font-size="7" fill="#d7ff4f">CORE</text></svg><div class="tagline">проект · монтаж · пусконаладка · сервис</div></article>
+      <article class="module reveal d1" data-tilt><div class="top"><span>02 / ЭЛЕКТРИКА</span><b>POWER</b></div><h3>Свет и питание</h3><p>Щиты, линии, сценарии, резерв. Без перегрузок и «ещё одной розетки».</p><div class="big-num">32<small>линии в среднем</small></div></article>
+      <article class="module reveal d2" data-tilt><div class="top"><span>03 / КЛИМАТ</span><b>CLIMATE</b></div><h3>Тепло и воздух</h3><p>Тёплый пол, вентиляция, кондиционирование. Климат по зонам, а не «везде 24».</p><div class="big-num">±0,5°<small>точность</small></div></article>
+      <article class="module wide reveal d1" data-tilt><div><div class="top"><span>04 / АВТОМАТИЗАЦИЯ</span><b>SCENARIOS</b></div><h3>Сценарии вместо пультов</h3><p>Утро, кино, отпуск, гости. Один сценарий меняет свет, климат и шторы.</p></div><svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="220" height="110" fill="#0b1516" stroke="#33484b"/><path d="M40 50h180M40 75h140M40 100h160" stroke="#58e6ff" stroke-opacity=".4"/><circle cx="205" cy="45" r="8" fill="#d7ff4f"/><text x="38" y="122" font-family="JetBrains Mono" font-size="6" fill="#8a9b9e">SCENARIO / EVENING / ACTIVE</text></svg></article>
+      <article class="module reveal d2" data-tilt><div class="top"><span>05 / ОТДЕЛКА</span><b>FINISH</b></div><h3>Чистый монтаж</h3><p>Отделка после инженерии, а не до. Поэтому ничего не приходится вскрывать.</p><div class="big-num">1<small>подрядчик</small></div></article>
+    </div>
+  </section>
+
+  <section class="stats"><div class="wrap stats-grid"><div class="stat"><b><span data-count="14">0</span></b><span>лет интеграции</span></div><div class="stat"><b><span data-count="190">0</span>+</b><span>объектов</span></div><div class="stat"><b><span data-count="99.98">0</span>%</b><span>uptime систем</span></div><div class="stat"><b><span data-count="0">0</span></b><span>объектов без акта</span></div></div></section>
+
+  <section class="projects" id="projects"><div class="wrap">
+    <div class="head reveal"><div><p class="eyebrow">02 / Объекты</p><h2>Тихая<br><span class="lime">инженерия.</span></h2></div><p>То, что не видно на фото, но определяет комфорт: щиты, воздух, вода и сценарии.</p></div>
+    <div class="pgrid">
+      <div class="proj reveal"><svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="360" fill="#102022"/><rect x="30" y="30" width="540" height="300" fill="#152b2e"/><path d="M30 250h540" stroke="#58e6ff" stroke-opacity=".3"/><rect x="70" y="160" width="200" height="80" fill="#1d3b3e"/><rect x="90" y="140" width="160" height="22" fill="#27484b"/><rect x="360" y="80" width="160" height="120" fill="#0b1516" stroke="#33484b"/><path d="M380 105h120M380 125h80M380 145h100" stroke="#58e6ff" stroke-opacity=".5"/><circle cx="500" cy="180" r="18" fill="#d7ff4f" opacity=".4"/><text x="30" y="330" font-family="JetBrains Mono" font-size="8" fill="#8a9b9e">КВАРТИРА / 128 М²</text></svg><div class="info"><h3>Резиденция «Шмит»</h3><span>инженерия · 2026</span></div></div>
+      <div class="proj reveal d1"><svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="360" fill="#0e1d1f"/><rect x="30" y="30" width="540" height="300" fill="#14282b"/><rect x="70" y="80" width="180" height="200" fill="#1a3437"/><path d="M70 160h180M160 80v200" stroke="#58e6ff" stroke-opacity=".25"/><rect x="310" y="100" width="210" height="160" fill="#0b1516" stroke="#33484b"/><path d="M330 130h170M330 155h120M330 180h150M330 205h100" stroke="#58e6ff" stroke-opacity=".4"/><circle cx="480" cy="235" r="12" fill="#d7ff4f"/><text x="30" y="330" font-family="JetBrains Mono" font-size="8" fill="#8a9b9e">ОФИС / 480 М²</text></svg><div class="info"><h3>Офис «Контур»</h3><span>климат · свет · 2025</span></div></div>
+    </div>
+  </div></section>
+
+  <section class="wrap ba-section" id="transformation"><div class="ba-grid">
+    <div class="ba reveal"><p class="eyebrow">03 / До и после</p><h2>Было<br>видно<br><span class="lime">всё.</span></h2><p>Кабели, коробки, пульты от каждого прибора. Стало: скрытые линии, один щит и сценарии, которые живут в телефоне.</p><div class="spec"><span>квартира · 96 м²</span><span>срок · 16 недель</span></div></div>
+    <div class="reveal d1"><div class="ba" id="ba">
+      <div class="ba-layer ba-before"><svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-label="Квартира до"><rect width="800" height="500" fill="#6e7776"/><rect x="30" y="30" width="740" height="400" fill="#929b99"/><path d="M30 350h740" stroke="#7a8381" stroke-width="2"/><rect x="80" y="250" width="240" height="90" fill="#7d8785"/><rect x="480" y="120" width="170" height="110" fill="#b2b9b6"/><path d="M500 140h130M500 160h90M500 180h120" stroke="#858f8c" stroke-width="2"/><path d="M100 100c60 40 100-20 160 20M300 80c40 30 80-10 120 20" stroke="#697370" stroke-width="3" fill="none"/><rect x="620" y="260" width="40" height="60" fill="#697370"/><path d="M640 260v-40" stroke="#697370" stroke-width="2"/><text x="30" y="470" font-family="Inter Tight" font-size="10" letter-spacing="3" fill="#dfe6e4">ДО / ВИДИМЫЕ КОРОБКИ И ПРОВОДА</text></svg></div>
+      <div class="ba-layer ba-after"><svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-label="Квартира после"><rect width="800" height="500" fill="#0f2022"/><rect x="30" y="30" width="740" height="400" fill="#14292c"/><path d="M30 350h740" stroke="#33484b"/><rect x="80" y="260" width="260" height="80" rx="6" fill="#1b3538"/><rect x="96" y="240" width="228" height="24" rx="12" fill="#254347"/><rect x="470" y="100" width="200" height="160" fill="#0b1516" stroke="#58e6ff" stroke-opacity=".4"/><path d="M490 130h160M490 155h110M490 180h140" stroke="#58e6ff" stroke-opacity=".45"/><circle cx="640" cy="220" r="10" fill="#d7ff4f"/><path d="M80 380h660" stroke="#d7ff4f" stroke-opacity=".25"/><text x="30" y="470" font-family="Inter Tight" font-size="10" letter-spacing="3" fill="#d7ff4f">ПОСЛЕ / СКРЫТАЯ ИНЖЕНЕРИЯ</text></svg></div>
+      <div class="ba-line"></div><div class="ba-knob">↔</div><input class="ba-range" type="range" min="0" max="100" value="55" aria-label="До и после"><span class="ba-tag before">до</span><span class="ba-tag after">после</span>
+    </div></div>
+  </div></section>
+
+  <section class="calc" id="calc"><div class="wrap calc-grid">
+    <div class="calc-copy reveal"><p class="eyebrow">04 / Расчёт</p><h2>Соберите<br><span class="lime">контур.</span></h2><p>Выберите площадь, уровень интеграции и модули. Получите ориентир — точная смета после аудита объекта.</p><div class="calc-list"><div><span>Аудит объекта</span><b>бесплатно</b></div><div><span>Проектная документация</span><b>включена</b></div><div><span>Пусконаладка</span><b>включена</b></div></div></div>
+    <div class="panel reveal d1">
+      <div class="field"><label for="area">Площадь <output id="areav">96 м²</output></label><input id="area" type="range" min="30" max="600" value="96" data-calc></div>
+      <div class="field"><label>Уровень интеграции</label><div class="seg"><label><input type="radio" name="level" value="4800" checked data-calc>Базовый</label><label><input type="radio" name="level" value="7400" data-calc>Комфорт</label><label><input type="radio" name="level" value="11200" data-calc>Максимум</label></div></div>
+      <div class="field"><label>Модули</label><div class="systems"><label><span>Электрика</span><input type="checkbox" id="power" checked data-calc></label><label><span>Климат</span><input type="checkbox" id="climate" checked data-calc></label><label><span>Свет</span><input type="checkbox" id="light" checked data-calc></label><label><span>Вода</span><input type="checkbox" id="water" data-calc></label><label><span>Автоматизация</span><input type="checkbox" id="smart" data-calc></label><label><span>Отделка</span><input type="checkbox" id="finish" data-calc></label></div></div>
+      <label class="switch" style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:12px 0;font-family:var(--mono);font-size:7px;text-transform:uppercase;color:#9cafb2;gap:12px"><span>Сервисное сопровождение 12 мес.</span><input type="checkbox" id="service" data-calc checked></label>
+      <div class="total"><div><small>Ориентировочный бюджет</small><span style="font-family:var(--mono);font-size:6px;color:#788d90" id="breakdown">96 м² × 7 400 ₽</span></div><strong id="price">0 ₽</strong></div>
+      <button class="btn" data-open-modal>Запросить аудит</button><p class="fine">Расчёт не является офертой. Стоимость зависит от состояния объекта, оборудования и объёма монтажа.</p>
+    </div>
+  </div></section>
+</main>
+<footer id="contacts"><div class="wrap"><div class="foot"><div><a class="logo" href="#top"><span class="logo-mark"></span><span class="logo-text">Интегра<small>инженерия · ремонт · системы</small></span></a><p>Комплексная инженерия и ремонт: один интегратор вместо пяти подрядчиков. Москва и Московская область.</p></div><div><h4>Контакты</h4><a href="tel:+79160075109">+7-916-007-51-09</a><a href="https://2gis.ru/moscow/firm/70000001113971722" target="_blank" rel="noopener">Карточка в 2ГИС ↗</a></div><div><h4>Офис</h4><p>Москва, Шмитовский проезд, 34 ст8<br>Пн–Пт 9:00–19:00<br>по предварительной записи</p></div></div><div class="foot-bottom"><span>© <span id="year15">2026</span> Интегра</span><span>Москва · системная инженерия</span><a href="#top">Наверх ↑</a></div></div></footer>
+<div class="modal" id="modal15" role="dialog" aria-modal="true"><div class="modal-back" data-close-modal></div><div class="modal-card"><button class="modal-close" data-close-modal aria-label="Закрыть">×</button><p class="eyebrow">Заявка на аудит</p><h3>Соберём<br><span class="lime">контур.</span></h3><p>Оставьте телефон — инженер свяжется, уточнит объект и предложит время аудита.</p><form id="lead15" novalidate><input type="tel" id="phone15" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required><div class="form-error" id="err15"></div><button class="btn" type="submit">Отправить заявку</button><p class="fine">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p><div class="form-success" id="ok15">Спасибо! Инженер свяжется в рабочее время.</div></form></div></div>
+<script>
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)],fmt=n=>new Intl.NumberFormat('ru-RU').format(Math.round(n));
+const hdr=$('#header');addEventListener('scroll',()=>{hdr.classList.toggle('scrolled',scrollY>20);$$('[data-parallax]').forEach(el=>{const r=el.getBoundingClientRect();el.style.transform=`translateY(${(r.top-innerHeight/2)*.012}px)`})},{passive:true});
+$('#mnav').addEventListener('click',()=>$('#menu').classList.toggle('open'));$$('#menu a').forEach(a=>a.addEventListener('click',()=>$('#menu').classList.remove('open')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.reveal').forEach(e=>io.observe(e));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,end=+el.dataset.count;let st=null;const tick=t=>{st??=t;const p=Math.min(1,(t-st)/1500);el.textContent=(end%1?end*(1-Math.pow(1-p,3)):Math.round(end*(1-Math.pow(1-p,3)))).toLocaleString('ru-RU');if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);cio.unobserve(el)}),{threshold:.5});$$('[data-count]').forEach(e=>cio.observe(e));
+$$('[data-tilt]').forEach(card=>{card.addEventListener('pointermove',e=>{if(innerWidth<760)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(1000px) rotateY(${x*6}deg) rotateX(${-y*6}deg) translateY(-3px)`});card.addEventListener('pointerleave',()=>card.style.transform='')});
+const ba=$('#ba'),range=$('#ba .ba-range');range.addEventListener('input',()=>ba.style.setProperty('--pos',range.value+'%'));
+const area=$('#area'),areav=$('#areav'),price=$('#price'),service=$('#service'),breakdown=$('#breakdown');
+function calc15(){const a=+area.value,level=+$('input[name=level]:checked').value;let mods=0;['power','climate','light','water','smart','finish'].forEach(id=>{if($('#'+id).checked)mods+=900});let total=a*(level+mods);if(service.checked)total*=1.06;areav.textContent=a+' м²';price.textContent=fmt(total)+' ₽';breakdown.textContent=`${a} м² × ${fmt(level+mods)} ₽${service.checked?' + сервис':''}`}
+$$('[data-calc]').forEach(e=>e.addEventListener('input',calc15));calc15();
+const modal=$('#modal15'),phone=$('#phone15'),err=$('#err15'),form=$('#lead15');
+$$('[data-open-modal]').forEach(b=>b.addEventListener('click',()=>{modal.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>phone.focus(),200)}));
+$$('[data-close-modal]').forEach(b=>b.addEventListener('click',()=>{modal.classList.remove('open');document.body.style.overflow=''}));addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.remove('open');document.body.style.overflow=''}});
+phone.addEventListener('input',()=>{let d=phone.value.replace(/\D/g,'');if(!d){phone.value='';return}if(d[0]==='8')d='7'+d.slice(1);if(d[0]!=='7')d='7'+d;d=d.slice(0,11);let o='+7';if(d.length>1)o+=' ('+d.slice(1,4);if(d.length>=4)o+=') '+d.slice(4,7);if(d.length>=7)o+='-'+d.slice(7,9);if(d.length>=9)o+='-'+d.slice(9,11);phone.value=o});
+form.addEventListener('submit',e=>{e.preventDefault();if(phone.value.replace(/\D/g,'').length!==11){err.textContent='Введите номер полностью.';return}err.textContent='';form.querySelector('button[type=submit]').style.display='none';$('#ok15').classList.add('show')});$('#year15').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
