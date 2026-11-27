@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Руки — порядок в доме как ремесло | Москва</title>
+<meta name="description" content="Руки — мастерская бытового ремонта в Москве. Соберём, починим, покрасим и повесим. Аккуратно, в срок и по-человечески. 8-800-302-70-56.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#efe7d7;--paper2:#e4d9c6;--board:#f9f3e7;--ink:#23241d;--forest:#1f3b2d;--forest2:#365846;
+  --clay:#b45f3d;--butter:#dfb45b;--muted:#716c5d;--line:rgba(35,36,29,.18);
+  --display:"Fraunces",Georgia,serif;--sans:"Golos Text",sans-serif;--hand:"Caveat",cursive;--ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.5;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:9996;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}svg{display:block;max-width:100%}::selection{background:var(--forest);color:var(--paper)}
+.rk-wrap{width:min(1300px,calc(100% - 90px));margin:0 auto;position:relative;z-index:1}
+.rk-kicker{font-family:var(--sans);font-size:9px;letter-spacing:.17em;text-transform:uppercase;font-weight:600;color:var(--clay)}
+.rk-cursor,.rk-dot{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;transform:translate(-50%,-50%);display:none}
+.rk-cursor{width:36px;height:36px;border:1px solid rgba(31,59,45,.5);border-radius:50%;transition:width .3s,height .3s,background .3s,border-color .3s}
+.rk-dot{width:5px;height:5px;border-radius:50%;background:var(--clay);z-index:10000}
+body.rk-hover .rk-cursor{width:64px;height:64px;background:rgba(180,95,61,.09);border-color:var(--clay)}
+@media(pointer:fine){.rk-cursor,.rk-dot{display:block}}
+.rk-header{position:fixed;inset:0 0 auto;z-index:100;transition:.3s}
+.rk-header.scrolled{background:rgba(239,231,215,.9);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.rk-nav{height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.rk-logo{display:flex;align-items:center;gap:10px;font-family:var(--hand);font-size:42px;line-height:1;color:var(--forest);transform:rotate(-2deg)}
+.rk-logo-dot{width:8px;height:8px;border-radius:50%;background:var(--clay);display:inline-block;margin-top:20px}
+.rk-logo small{display:block;font-family:var(--sans);font-size:6px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transform:rotate(2deg);margin-top:-2px}
+.rk-stamp{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:7px;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(180,95,61,.45);color:var(--clay);padding:5px 8px;transform:rotate(2deg);margin-left:5px}
+.rk-menu{display:flex;gap:26px;font-size:11px;color:#4f4c3f}.rk-menu a{position:relative}.rk-menu a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--clay);transition:.3s}.rk-menu a:hover::after{width:100%}
+.rk-head-right{display:flex;align-items:center;gap:16px}.rk-phone{font-size:11px;font-weight:600;white-space:nowrap}.rk-head-right .rk-btn{white-space:nowrap}
+.rk-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 19px;border-radius:30px;background:var(--forest);color:var(--paper);font-size:10px;font-weight:600;transition:.3s;box-shadow:0 4px 0 rgba(31,59,45,.14);will-change:transform}
+.rk-btn:hover{background:var(--clay);transform:translateY(-2px);box-shadow:0 6px 0 rgba(180,95,61,.16)}
+.rk-burger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;place-items:center}.rk-burger i{width:16px;height:1px;background:var(--ink);position:relative;display:block}.rk-burger i::before,.rk-burger i::after{content:"";position:absolute;left:0;width:16px;height:1px;background:var(--ink)}.rk-burger i::before{top:-5px}.rk-burger i::after{top:5px}
+
+.rk-hero{padding:148px 0 45px;position:relative;overflow:hidden}
+.rk-hero::before{content:"";position:absolute;left:-120px;bottom:-140px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(223,180,91,.22),transparent 65%);pointer-events:none}
+.rk-hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:54px;align-items:center}
+.rk-hero-copy{position:relative;z-index:2}
+.rk-eyebrow{display:flex;align-items:center;gap:9px;margin-bottom:24px}.rk-eyebrow::before{content:"";width:32px;height:1px;background:var(--clay)}
+.rk-hero h1{font-family:var(--display);font-size:clamp(55px,7.2vw,108px);line-height:.9;font-weight:500;letter-spacing:-.055em}
+.rk-hero h1 .rk-line{display:block;overflow:hidden}.rk-hero h1 .rk-line>span{display:block}
+.rk-hero h1 em{font-style:italic;color:var(--clay);font-weight:400}
+.rk-hero-sub{max-width:410px;font-size:13px;line-height:1.8;color:#5f5a4c;margin-top:22px}
+.rk-actions{display:flex;gap:10px;align-items:center;margin-top:26px;flex-wrap:wrap}
+.rk-out{display:inline-flex;align-items:center;min-height:46px;padding:0 12px;border-bottom:1px solid var(--line);font-size:10px;color:#5b5749;transition:.25s}.rk-out:hover{border-color:var(--clay);color:var(--clay)}
+.rk-hero-stats{display:flex;gap:30px;margin-top:34px;padding-top:16px;border-top:1px dashed rgba(35,36,29,.25);flex-wrap:wrap}
+.rk-hero-stats b{font-family:var(--display);font-size:32px;line-height:1;font-weight:500;display:block;color:var(--forest)}.rk-hero-stats b span{color:var(--clay)}
+.rk-hero-stats small{display:block;font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:#8a8271;margin-top:5px}
+.rk-board-wrap{position:relative;min-height:530px;display:flex;align-items:center;justify-content:center;z-index:1}
+.rk-board{z-index:2;position:relative;width:min(430px,90%);background:var(--board);border:1px solid rgba(35,36,29,.14);box-shadow:0 25px 55px rgba(74,59,39,.16);padding:27px;transform:rotate(1.5deg)}
+.rk-board::before{content:"";position:absolute;left:50%;top:-13px;transform:translateX(-50%) rotate(-2deg);width:142px;height:26px;background:rgba(223,180,91,.6);clip-path:polygon(0 8%,100% 0,97% 92%,3% 100%)}
+.rk-board-top{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:16px;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:#817967}.rk-board-top b{color:var(--clay);font-weight:600}
+.rk-board h3{font-family:var(--display);font-size:28px;font-weight:500;line-height:1.05;margin-bottom:5px}.rk-board h3 em{font-style:italic;color:var(--clay)}
+.rk-board p{font-size:10px;line-height:1.7;color:#766e5e;margin-bottom:16px}
+.rk-checks{list-style:none;border-top:1px dashed rgba(35,36,29,.22)}
+.rk-checks li{display:flex;align-items:flex-start;gap:10px;border-bottom:1px dashed rgba(35,36,29,.18);padding:10px 0;font-size:11px;color:#5c5749;transition:.3s}
+.rk-box{width:16px;height:16px;border:1px solid #a79d88;flex:0 0 auto;border-radius:3px;position:relative;margin-top:1px;transition:.3s}
+.rk-checks li.done .rk-box{background:var(--forest);border-color:var(--forest)}.rk-checks li.done .rk-box::after{content:"✓";position:absolute;inset:0;color:#efe7d7;font-size:12px;display:grid;place-items:center}
+.rk-checks li.done{color:var(--ink);font-weight:600;text-decoration:line-through;text-decoration-color:rgba(180,95,61,.45)}
+.rk-board-sign{display:flex;justify-content:space-between;align-items:end;margin-top:18px}.rk-board-sign span{font-family:var(--hand);font-size:25px;color:var(--clay);transform:rotate(-3deg)}.rk-board-sign small{font-size:7px;text-transform:uppercase;letter-spacing:.08em;color:#8a8271}
+.rk-paper{position:absolute;width:300px;height:380px;background:#e6dcc9;border:1px solid rgba(35,36,29,.08);z-index:0}
+.rk-paper.a{transform:rotate(-8deg) translate(-55px,25px);opacity:.6}.rk-paper.b{transform:rotate(7deg) translate(65px,-14px);opacity:.45;background:#ddcfb9}
+.rk-doodle{position:absolute;right:-8px;bottom:-20px;width:126px;transform:rotate(9deg);z-index:3}
+.rk-spool{position:absolute;left:5px;top:-14px;width:80px;z-index:3;transform:rotate(-10deg)}
+.rk-hero-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:34px;padding-top:13px;font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:#847c6b;gap:18px;flex-wrap:wrap}
+.rk-marquee{background:var(--forest);color:var(--paper);overflow:hidden;transform:rotate(-.6deg);width:104%;margin-left:-2%;border-top:1px solid #173023;border-bottom:1px solid #173023}
+.rk-marquee-track{display:flex;width:max-content;animation:rkRun 27s linear infinite}.rk-marquee-track span{display:flex;align-items:center;gap:23px;padding:12px 0;font-family:var(--display);font-size:17px;font-style:italic;white-space:nowrap}.rk-marquee-track i{font-style:normal;color:var(--butter);font-size:9px}@keyframes rkRun{to{transform:translateX(-50%)}}
+
+.rk-section{padding:105px 0}
+.rk-head{display:flex;justify-content:space-between;align-items:end;gap:36px;margin-bottom:40px;flex-wrap:wrap}
+.rk-head h2{font-family:var(--display);font-size:clamp(40px,5vw,72px);line-height:.97;font-weight:500;letter-spacing:-.05em}.rk-head h2 em{font-style:italic;color:var(--clay)}
+.rk-head p{max-width:350px;font-size:11px;line-height:1.8;color:#6c6656}
+.rk-services{background:var(--paper);position:relative;overflow:hidden}
+.rk-service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rk-service{position:relative;background:var(--board);border:1px solid rgba(35,36,29,.13);padding:22px;min-height:275px;transform-style:preserve-3d;transition:transform .3s var(--ease),box-shadow .3s;box-shadow:4px 5px 0 rgba(35,36,29,.06)}
+.rk-service:nth-child(2){transform:rotate(1deg)}.rk-service:nth-child(3){transform:rotate(-1.1deg)}.rk-service:hover{box-shadow:10px 12px 0 rgba(35,36,29,.08)}
+.rk-hole{position:absolute;left:12px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:1px solid rgba(35,36,29,.22);box-shadow:inset 0 1px 2px rgba(0,0,0,.1)}
+.rk-service-top{display:flex;justify-content:space-between;margin-left:18px;font-size:8px;text-transform:uppercase;letter-spacing:.08em;color:#8c8371}.rk-service-top b{color:var(--clay);font-weight:600}
+.rk-service .rk-ico{width:44px;height:44px;border-radius:50%;background:var(--paper2);display:grid;place-items:center;color:var(--forest);margin:18px 0 15px;transform:translateZ(18px)}
+.rk-service h3{font-family:var(--display);font-size:25px;line-height:1.05;font-weight:500;margin-bottom:6px;transform:translateZ(14px)}
+.rk-service p{font-size:10px;line-height:1.65;color:#746c5d;transform:translateZ(8px)}
+.rk-service .rk-price{margin-top:17px;font-family:var(--hand);font-size:23px;color:var(--clay);transform:translateZ(12px)}
+.rk-service .rk-arrow{position:absolute;right:17px;bottom:15px;font-size:13px;color:#9a907e}
+.rk-note{margin-top:24px;display:flex;align-items:center;gap:12px;font-family:var(--hand);font-size:24px;color:var(--forest);transform:rotate(-1deg)}.rk-note svg{width:44px;height:16px}
+
+.rk-checklist{background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
+.rk-check-pin{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden}
+.rk-check-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+.rk-check-copy h2{font-family:var(--display);font-size:clamp(42px,5.2vw,78px);line-height:.95;font-weight:500;letter-spacing:-.05em;margin:14px 0 18px}.rk-check-copy h2 em{font-style:italic;color:var(--clay)}
+.rk-check-copy p{font-size:11px;line-height:1.8;color:#6e6757;max-width:340px}
+.rk-check-progress{display:flex;align-items:center;gap:12px;margin-top:25px;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:#8a8170}.rk-check-progress .rk-bar{width:180px;height:2px;background:rgba(35,36,29,.16);position:relative;overflow:hidden}.rk-check-progress .rk-bar span{display:block;height:100%;width:100%;background:var(--clay);transform:scaleX(0);transform-origin:left}
+.rk-checklist-board{position:relative;background:var(--board);border:1px solid rgba(35,36,29,.15);padding:27px;box-shadow:0 28px 60px rgba(74,59,39,.14);transform:rotate(.7deg)}
+.rk-checklist-board::before{content:"";position:absolute;left:50%;top:-13px;transform:translateX(-50%) rotate(1deg);width:150px;height:25px;background:rgba(223,180,91,.58);clip-path:polygon(0 4%,100% 0,97% 96%,2% 100%)}
+.rk-check-title{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:#837b69}.rk-check-title b{color:var(--clay);font-weight:600}
+.rk-check-list{list-style:none;margin-top:4px}
+.rk-check-item{display:grid;grid-template-columns:24px 1fr auto;gap:12px;align-items:start;padding:17px 0;border-bottom:1px dashed rgba(35,36,29,.2);opacity:.36;transition:.5s var(--ease)}
+.rk-check-item.active{opacity:1;padding-left:6px}
+.rk-check-item .rk-box{width:19px;height:19px;margin-top:1px}
+.rk-check-item.active .rk-box{background:var(--forest);border-color:var(--forest)}.rk-check-item.active .rk-box::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:var(--paper);font-size:13px}
+.rk-check-item h3{font-family:var(--display);font-size:22px;line-height:1.1;font-weight:500;margin-bottom:4px}
+.rk-check-item p{font-size:9px;line-height:1.6;color:#766e5e;max-width:340px}
+.rk-check-item .rk-time{font-family:var(--sans);font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:#938a78;white-space:nowrap;padding-top:5px}
+.rk-check-sign{display:flex;justify-content:space-between;align-items:end;margin-top:15px}.rk-check-sign span{font-family:var(--hand);font-size:24px;color:var(--clay);transform:rotate(-2deg)}.rk-check-sign small{font-size:7px;text-transform:uppercase;color:#8a8170}
+
+.rk-stories{background:var(--paper);position:relative;overflow:hidden}
+.rk-story-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+.rk-story{position:relative;overflow:hidden;border:1px solid var(--line);min-height:390px;background:var(--paper2)}
+.rk-story-inner{position:relative;min-height:390px;transform-style:preserve-3d;will-change:transform;overflow:hidden}
+.rk-story svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .9s var(--ease)}.rk-story:hover svg{transform:scale(1.04)}
+.rk-story .rk-story-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(35,36,29,.75));z-index:1}
+.rk-story .rk-story-copy{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;transform:translateZ(18px)}.rk-story h3{font-family:var(--display);font-size:clamp(25px,2.8vw,38px);line-height:1;font-weight:500;color:var(--paper)}.rk-story p{font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:#e7dbc8;margin-top:6px}
+.rk-story .rk-story-no{position:absolute;left:20px;top:17px;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--clay);z-index:2}.rk-story.small{min-height:250px}.rk-story.small .rk-story-inner{min-height:250px}
+.rk-story-side{display:grid;gap:16px}
+
+.rk-calc{background:var(--forest);color:var(--paper);position:relative;overflow:hidden}
+.rk-calc::after{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(239,231,215,.14);border-radius:50%;right:-220px;top:-200px}
+.rk-calc-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start;position:relative;z-index:1}
+.rk-calc .rk-kicker{color:var(--butter)}
+.rk-calc-copy h2{font-family:var(--display);font-size:clamp(42px,5.2vw,78px);line-height:.96;font-weight:500;letter-spacing:-.05em;margin:14px 0 18px}.rk-calc-copy h2 em{font-style:italic;color:var(--butter)}
+.rk-calc-copy p{font-size:11px;line-height:1.8;color:#c4d0c4;max-width:340px}
+.rk-calc-list{margin-top:24px;border-top:1px solid rgba(239,231,215,.2)}.rk-calc-list div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(239,231,215,.13);font-size:8px;letter-spacing:.05em;text-transform:uppercase;color:#b9c7b9}.rk-calc-list b{color:var(--butter);font-weight:500}
+.rk-panel{background:rgba(239,231,215,.09);border:1px solid rgba(239,231,215,.24);padding:26px;backdrop-filter:blur(10px)}
+.rk-field{margin-bottom:19px}.rk-field label{display:flex;justify-content:space-between;align-items:center;font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:#c4d0c4;margin-bottom:9px}.rk-field output{font-family:var(--display);font-size:18px;color:var(--butter);letter-spacing:0;text-transform:none}
+.rk-jobs{display:grid;grid-template-columns:1fr 1fr;gap:5px}.rk-jobs button{border:1px solid rgba(239,231,215,.2);padding:10px;text-align:left;font-size:9px;color:#c4d0c4;transition:.25s;background:transparent}.rk-jobs button.active{background:var(--butter);color:var(--forest);border-color:var(--butter);font-weight:600}
+input[type=range]{width:100%;-webkit-appearance:none;height:4px;border-radius:4px;background:rgba(239,231,215,.2);outline:none}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:19px;height:19px;border-radius:50%;background:var(--butter);border:4px solid var(--forest);box-shadow:0 0 0 1px var(--butter);cursor:pointer}input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--butter);border:4px solid var(--forest);cursor:pointer}
+.rk-switch{display:flex;justify-content:space-between;align-items:center;gap:13px;border-top:1px solid rgba(239,231,215,.18);padding:12px 0;font-size:9px;color:#c4d0c4}.rk-switch small{display:block;font-size:7px;color:#aab9aa;margin-top:2px}.rk-switch input{appearance:none;width:42px;height:23px;border-radius:20px;background:rgba(239,231,215,.2);position:relative;cursor:pointer;transition:.25s;flex:0 0 auto}.rk-switch input::after{content:"";position:absolute;width:17px;height:17px;border-radius:50%;background:var(--paper);top:3px;left:3px;transition:.25s}.rk-switch input:checked{background:var(--butter)}.rk-switch input:checked::after{left:22px}
+.rk-total{border-top:1px solid var(--butter);margin-top:14px;padding-top:16px;display:flex;justify-content:space-between;align-items:end;gap:12px}.rk-total small{font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:#aab9aa;display:block;margin-bottom:4px}.rk-total strong{font-family:var(--display);font-size:36px;font-weight:500;line-height:1;color:var(--butter);white-space:nowrap}
+.rk-panel .rk-btn{width:100%;margin-top:15px;background:var(--butter);color:var(--forest);box-shadow:none}.rk-panel .rk-btn:hover{background:var(--paper);color:var(--forest)}
+.rk-fine{font-size:7px;line-height:1.7;color:#a0b1a0;margin-top:8px}
+
+.rk-contact{padding:100px 0 0;background:#1a3327;color:var(--paper);position:relative;overflow:hidden}
+.rk-contact::before{content:"";position:absolute;width:680px;height:680px;border:1px solid rgba(239,231,215,.13);border-radius:50%;right:-260px;top:-310px}
+.rk-contact-top{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:end;padding-bottom:55px;position:relative;z-index:1}
+.rk-contact h2{font-family:var(--display);font-size:clamp(53px,7.8vw,112px);line-height:.86;font-weight:500;letter-spacing:-.06em}.rk-contact h2 em{font-style:italic;color:var(--butter)}
+.rk-contact-side p{font-size:11px;line-height:1.8;color:#c1cec1;max-width:330px;margin-bottom:18px}
+.rk-contact-data{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid rgba(239,231,215,.2);padding-top:14px}.rk-contact-data div{font-size:7px;letter-spacing:.06em;text-transform:uppercase;color:#9fb0a1;line-height:1.8}.rk-contact-data b{display:block;font-size:11px;text-transform:none;letter-spacing:0;color:var(--paper);margin-top:3px}.rk-contact-data a{color:var(--butter);display:inline-block;margin-top:3px;border-bottom:1px solid rgba(223,180,91,.4)}
+.rk-footer{border-top:1px solid rgba(239,231,215,.18);padding:18px 0;display:flex;justify-content:space-between;gap:14px;font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:#8fa290;flex-wrap:wrap;position:relative;z-index:1}
+
+.rk-drawer-back{position:fixed;inset:0;z-index:200;background:rgba(35,36,29,.5);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:.4s}.rk-drawer-back.open{opacity:1;visibility:visible}
+.rk-drawer{position:fixed;right:0;top:0;bottom:0;width:min(480px,100%);z-index:201;background:var(--board);padding:33px;transform:translateX(104%);transition:transform .8s var(--ease);overflow-y:auto}
+.rk-drawer.open{transform:none}
+.rk-drawer-close{position:absolute;right:15px;top:15px;width:35px;height:35px;border:1px solid var(--line);display:grid;place-items:center;font-size:17px}.rk-drawer-close:hover{background:var(--forest);color:var(--paper)}
+.rk-drawer .rk-kicker{display:block;margin-bottom:10px}
+.rk-drawer h3{font-family:var(--display);font-size:37px;line-height:1;font-weight:500;letter-spacing:-.04em;margin-bottom:10px}.rk-drawer h3 em{font-style:italic;color:var(--clay)}
+.rk-drawer>p{font-size:10px;line-height:1.7;color:#6e6657;max-width:330px;margin-bottom:20px}
+.rk-drawer label{display:block;font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:#857c6b;margin-bottom:5px}
+.rk-drawer input,.rk-drawer select{width:100%;border:1px solid var(--line);background:var(--paper);padding:11px;font-size:12px;outline:none;margin-bottom:12px;border-radius:0;color:var(--ink)}
+.rk-drawer input:focus,.rk-drawer select:focus{border-color:var(--forest)}
+.rk-error{font-size:7px;color:#a84c34;min-height:15px}.rk-success{display:none;font-size:9px;line-height:1.7;color:var(--forest);border:1px solid rgba(31,59,45,.3);padding:12px;margin-top:7px}.rk-success.show{display:block}
+.rk-drawer .rk-btn{width:100%;margin-top:4px}.rk-drawer-fine{font-size:6px;line-height:1.7;color:#8a8170;margin-top:9px}
+body.rk-lock{overflow:hidden}
+
+@media(max-width:1100px){.rk-wrap{width:min(100% - 42px,780px)}.rk-menu{display:none}.rk-burger{display:grid}.rk-phone{display:none}.rk-menu.mobile-open{display:flex;position:fixed;left:18px;right:18px;top:84px;background:var(--board);border:1px solid var(--line);padding:20px;flex-direction:column;gap:15px;z-index:90}.rk-hero-grid,.rk-head,.rk-check-grid,.rk-calc-grid,.rk-contact-top{grid-template-columns:1fr;gap:32px}.rk-hero{padding-top:128px}.rk-board-wrap{min-height:480px}.rk-head p{max-width:460px}.rk-check-pin{min-height:0;display:block;padding:80px 0}.rk-checklist-board{max-width:650px}.rk-service-grid{grid-template-columns:1fr 1fr}.rk-story-grid{grid-template-columns:1fr}.rk-story-side{grid-template-columns:1fr 1fr}.rk-contact-top{padding-bottom:40px}}
+@media(max-width:680px){.rk-wrap{width:calc(100% - 28px)}.rk-nav{height:74px}.rk-logo{font-size:36px}.rk-head-right .rk-btn{padding:0 10px;font-size:8px;min-height:38px}.rk-hero{padding-top:105px}.rk-hero h1{font-size:clamp(43px,13vw,70px)}.rk-hero-sub{font-size:11px}.rk-board-wrap{min-height:465px}.rk-board{padding:22px;width:95%}.rk-paper{display:none}.rk-doodle{width:90px;right:0}.rk-spool{width:60px;left:0}.rk-hero-stats{gap:20px}.rk-service-grid{grid-template-columns:1fr}.rk-service{min-height:235px}.rk-head h2,.rk-check-copy h2,.rk-calc-copy h2{font-size:clamp(37px,10.5vw,56px)}.rk-check-item{grid-template-columns:20px 1fr;gap:9px}.rk-check-item .rk-time{grid-column:2;padding-top:2px}.rk-story-side{grid-template-columns:1fr}.rk-jobs{grid-template-columns:1fr}.rk-panel,.rk-drawer{padding:21px}.rk-total strong{font-size:29px}.rk-contact h2{font-size:clamp(45px,13vw,76px)}.rk-contact-data{grid-template-columns:1fr}.rk-footer{flex-direction:column;align-items:start;gap:6px}.rk-cursor,.rk-dot{display:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="rk-cursor" id="rkCursor" aria-hidden="true"></div><div class="rk-dot" id="rkDot" aria-hidden="true"></div>
+<header class="rk-header" id="rkHeader">
+  <div class="rk-wrap rk-nav">
+    <a class="rk-logo" href="#rkTop">руки<span class="rk-logo-dot"></span><small>ремонт · порядок · Москва</small></a>
+    <nav class="rk-menu" id="rkMenu"><a href="#rkServices">Что делаем</a><a href="#rkChecklist">Чек-лист</a><a href="#rkStories">Истории</a><a href="#rkCalc">Смета</a><a href="#rkContact">Контакты</a></nav>
+    <div class="rk-head-right"><a class="rk-phone" href="tel:88003027056">8-800-302-70-56</a><button class="rk-btn" data-rk-drawer data-magnetic>Вызвать мастера <span>↗</span></button><button class="rk-burger" id="rkBurger" aria-label="Меню"><i></i></button></div>
+  </div>
+</header>
+
+<main id="rkTop">
+  <section class="rk-hero">
+    <div class="rk-wrap">
+      <div class="rk-hero-grid">
+        <div class="rk-hero-copy">
+          <p class="rk-eyebrow rk-kicker">Мастерская бытового ремонта</p>
+          <h1><span class="rk-line"><span>Порядок —</span></span><span class="rk-line"><span>это <em>ремесло.</em></span></span></h1>
+          <p class="rk-hero-sub">Соберём шкаф, починим кран, покрасим стену и повесим полку. Без грязи, опозданий и загадочных «доплат на месте».</p>
+          <div class="rk-actions"><button class="rk-btn" data-rk-drawer data-magnetic>Мастер на завтра <span>↗</span></button><a class="rk-out" href="#rkServices">Смотреть услуги</a></div>
+          <div class="rk-hero-stats"><div><b><span data-rk-count="9">0</span> лет</b><small>работаем руками</small></div><div><b><span data-rk-count="6200">0</span>+</b><small>закрытых задач</small></div><div><b>4,9 ★</b><small>средняя оценка</small></div></div>
+        </div>
+        <div class="rk-board-wrap">
+          <div class="rk-paper a"></div><div class="rk-paper b"></div>
+          <svg class="rk-spool" viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20 20h60v40H20zM35 20V8M65 20V8M35 60v12M65 60v12" stroke="#b45f3d" stroke-width="2" fill="none"/><path d="M28 26h44v28H28z" fill="#dfb45b" opacity=".35"/></svg>
+          <article class="rk-board">
+            <div class="rk-board-top"><span>на сегодня</span><b>4 задачи</b></div>
+            <h3>Список дел <em>— 4 пункта</em></h3>
+            <p>Один визит. Один мастер. Всё по-человечески.</p>
+            <ul class="rk-checks"><li><span class="rk-box"></span>смеситель на кухне</li><li><span class="rk-box"></span>полка в ванной</li><li><span class="rk-box"></span>собрать комод</li><li><span class="rk-box"></span>заменить розетку</li></ul>
+            <div class="rk-board-sign"><span>сделаем за один визит</span><small>мастер · сегодня</small></div>
+          </article>
+          <svg class="rk-doodle" viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 50 60 10l48 40M24 44v54h72V44M48 98V68h24v30" stroke="#1f3b2d" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M74 28V12h12v26" stroke="#b45f3d" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        </div>
+      </div>
+      <div class="rk-hero-foot"><span>Москва · выезд по городу</span><span>свои инструменты · убираем за собой</span><span>с 2015</span></div>
+    </div>
+    <div class="rk-marquee"><div class="rk-marquee-track"><span>починить <i>✶</i> собрать <i>✶</i> покрасить <i>✶</i> повесить <i>✶</i> наладить <i>✶</i> </span><span>починить <i>✶</i> собрать <i>✶</i> покрасить <i>✶</i> повесить <i>✶</i> наладить <i>✶</i> </span></div></div>
+  </section>
+
+  <section class="rk-services rk-section" id="rkServices">
+    <div class="rk-wrap">
+      <div class="rk-head"><div><p class="rk-kicker rk-reveal">01 / Что делаем</p><h2 class="rk-reveal" style="margin-top:12px">Мелкие дела.<br><em>Большой порядок.</em></h2></div><p class="rk-reveal">Не нужно искать электрика, плотника и сантехника отдельно. Приедет один человек, который умеет всё из списка.</p></div>
+      <div class="rk-service-grid">
+        <article class="rk-service" data-tilt data-tilt-max="6" data-tilt-speed="800"><span class="rk-hole"></span><div class="rk-service-top"><span>01</span><b>от 1 500 ₽</b></div><div class="rk-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20 20 4M7 4h4v4M17 20h-4v-4M5 15l4 4M15 5l4 4"/></svg></div><h3>Собрать и повесить</h3><p>Шкафы, комоды, полки, карнизы, телевизоры. Всё по уровню и с нормальным крепежом.</p><div class="rk-price">от 1 500 ₽</div><span class="rk-arrow">↗</span></article>
+        <article class="rk-service" data-tilt data-tilt-max="6" data-tilt-speed="800"><span class="rk-hole"></span><div class="rk-service-top"><span>02</span><b>от 2 200 ₽</b></div><div class="rk-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v6M9 6h6M6 9h12v2a6 6 0 0 1-6 6v4M8 21h8"/></svg></div><h3>Починить воду</h3><p>Смесители, краны, унитазы, стиральные машины. Со своими прокладками и шлангами.</p><div class="rk-price">от 2 200 ₽</div><span class="rk-arrow">↗</span></article>
+        <article class="rk-service" data-tilt data-tilt-max="6" data-tilt-speed="800"><span class="rk-hole"></span><div class="rk-service-top"><span>03</span><b>от 2 500 ₽</b></div><div class="rk-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m4 20 8-16 8 16H4ZM9 20v-5h6v5M12 16v-3"/></svg></div><h3>Стены и плитка</h3><p>Заделать трещину, покрасить стену, поправить плитку или плинтус. Ровно и без пыли.</p><div class="rk-price">от 2 500 ₽</div><span class="rk-arrow">↗</span></article>
+        <article class="rk-service" data-tilt data-tilt-max="6" data-tilt-speed="800"><span class="rk-hole"></span><div class="rk-service-top"><span>04</span><b>от 1 900 ₽</b></div><div class="rk-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div><h3>Электрика</h3><p>Розетки, выключатели, светильники, поиск неисправности. Аккуратно и с проверкой.</p><div class="rk-price">от 1 900 ₽</div><span class="rk-arrow">↗</span></article>
+        <article class="rk-service" data-tilt data-tilt-max="6" data-tilt-speed="800"><span class="rk-hole"></span><div class="rk-service-top"><span>05</span><b>от 1 800 ₽</b></div><div class="rk-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div><h3>Двери и окна</h3><p>Скрип, провисание, уплотнитель, фурнитура. Настроим так, чтобы закрывалось с одного раза.</p><div class="rk-price">от 1 800 ₽</div><span class="rk-arrow">↗</span></article>
+        <article class="rk-service" data-tilt data-tilt-max="6" data-tilt-speed="800"><span class="rk-hole"></span><div class="rk-service-top"><span>06</span><b>от 1 500 ₽</b></div><div class="rk-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 17c2-5 4-7 8-7s6 2 8 7M7 17v3M17 17v3M9 6a3 3 0 1 1 6 0"/></svg></div><h3>«Сделайте красиво»</h3><p>Повесить картины, собрать детскую, организовать хранение. Задачи, которые всё откладывались.</p><div class="rk-price">от 1 500 ₽</div><span class="rk-arrow">↗</span></article>
+      </div>
+      <div class="rk-note rk-reveal">всё, что нужно — уже в списке <svg viewBox="0 0 60 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2 12c12-10 25 8 38-2 6-4 10-2 18 0" stroke="#b45f3d" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+    </div>
+  </section>
+
+  <section class="rk-checklist" id="rkChecklist">
+    <div class="rk-check-pin">
+      <div class="rk-wrap rk-check-grid">
+        <div class="rk-check-copy"><p class="rk-kicker rk-reveal">02 / Чек-лист</p><h2 class="rk-reveal">Ничего<br><em>не забыто.</em></h2><p class="rk-reveal">Проведите пальцем по списку — или просто дождитесь, пока он заполнится. Так выглядит наш рабочий день.</p><div class="rk-check-progress"><div class="rk-bar"><span id="rkBar"></span></div><span id="rkProgressText">0 / 5</span></div></div>
+        <div class="rk-checklist-board rk-reveal" id="rkChecklistBoard">
+          <div class="rk-check-title"><span>чек-лист объекта</span><b>№ 014</b></div>
+          <ul class="rk-check-list"><li class="rk-check-item active"><span class="rk-box"></span><div><h3>Замер и смета</h3><p>Смотрим задачу, называем цену, фиксируем в заявке.</p></div><span class="rk-time">09:00</span></li><li class="rk-check-item"><span class="rk-box"></span><div><h3>Защита квартиры</h3><p>Плёнка, скотч, защита лифта и соседей. Убираем за собой.</p></div><span class="rk-time">09:20</span></li><li class="rk-check-item"><span class="rk-box"></span><div><h3>Черновые работы</h3><p>Стены, электрика, сантехника. Всё, что спрячется — фиксируем на фото.</p></div><span class="rk-time">10:30</span></li><li class="rk-check-item"><span class="rk-box"></span><div><h3>Чистовая отделка</h3><p>Краска, плитка, полки, плинтусы. Аккуратно и по уровню.</p></div><span class="rk-time">12:40</span></li><li class="rk-check-item"><span class="rk-box"></span><div><h3>Уборка и приёмка</h3><p>Проверяете результат, платите после работы. Чек и гарантия.</p></div><span class="rk-time">14:00</span></li></ul>
+          <div class="rk-check-sign"><span>подпись мастера</span><small>всё по-человечески</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rk-stories rk-section" id="rkStories">
+    <div class="rk-wrap">
+      <div class="rk-head"><div><p class="rk-kicker rk-reveal">03 / Истории</p><h2 class="rk-reveal">Тихие<br><em>победы.</em></h2></div><p class="rk-reveal">Не всегда заметно с первого взгляда. Но именно из этих мелочей складывается ощущение «дома всё хорошо».</p></div>
+      <div class="rk-story-grid">
+        <article class="rk-story"><div class="rk-story-inner" data-tilt data-tilt-max="4" data-tilt-speed="900"><span class="rk-story-no">01 / кухня</span><svg viewBox="0 0 800 620" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="620" fill="#d9c7ab"/><rect x="40" y="40" width="720" height="500" fill="#e9ddc9"/><path d="M40 420h720" stroke="#b39f82" stroke-width="2"/><rect x="100" y="280" width="300" height="140" fill="#35523f"/><rect x="120" y="255" width="260" height="28" fill="#476b53"/><rect x="130" y="150" width="240" height="12" fill="#b45f3d"/><rect x="140" y="165" width="60" height="80" fill="#f5ecde"/><rect x="210" y="165" width="55" height="55" fill="#dfb45b"/><rect x="280" y="165" width="65" height="80" fill="#f5ecde"/><circle cx="600" cy="210" r="60" fill="#dfb45b" opacity=".55"/><rect x="500" y="330" width="180" height="90" fill="#cbb28d"/><path d="M100 490h600" stroke="#b39f82"/><text x="100" y="545" font-family="Fraunces" font-size="24" fill="#35523f" font-style="italic">кухня, которая снова работает</text></svg><div class="rk-story-overlay"></div><div class="rk-story-copy"><h3>Кухня<br>снова работает</h3><p>смеситель · полка · свет</p></div></div></article>
+        <div class="rk-story-side"><article class="rk-story small"><div class="rk-story-inner" data-tilt data-tilt-max="5" data-tilt-speed="900"><span class="rk-story-no">02 / ванная</span><svg viewBox="0 0 700 380" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="700" height="380" fill="#b7b1a2"/><rect x="30" y="30" width="640" height="310" fill="#d7d0c1"/><path d="M30 300h640" stroke="#a59d8c"/><rect x="70" y="200" width="230" height="100" fill="#f0e7d8"/><rect x="90" y="180" width="190" height="24" fill="#e2d4be"/><path d="M430 260v-80M400 180h60" stroke="#6f7867" stroke-width="4"/><circle cx="430" cy="170" r="20" fill="#dfb45b" opacity=".6"/><text x="70" y="345" font-family="Fraunces" font-size="20" fill="#3d493b" font-style="italic">полка на месте</text></svg><div class="rk-story-overlay"></div><div class="rk-story-copy"><h3>Полка<br>на месте</h3><p>ванная · 1 визит</p></div></div></article><article class="rk-story small"><div class="rk-story-inner" data-tilt data-tilt-max="5" data-tilt-speed="900"><span class="rk-story-no">03 / детская</span><svg viewBox="0 0 700 380" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="700" height="380" fill="#d8c9b1"/><rect x="30" y="30" width="640" height="310" fill="#efe2ce"/><path d="M30 290h640" stroke="#b7a68c"/><rect x="90" y="180" width="230" height="110" rx="12" fill="#e8d7bd"/><rect x="110" y="160" width="190" height="25" rx="12" fill="#cbb28f"/><rect x="400" y="120" width="160" height="170" fill="#35523f"/><path d="M430 160h100M430 185h80M430 210h95" stroke="#dfb45b" stroke-width="3"/><text x="70" y="345" font-family="Fraunces" font-size="20" fill="#3d493b" font-style="italic">собрано без слёз</text></svg><div class="rk-story-overlay"></div><div class="rk-story-copy"><h3>Собрано<br>без слёз</h3><p>детская · 2 часа</p></div></div></article></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rk-calc rk-section" id="rkCalc">
+    <div class="rk-wrap rk-calc-grid">
+      <div class="rk-calc-copy"><p class="rk-kicker rk-reveal">04 / Смета</p><h2 class="rk-reveal">Посчитаем<br><em>на салфетке.</em></h2><p class="rk-reveal">Выберите задачу, количество часов и материалы. Получите честный ориентир — без мелкого шрифта.</p><div class="rk-calc-list rk-reveal"><div><span>Выезд</span><b>входит</b></div><div><span>Оплата</span><b>после работы</b></div><div><span>Гарантия</span><b>12 месяцев</b></div></div></div>
+      <div class="rk-panel rk-reveal">
+        <div class="rk-field"><label>Задача</label><div class="rk-jobs" id="rkjobs"><button class="active" data-rate="2200">Починить</button><button data-rate="1700">Собрать</button><button data-rate="2400">Покрасить</button><button data-rate="1900">Повесить</button></div></div>
+        <div class="rk-field"><label for="rkHours">Сколько часов <output id="rkHoursOut">2 ч</output></label><input id="rkHours" type="range" min="1" max="8" value="2"></div>
+        <label class="rk-switch"><span>Нужны материалы и крепёж <small>+ 1 800 ₽</small></span><input type="checkbox" id="rkMaterials"></label>
+        <div class="rk-total"><div><small>Ориентировочно</small><span id="rkBreakdown" style="font-size:7px;color:#a9b9aa">2 ч × 2 200 ₽</span></div><strong><span id="rkPrice">0</span> ₽</strong></div>
+        <button class="rk-btn" data-rk-drawer>Записаться на визит <span>↗</span></button>
+        <p class="rk-fine">Минимальный визит — 1 час. Выезд по Москве входит в стоимость.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rk-contact" id="rkContact">
+    <div class="rk-wrap">
+      <div class="rk-contact-top"><h2 class="rk-reveal">Дом<br><em>в порядке.</em></h2><div class="rk-contact-side rk-reveal"><p>Оставьте заявку — уточним задачу, назовём цену и подберём удобное время. Без навязывания и лишних работ.</p><div class="rk-contact-data"><div>Москва<b>выезд по городу</b><a href="https://2gis.ru/moscow/firm/70000001032205889" target="_blank" rel="noopener">Карточка в 2ГИС ↗</a></div><div>Связаться<b><a href="tel:88003027056">8-800-302-70-56</a></b>ежедневно 9:00–21:00</div></div></div></div>
+      <div class="rk-footer"><span>© <span id="rkYear">2026</span> Руки</span><span>Москва · ремонт и порядок</span><a href="#rkTop">Наверх ↑</a></div>
+    </div>
+  </section>
+</main>
+
+<aside class="rk-drawer" id="rkDrawer" role="dialog" aria-modal="true" aria-labelledby="rkDrawerTitle" aria-hidden="true">
+  <button class="rk-drawer-close" id="rkDrawerClose" aria-label="Закрыть">×</button>
+  <span class="rk-kicker">Запись на визит</span>
+  <h3 id="rkDrawerTitle">Что нужно<br><em>сделать?</em></h3>
+  <p>Оставьте телефон — уточним задачу, назовём цену и подберём удобное время.</p>
+  <form id="rkLead" novalidate><label for="rkName">Имя</label><input id="rkName" type="text" placeholder="Как к вам обращаться"><label for="rkPhone">Телефон</label><input id="rkPhone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required><label for="rkTask">Задача</label><select id="rkTask"><option>Починить</option><option>Собрать</option><option>Покрасить</option><option>Повесить</option><option>Другое</option></select><div class="rk-error" id="rkError"></div><button class="rk-btn" type="submit">Записаться <span>↗</span></button><div class="rk-success" id="rkSuccess">Спасибо! Перезвоним в рабочее время и согласуем визит.</div><p class="rk-drawer-fine">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p></form>
+</aside>
+<div class="rk-drawer-back" id="rkDrawerBack"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+<script>
+(() => {
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(pointer: fine)").matches;
+  const hasGsap = typeof window.gsap !== "undefined";
+  if (hasGsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+  /* cursor */
+  if (fine) {
+    const cur = $("#rkCursor"), dot = $("#rkDot");
+    let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
+    addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; });
+    const loop = () => { cx += (mx - cx) * .17; cy += (my - cy) * .17; cur.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`; dot.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`; requestAnimationFrame(loop); }; loop();
+    $$("a,button,.rk-board,.rk-service,.rk-story").forEach(el => { el.addEventListener("pointerenter", () => document.body.classList.add("rk-hover")); el.addEventListener("pointerleave", () => document.body.classList.remove("rk-hover")); });
+  }
+
+  /* header */
+  const header = $("#rkHeader"); addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 20), { passive: true });
+  const burger = $("#rkBurger"), menu = $("#rkMenu"); burger.addEventListener("click", () => menu.classList.toggle("mobile-open")); $$("#rkMenu a").forEach(a => a.addEventListener("click", () => menu.classList.remove("mobile-open")));
+
+  /* magnetic */
+  if (hasGsap && fine) {
+    $$("[data-magnetic]").forEach(btn => {
+      btn.addEventListener("pointermove", e => { const r = btn.getBoundingClientRect(); gsap.to(btn, { x: (e.clientX - r.left - r.width / 2) * .2, y: (e.clientY - r.top - r.height / 2) * .28, duration: .4, ease: "power3.out" }); });
+      btn.addEventListener("pointerleave", () => gsap.to(btn, { x: 0, y: 0, duration: .8, ease: "elastic.out(1,.4)" }));
+    });
+  }
+
+  if (hasGsap) {
+    gsap.from(".rk-hero h1 .rk-line>span", { yPercent: 110, duration: 1.15, stagger: .1, ease: "power4.out" });
+    gsap.from(".rk-hero-sub, .rk-actions, .rk-hero-stats", { y: 25, opacity: 0, duration: .9, stagger: .09, ease: "power3.out", delay: .3 });
+    gsap.from(".rk-board", { y: 35, rotate: 3, opacity: 0, duration: 1, ease: "power4.out", delay: .25 });
+    gsap.from(".rk-paper", { scale: .9, opacity: 0, duration: 1, stagger: .1, ease: "power3.out" });
+    gsap.to(".rk-board", { y: -20, ease: "none", scrollTrigger: { trigger: ".rk-hero", start: "top top", end: "bottom top", scrub: 1 } });
+    $$(".rk-reveal").forEach(el => gsap.from(el, { y: 28, opacity: 0, duration: .85, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } }));
+
+    /* counters */
+    $$("[data-rk-count]").forEach(el => {
+      const n = +el.dataset.rkCount, s = { v: 0 };
+      ScrollTrigger.create({ trigger: el, start: "top 92%", once: true, onEnter: () => gsap.to(s, { v: n, duration: 1.4, ease: "power3.out", onUpdate: () => el.textContent = Math.round(s.v).toLocaleString("ru-RU") }) });
+    });
+
+    /* checklist pin */
+    const items = $$(".rk-check-item");
+    const checkTl = gsap.timeline({ scrollTrigger: { trigger: ".rk-checklist", start: "top top", end: "+=180%", pin: ".rk-check-pin", scrub: .6, anticipatePin: 1 } });
+    items.forEach((item, i) => {
+      checkTl.to(item, { opacity: 1, paddingLeft: 6, duration: .25, onStart: () => item.classList.add("active") }, i * .34);
+      if (i < items.length - 1) checkTl.to({}, { duration: .09 });
+    });
+    checkTl.to("#rkBar", { scaleX: 1, duration: .7, ease: "none" }, 0);
+    /* fallback text update via scroll progress */
+    ScrollTrigger.create({ trigger: ".rk-checklist", start: "top top", end: "+=180%", onUpdate: self => { $("#rkProgressText").textContent = Math.min(5, Math.ceil(self.progress * 5)) + " / 5"; } });
+
+    /* story reveals */
+    $$(".rk-story").forEach((card, i) => gsap.from(card, { y: 35, opacity: 0, duration: .9, delay: i * .06, ease: "power3.out", scrollTrigger: { trigger: card, start: "top 88%", once: true } }));
+  } else {
+    $$(".rk-check-item").forEach(item => item.classList.add("active"));
+    $$("[data-rk-count]").forEach(el => el.textContent = (+el.dataset.rkCount).toLocaleString("ru-RU"));
+  }
+
+  if (window.VanillaTilt) VanillaTilt.init($$(".rk-service, .rk-story-inner"), { max: 5, speed: 800, glare: false, scale: 1.005, gyroscope: false });
+
+  /* calculator */
+  const hours = $("#rkHours"), hoursOut = $("#rkHoursOut"), materials = $("#rkMaterials");
+  const price = $("#rkPrice"), breakdown = $("#rkBreakdown");
+  let rate = 2200, current = 0;
+  const fmt = n => Math.round(n).toLocaleString("ru-RU");
+  const setPrice = total => { if (hasGsap && !reduce) { const s = { v: current }; gsap.to(s, { v: total, duration: .6, ease: "power3.out", onUpdate: () => price.textContent = fmt(s.v) }); current = total; } else { price.textContent = fmt(total); current = total; } };
+  const calc = () => { const h = +hours.value, m = materials.checked ? 1800 : 0; hoursOut.textContent = h + " ч"; breakdown.textContent = `${h} ч × ${fmt(rate)} ₽${m ? " + материалы" : ""}`; setPrice(rate * h + m); };
+  $("#rkjobs").addEventListener("click", e => { const b = e.target.closest("button[data-rate]"); if (!b) return; $$("#rkjobs button").forEach(x => x.classList.remove("active")); b.classList.add("active"); rate = +b.dataset.rate; calc(); });
+  [hours, materials].forEach(el => el.addEventListener("input", calc)); calc();
+
+  /* drawer */
+  const drawer = $("#rkDrawer"), back = $("#rkDrawerBack"), phone = $("#rkPhone"), error = $("#rkError"), form = $("#rkLead"), success = $("#rkSuccess");
+  const open = () => { drawer.classList.add("open"); back.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); document.body.classList.add("rk-lock"); setTimeout(() => phone.focus(), 500); };
+  const close = () => { drawer.classList.remove("open"); back.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); document.body.classList.remove("rk-lock"); };
+  $$("[data-rk-drawer]").forEach(b => b.addEventListener("click", open));
+  $("#rkDrawerClose").addEventListener("click", close); back.addEventListener("click", close); addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  phone.addEventListener("input", () => { let d = phone.value.replace(/\D/g, ""); if (!d) { phone.value = ""; return; } if (d[0] === "8") d = "7" + d.slice(1); if (d[0] !== "7") d = "7" + d; d = d.slice(0, 11); let o = "+7"; if (d.length > 1) o += " (" + d.slice(1, 4); if (d.length >= 4) o += ") " + d.slice(4, 7); if (d.length >= 7) o += "-" + d.slice(7, 9); if (d.length >= 9) o += "-" + d.slice(9, 11); phone.value = o; });
+  form.addEventListener("submit", e => { e.preventDefault(); if (phone.value.replace(/\D/g, "").length !== 11) { error.textContent = "Введите номер полностью."; phone.focus(); return; } error.textContent = ""; form.querySelector("button[type=submit]").style.display = "none"; success.classList.add("show"); });
+  $("#rkYear").textContent = new Date().getFullYear();
+  addEventListener("load", () => { if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 250); });
+})();
+</script>
+</body>
+</html>
