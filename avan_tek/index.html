@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Аван-тек — умные дома и инженерные системы под ключ</title>
+<meta name="description" content="Аван-тек: проектирование и интеграция умного дома, автоматизация света, климата и безопасности. Москва, Складочная 1. Сценарии под ваш ритм.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0efff;--white:#fbfbff;--ink:#101018;--violet:#5b4dff;--violet2:#3e31e8;--acid:#c8ff3d;--mint:#b7f5dd;--muted:#69687a;--line:rgba(16,16,24,.13);--display:"Syne",sans-serif;--body:"DM Sans",sans-serif;--r:26px;--ease:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 80% 5%,rgba(91,77,255,.16),transparent 32%),radial-gradient(circle at 10% 60%,rgba(200,255,61,.18),transparent 26%),radial-gradient(circle at 60% 90%,rgba(183,245,221,.4),transparent 30%)}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}svg{display:block;max-width:100%}::selection{background:var(--violet);color:#fff}
+.wrap{width:min(1280px,calc(100% - 80px));margin:0 auto;position:relative;z-index:1}
+.eyebrow{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--violet);font-weight:600}
+.reveal{opacity:0;transform:translateY(32px);transition:.9s var(--ease)}.reveal.in{opacity:1;transform:none}.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
+header.scrolled{background:rgba(240,239,255,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:84px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:10px}.logo-mark{width:36px;height:36px;border-radius:12px;background:var(--ink);color:var(--acid);display:grid;place-items:center;font-family:var(--display);font-size:12px;font-weight:700;transform:rotate(-6deg)}
+.logo-text{font-family:var(--display);font-size:16px;font-weight:700;letter-spacing:-.03em}.logo-text small{display:block;font-family:var(--body);font-size:6px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:2px;font-weight:500}
+.menu{display:flex;gap:26px;font-size:12px;color:#4e4d5e}.menu a:hover{color:var(--violet)}
+.head-right{display:flex;align-items:center;gap:17px}.head-phone{font-size:12px;font-weight:600;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 23px;border-radius:14px;background:var(--ink);color:#fff;font-size:11px;font-weight:600;letter-spacing:.01em;transition:.25s;box-shadow:0 8px 20px rgba(16,16,24,.16)}.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(16,16,24,.22)}.btn.violet{background:var(--violet);box-shadow:0 8px 24px rgba(91,77,255,.28)}.btn.violet:hover{background:var(--violet2)}.btn.acid{background:var(--acid);color:var(--ink);box-shadow:0 8px 24px rgba(200,255,61,.35)}
+.mnav{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;place-items:center;background:rgba(251,251,255,.7)}.mnav b{width:17px;height:1.5px;background:var(--ink);position:relative}.mnav b::before,.mnav b::after{content:"";position:absolute;left:0;width:17px;height:1.5px;background:var(--ink)}.mnav b::before{top:-5px}.mnav b::after{top:5px}
+
+.hero{padding:145px 0 50px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:50px;align-items:center}
+.hero .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(251,251,255,.55);backdrop-filter:blur(10px);border-radius:30px;padding:8px 13px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#53526a;font-weight:600}.hero .chip i{width:7px;height:7px;border-radius:50%;background:var(--acid);box-shadow:0 0 10px rgba(200,255,61,.7)}
+.hero h1{font-family:var(--display);font-size:clamp(50px,6.7vw,100px);line-height:.92;font-weight:700;letter-spacing:-.055em;margin:24px 0 22px}
+.hero h1 .grad{background:linear-gradient(100deg,var(--violet),#a48dff 45%,#2fbf9b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .thin{font-weight:400}
+.hero-sub{max-width:450px;font-size:14px;line-height:1.8;color:#5a596c}
+.hero-actions{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.hero-tags{display:flex;gap:7px;margin-top:26px;flex-wrap:wrap}.hero-tags span{border:1px solid var(--line);border-radius:30px;padding:6px 10px;font-size:9px;color:#68677a;background:rgba(251,251,255,.5)}
+.hero-visual{position:relative;min-height:500px;display:grid;place-items:center}
+.orb{position:absolute;width:430px;height:430px;border-radius:50%;background:conic-gradient(from 210deg,#5b4dff,#a48dff,#b7f5dd,#c8ff3d,#5b4dff);filter:blur(1px);opacity:.85;animation:spin 18s linear infinite;box-shadow:0 40px 100px rgba(91,77,255,.3)}
+.orb::after{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,rgba(255,255,255,.55) 35%,#d9d6ff 65%,#a79cff);filter:blur(1px)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.glass{position:relative;z-index:2;width:86%;max-width:420px;background:rgba(251,251,255,.58);border:1px solid rgba(255,255,255,.85);border-radius:30px;padding:22px;backdrop-filter:blur(22px);box-shadow:0 30px 80px rgba(55,43,130,.18);transform:rotate(2deg)}
+.glass .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:#6e6c82}.glass .top b{color:var(--violet)}
+.scene-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.scene{border:1px solid var(--line);border-radius:14px;padding:12px;background:rgba(255,255,255,.45)}
+.scene .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.scene .row span{font-size:8px;text-transform:uppercase;letter-spacing:.08em;color:#6d6b81}.scene .row i{width:8px;height:8px;border-radius:50%;background:var(--acid);box-shadow:0 0 8px var(--acid);display:inline-block}
+.scene b{font-family:var(--display);font-size:17px;letter-spacing:-.03em}.scene small{display:block;font-size:7px;color:#7d7b90;margin-top:2px}
+.scene.wide{grid-column:span 2;display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:#fff;border-color:var(--ink)}.scene.wide small{color:#aaa8ba}.scene.wide b{color:var(--acid)}
+.glass .bottom{display:flex;justify-content:space-between;margin-top:12px;font-size:8px;color:#6d6b81}.glass .bottom span{display:flex;align-items:center;gap:5px}.glass .bottom i{width:5px;height:5px;border-radius:50%;background:var(--violet);display:inline-block}
+.hero .float{position:absolute;z-index:3;background:rgba(251,251,255,.8);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);border-radius:12px;padding:8px 11px;font-size:8px;font-weight:600;letter-spacing:.03em;box-shadow:0 10px 30px rgba(55,43,130,.14)}
+.float.a{top:70px;left:0;transform:rotate(-4deg)}.float.b{bottom:70px;right:-6px;transform:rotate(3deg)}.float i{color:var(--violet)}
+.hero-line{position:absolute;left:0;bottom:18px;font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:#7e7c90;border-left:2px solid var(--violet);padding-left:9px;line-height:1.7}
+
+.band{background:var(--ink);color:#fff;padding:13px 0;overflow:hidden}.band-track{display:flex;width:max-content;gap:32px;animation:run 30s linear infinite;font-family:var(--display);font-size:15px;font-weight:500;letter-spacing:.02em;white-space:nowrap}.band-track i{color:var(--acid);font-style:normal;align-self:center;font-size:8px}@keyframes run{to{transform:translateX(-50%)}}
+
+.section{padding:105px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:38px;margin-bottom:44px;flex-wrap:wrap}
+.head h2{font-family:var(--display);font-size:clamp(38px,4.8vw,66px);line-height:.98;font-weight:700;letter-spacing:-.05em}.head h2 .grad{background:linear-gradient(100deg,var(--violet),#25b58e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.head p{max-width:360px;font-size:12px;line-height:1.8;color:#676678}
+.bento{display:grid;grid-template-columns:1.15fr .85fr .85fr;grid-template-rows:auto auto;gap:12px;perspective:1200px}
+.bento article{border:1px solid rgba(255,255,255,.7);border-radius:var(--r);background:rgba(251,251,255,.62);backdrop-filter:blur(14px);padding:24px;box-shadow:0 16px 38px rgba(55,43,130,.07);transform-style:preserve-3d;transition:transform .3s var(--ease),box-shadow .3s;position:relative;overflow:hidden}
+.bento article:hover{box-shadow:0 24px 50px rgba(55,43,130,.12)}
+.bento .big{grid-row:span 2;background:linear-gradient(155deg,#1c1934,#2f276b);color:#fff;border-color:rgba(255,255,255,.1);min-height:400px;display:flex;flex-direction:column;justify-content:space-between}
+.bento .big h3{font-family:var(--display);font-size:32px;line-height:1.06;font-weight:600;letter-spacing:-.04em;margin:16px 0 9px}.bento .big p{font-size:11px;line-height:1.7;color:#b9b5d2;max-width:300px}
+.bento .big .visual{margin-top:22px;align-self:center;width:100%}
+.bento .tag{font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--violet);font-weight:600}.bento .big .tag{color:var(--acid)}
+.bento h3{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.03em;line-height:1.1;margin:13px 0 6px}
+.bento p{font-size:10px;line-height:1.65;color:#6d6b7e}
+.bento .ico{width:40px;height:40px;border-radius:12px;background:rgba(91,77,255,.1);color:var(--violet);display:grid;place-items:center}
+.bento .wide{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
+.bento .wide .visual{width:100%}
+.bento .num{font-family:var(--display);font-size:42px;line-height:1;font-weight:700;color:var(--violet);margin-top:12px}.bento .num small{display:block;font-family:var(--body);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:#77758a;margin-top:4px}
+
+.stats{padding:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(251,251,255,.32)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.stat b{font-family:var(--display);font-size:40px;font-weight:700;line-height:1;display:block;letter-spacing:-.04em}.stat b span{color:var(--violet)}.stat > span{font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:#77758a;display:block;margin-top:5px}
+
+.ba-section{padding:105px 0}
+.ba-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:52px;align-items:center}
+.ba h2{font-family:var(--display);font-size:clamp(36px,4.6vw,62px);line-height:1;font-weight:700;letter-spacing:-.05em;margin:11px 0 18px}.ba h2 .grad{background:linear-gradient(100deg,var(--violet),#25b58e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ba p{font-size:11px;line-height:1.85;color:#676678;max-width:330px}
+.ba .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}.ba .chips span{border:1px solid var(--line);border-radius:30px;padding:6px 10px;font-size:8px;color:#5e5c72;background:rgba(251,251,255,.5)}
+.ba{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:24px;--pos:55%;background:#cbc7f2;box-shadow:0 30px 70px rgba(55,43,130,.16);border:1px solid rgba(255,255,255,.8)}
+.ba-layer{position:absolute;inset:0}.ba-layer svg{width:100%;height:100%}.ba-after{clip-path:inset(0 0 0 var(--pos))}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:#fff;z-index:3;pointer-events:none;box-shadow:0 0 0 1px rgba(16,16,24,.15)}
+.ba-knob{position:absolute;left:var(--pos);top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;z-index:4;pointer-events:none;color:var(--violet);font-size:16px;box-shadow:0 8px 20px rgba(55,43,130,.18)}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:6}
+.ba-tag{position:absolute;top:13px;z-index:3;font-size:8px;letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:8px;background:rgba(251,251,255,.9);backdrop-filter:blur(6px)}.ba-tag.before{left:13px}.ba-tag.after{right:13px;background:var(--violet);color:#fff}
+
+.calc{padding:105px 0;background:rgba(251,251,255,.45);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.calc-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:58px;align-items:start}
+.calc-copy h2{font-family:var(--display);font-size:clamp(36px,4.6vw,62px);line-height:1;font-weight:700;letter-spacing:-.05em;margin:11px 0 18px}.calc-copy h2 .grad{background:linear-gradient(100deg,var(--violet),#25b58e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.calc-copy p{font-size:11px;line-height:1.85;color:#676678;max-width:360px}
+.calc-list{margin-top:22px;border-top:1px solid var(--line)}.calc-list div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:9px;color:#5e5c72}.calc-list b{color:var(--violet);font-weight:600}
+.panel{border:1px solid rgba(255,255,255,.9);border-radius:24px;background:rgba(251,251,255,.72);backdrop-filter:blur(16px);padding:28px;box-shadow:0 24px 60px rgba(55,43,130,.1)}
+.field{margin-bottom:20px}.field label{display:flex;justify-content:space-between;font-size:8px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#646277;margin-bottom:9px}.field output{font-family:var(--display);font-size:15px;color:var(--violet);letter-spacing:0;text-transform:none}
+input[type=range]{width:100%;-webkit-appearance:none;height:4px;border-radius:4px;background:#ddd9f5;outline:none}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--violet);border:4px solid #fff;box-shadow:0 0 0 1px var(--violet);cursor:grab}input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--violet);border:4px solid #fff;cursor:grab}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#e6e3fa;border-radius:12px;padding:4px}.seg label{text-align:center;padding:9px 3px;font-size:9px;border-radius:9px;cursor:pointer;color:#6d6b81;transition:.2s}.seg input{display:none}.seg label:has(input:checked){background:#fff;color:var(--ink);font-weight:600;box-shadow:0 2px 6px rgba(55,43,130,.12)}
+.scenes{display:grid;grid-template-columns:1fr 1fr;gap:7px}.scenes label{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:9px;color:#5e5c72;background:rgba(255,255,255,.55);cursor:pointer}.scenes input{appearance:none;width:15px;height:15px;border:1px solid #b7b3d4;border-radius:4px;position:relative}.scenes input:checked{background:var(--violet);border-color:var(--violet)}.scenes input:checked::after{content:"✓";position:absolute;inset:0;color:#fff;font-size:9px;display:grid;place-items:center}
+.total{border-top:1px solid var(--violet);margin-top:16px;padding-top:16px;display:flex;justify-content:space-between;align-items:end;gap:12px}.total small{font-size:7px;letter-spacing:.12em;text-transform:uppercase;color:#77758a;display:block;margin-bottom:4px}.total strong{font-family:var(--display);font-size:34px;font-weight:700;line-height:1;color:var(--violet);white-space:nowrap}
+.panel .btn{width:100%;margin-top:16px}.fine{font-size:7px;line-height:1.6;color:#77758a;margin-top:8px}
+
+.quote{padding:120px 0;text-align:center;border-top:1px solid var(--line)}
+.quote blockquote{font-family:var(--display);font-size:clamp(28px,3.6vw,50px);line-height:1.14;font-weight:500;letter-spacing:-.04em;max-width:900px;margin:0 auto}.quote blockquote .grad{background:linear-gradient(100deg,var(--violet),#25b58e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.quote p{margin-top:22px;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:#77758a}
+
+footer{background:var(--ink);color:#fff;padding:56px 0 22px}
+.foot{display:grid;grid-template-columns:1.4fr .8fr .9fr;gap:34px;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.15)}
+.foot .logo-text{color:#fff}.foot .logo-text small{color:#8d8a9e}.foot .logo-mark{background:var(--acid);color:var(--ink)}
+.foot p{font-size:10px;line-height:1.8;color:#9a97ab;max-width:330px;margin-top:11px}
+.foot h4{font-size:7px;letter-spacing:.18em;text-transform:uppercase;color:#6f6c82;margin-bottom:11px}.foot a{display:block;font-size:11px;line-height:1.9;color:#cfccdd}.foot a:hover{color:var(--acid)}
+.foot-bottom{display:flex;justify-content:space-between;gap:12px;padding-top:16px;font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:#6f6c82;flex-wrap:wrap}
+
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;visibility:hidden;opacity:0;transition:.3s}.modal.open{visibility:visible;opacity:1}
+.modal-back{position:absolute;inset:0;background:rgba(16,16,24,.55);backdrop-filter:blur(10px)}
+.modal-card{position:relative;width:min(450px,100%);background:var(--white);border-radius:26px;padding:34px;box-shadow:0 30px 90px rgba(16,16,24,.3)}
+.modal-close{position:absolute;right:13px;top:13px;width:32px;height:32px;border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;font-size:17px;background:var(--bg)}
+.modal-card h3{font-family:var(--display);font-size:30px;font-weight:700;line-height:1.06;letter-spacing:-.04em;margin:8px 0 9px}
+.modal-card p{font-size:10px;line-height:1.7;color:#68677a;margin-bottom:17px}
+.modal-card input{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:13px;font-size:16px;outline:none;margin-bottom:5px}.modal-card input:focus{border-color:var(--violet)}
+.form-error{font-size:8px;color:#c34f40;min-height:15px}.form-success{display:none;font-size:10px;color:#218468;font-weight:600;margin-top:8px}.form-success.show{display:block}
+.modal-card .btn{width:100%;margin-top:7px}.modal-card .fine{color:#77758a}
+
+@media(max-width:1000px){.wrap{width:min(100% - 38px,760px)}.menu{display:none}.mnav{display:grid}.head-phone{display:none}.hero-grid,.ba-grid,.calc-grid{grid-template-columns:1fr;gap:34px}.hero-visual{min-height:430px;order:-1}.hero h1{font-size:clamp(44px,12vw,74px)}.bento{grid-template-columns:1fr 1fr}.bento .big{grid-row:span 1;grid-column:span 2;min-height:340px}.bento .wide{grid-column:span 2}.stats-grid{grid-template-columns:1fr 1fr;gap:20px}.foot{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.wrap{width:calc(100% - 28px)}.hero{padding-top:115px}.hero h1{font-size:clamp(40px,12vw,58px)}.bento{grid-template-columns:1fr}.bento .big,.bento .wide{grid-column:span 1}.bento .wide{grid-template-columns:1fr}.scene-grid{grid-template-columns:1fr}.scene.wide{grid-column:span 1}.seg{grid-template-columns:1fr}.scenes{grid-template-columns:1fr}.foot{grid-template-columns:1fr}.panel,.modal-card{padding:22px}.total strong{font-size:29px}.orb{width:330px;height:330px}.hero .float{display:none}}
+</style>
+</head>
+<body>
+<header id="header">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark">A/T</span><span class="logo-text">Аван-тек<small>умные дома · интеграция</small></span></a>
+    <nav class="menu" id="menu"><a href="#services">Сценарии</a><a href="#transformation">До / после</a><a href="#calc">Калькулятор</a><a href="#contacts">Контакты</a></nav>
+    <div class="head-right"><a class="head-phone" href="tel:+74996535099">+7 (499) 653-50-99</a><button class="btn violet" data-open-modal>Обсудить проект</button><button class="mnav" id="mnav" aria-label="Меню"><b></b></button></div>
+  </div>
+</header>
+<main id="top">
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div><span class="chip reveal"><i></i> дом, который знает привычки</span><h1 class="reveal d1">Технологии<br><span class="thin">для</span> <span class="grad">жизни.</span></h1><p class="hero-sub reveal d2">Проектируем и интегрируем умный дом: свет, климат, шторы, безопасность и мультимедиа. Не набор гаджетов, а система, которая работает незаметно.</p><div class="hero-actions reveal d3"><button class="btn violet" data-open-modal>Собрать сценарий</button><a class="btn" href="#services">Смотреть решения</a></div><div class="hero-tags reveal d3"><span>KNX · Zigbee · Wi-Fi</span><span>Apple Home / Яндекс</span><span>без облака</span></div></div>
+      <div class="hero-visual reveal d2"><div class="orb" data-parallax=".04"></div><span class="float a">свет <i>·</i> 2700K</span><span class="float b">климат <i>·</i> 22,5°</span><div class="glass" data-tilt><div class="top"><span>Дом / сценарии</span><b>активен</b></div><div class="scene-grid"><div class="scene"><div class="row"><span>Утро</span><i></i></div><b>07:10</b><small>шторы + свет + кофе</small></div><div class="scene"><div class="row"><span>Кино</span><i></i></div><b>21:30</b><small>свет 12% / звук</small></div><div class="scene wide"><div><b>Уехали</b><small>охрана · климат · свет</small></div><span style="font-size:22px;color:var(--acid)">→</span></div></div><div class="bottom"><span><i></i> 14 устройств онлайн</span><span>сценарий «вечер»</span></div></div><p class="hero-line">инженерия · свет · климат<br>без видимых проводов</p></div>
+    </div>
+  </section>
+  <div class="band"><div class="band-track"><span>свет</span><i>✦</i><span>климат</span><i>✦</i><span>шторы</span><i>✦</i><span>безопасность</span><i>✦</i><span>мультимедиа</span><i>✦</i><span>энергия</span><i>✦</i><span>свет</span><i>✦</i><span>климат</span><i>✦</i><span>шторы</span><i>✦</i><span>безопасность</span><i>✦</i><span>мультимедиа</span></div></div>
+
+  <section class="wrap section" id="services">
+    <div class="head reveal"><div><p class="eyebrow">01 / Что умеет дом</p><h2>Один дом.<br><span class="grad">Много сценариев.</span></h2></div><p>Мы не продаём «умные лампочки». Проектируем логику: что происходит утром, вечером, в отпуске и когда вы просто устали.</p></div>
+    <div class="bento">
+      <article class="big reveal" data-tilt><div><span class="tag">01 / Ядро системы</span><h3>Дом думает<br>вместе с вами.</h3><p>Свет, климат и безопасность связаны в единые сценарии. Нажали одну кнопку — дом подстроился под момент.</p></div><svg class="visual" viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg"><circle cx="200" cy="90" r="46" fill="none" stroke="#c8ff3d" stroke-width="1.5"/><circle cx="200" cy="90" r="70" fill="none" stroke="#5b4dff" stroke-opacity=".5" stroke-dasharray="4 6"/><circle cx="200" cy="90" r="18" fill="#c8ff3d"/><path d="M200 20v34M200 126v34M130 90h34M236 90h34M150 40l24 24M226 116l24 24M250 40l-24 24M174 116l-24 24" stroke="#8f86ff" stroke-width="1.5"/><circle cx="130" cy="90" r="6" fill="#b7f5dd"/><circle cx="270" cy="90" r="6" fill="#b7f5dd"/><circle cx="200" cy="20" r="6" fill="#b7f5dd"/><circle cx="200" cy="160" r="6" fill="#b7f5dd"/></svg></article>
+      <article class="reveal d1" data-tilt><div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg></div><h3>Свет</h3><p>Сценарии, диммирование, свет 2700–4000K. Утренний и вечерний свет без резких переключений.</p><div class="num">14<small>сценариев в среднем</small></div></article>
+      <article class="reveal d2" data-tilt><div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M5 8c2 0 4 1 7 4 3-3 5-4 7-4M5 16c2 0 4-1 7-4 3 3 5 4 7 4"/></svg></div><h3>Климат</h3><p>Тёплый пол, кондиционеры и вентиляция в одном контуре. Дом сам держит комфортную температуру.</p><div class="num">±0,5°<small>точность климата</small></div></article>
+      <article class="wide reveal d1" data-tilt><div><span class="tag">04 / Безопасность</span><h3>Спокойствие<br>по расписанию</h3><p>Датчики протечки, дыма и движения. При тревоге — push, сирена и перекрытие воды. Без ложных срабатываний.</p></div><svg viewBox="0 0 260 160" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="25" width="200" height="110" rx="14" fill="#f0efff" stroke="#d8d4f5"/><path d="M130 45l34 14v24c0 24-16 38-34 45-18-7-34-21-34-45V59l34-14Z" fill="#5b4dff" opacity=".14" stroke="#5b4dff"/><path d="m116 88 10 10 20-24" stroke="#2a9a78" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="210" cy="38" r="6" fill="#c8ff3d"/><text x="42" y="150" font-family="DM Sans" font-size="8" fill="#77758a" letter-spacing="1">ВСЁ ПОД КОНТРОЛЕМ</text></svg></article>
+    </div>
+  </section>
+
+  <section class="stats"><div class="wrap stats-grid"><div class="stat"><b><span data-count="12">0</span></b><span>лет интеграции</span></div><div class="stat"><b><span data-count="310">0</span>+</b><span>умных квартир</span></div><div class="stat"><b><span data-count="98">0</span>%</b><span>сценариев без сбоев</span></div><div class="stat"><b><span data-count="24">0</span>/7</b><span>поддержка систем</span></div></div></section>
+
+  <section class="wrap ba-section" id="transformation">
+    <div class="ba-grid">
+      <div class="ba reveal"><p class="eyebrow">02 / До и после</p><h2>Обычная<br>квартира.<br><span class="grad">Умный дом.</span></h2><p>Слева — свет из одного выключателя. Справа — сценарии, датчики и управление со смартфона. Без видимых проводов и лишних пультов.</p><div class="chips"><span>свет</span><span>климат</span><span>шторы</span><span>охрана</span></div></div>
+      <div class="reveal d1"><div class="ba" id="ba">
+        <div class="ba-layer ba-before"><svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-label="Квартира до"><rect width="800" height="500" fill="#b9b6c9"/><rect x="35" y="35" width="730" height="400" fill="#d5d2df"/><path d="M35 340h730" stroke="#9d9aab" stroke-width="2"/><rect x="90" y="260" width="250" height="80" fill="#b0adbd"/><rect x="104" y="240" width="222" height="25" fill="#c2bfcc"/><path d="M570 180v120M550 300h40" stroke="#8e8b9c" stroke-width="3"/><circle cx="570" cy="165" r="30" fill="#c5c2d0"/><path d="M120 120h80v50h-80z" stroke="#9a97a8"/><path d="M160 170v40" stroke="#9a97a8"/><text x="35" y="470" font-family="DM Sans" font-size="10" letter-spacing="3" fill="#666377">ДО / ОБЫЧНЫЕ ВЫКЛЮЧАТЕЛИ</text></svg></div>
+        <div class="ba-layer ba-after"><svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-label="Квартира после"><defs><linearGradient id="smartba" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2b2552"/><stop offset="1" stop-color="#141126"/></linearGradient></defs><rect width="800" height="500" fill="url(#smartba)"/><rect x="35" y="35" width="730" height="400" fill="#211d3d"/><path d="M35 340h730" stroke="#5b4dff" stroke-opacity=".5"/><rect x="90" y="260" width="250" height="80" rx="8" fill="#2f2a52"/><rect x="104" y="240" width="222" height="25" rx="12" fill="#3c3565"/><path d="M570 180v120M550 300h40" stroke="#c8ff3d" stroke-width="2"/><circle cx="570" cy="165" r="30" fill="#c8ff3d" opacity=".6"/><rect x="500" y="110" width="110" height="60" rx="8" fill="#0e0c1c" stroke="#5b4dff"/><path d="M520 130h60M520 145h40" stroke="#c8ff3d" opacity=".8" stroke-width="2"/><path d="M120 120h120" stroke="#c8ff3d" stroke-opacity=".15"/><text x="35" y="470" font-family="DM Sans" font-size="10" letter-spacing="3" fill="#c8ff3d">ПОСЛЕ / СЦЕНАРИИ АВАН-ТЕК</text></svg></div>
+        <div class="ba-line"></div><div class="ba-knob">↔</div><input class="ba-range" type="range" min="0" max="100" value="55" aria-label="До и после"><span class="ba-tag before">до</span><span class="ba-tag after">после</span>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="calc" id="calc">
+    <div class="wrap calc-grid">
+      <div class="calc-copy reveal"><p class="eyebrow">03 / Калькулятор</p><h2>Соберите<br><span class="grad">свой дом.</span></h2><p>Выберите площадь, уровень автоматизации и сценарии. Получите ориентир — точная смета после аудита квартиры.</p><div class="calc-list"><div><span>Аудит и концепция</span><b>бесплатно</b></div><div><span>Проект и монтаж</span><b>под ключ</b></div><div><span>Поддержка</span><b>24/7</b></div></div></div>
+      <div class="panel reveal d1">
+        <div class="field"><label for="area">Площадь <output id="areav">96 м²</output></label><input id="area" type="range" min="30" max="400" value="96" data-calc></div>
+        <div class="field"><label>Уровень</label><div class="seg"><label><input type="radio" name="level" value="3800" checked data-calc>Базовый</label><label><input type="radio" name="level" value="6500" data-calc>Комфорт</label><label><input type="radio" name="level" value="9800" data-calc>Премиум</label></div></div>
+        <div class="field"><label>Сценарии</label><div class="scenes"><label><span>Свет</span><input type="checkbox" id="light" checked data-calc></label><label><span>Климат</span><input type="checkbox" id="climate" checked data-calc></label><label><span>Шторы</span><input type="checkbox" id="curtains" data-calc></label><label><span>Безопасность</span><input type="checkbox" id="security" checked data-calc></label></div></div>
+        <label class="switch"><span>Резервное питание <small style="display:block;color:#77758a">+ 2 200 ₽ / м²</small></span><input type="checkbox" id="power" data-calc></label>
+        <div class="total"><div><small>Ориентировочный бюджет</small><span style="font-size:7px;color:#77758a" id="breakdown">96 м² × 6 500 ₽</span></div><strong id="price">0 ₽</strong></div>
+        <button class="btn violet" data-open-modal>Получить проект</button><p class="fine">Расчёт ориентировочный, не является офертой. Стоимость зависит от оборудования и сложности монтажа.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote wrap"><blockquote class="reveal">Хорошая технология не требует внимания. Она просто <span class="grad">делает жизнь тише.</span></blockquote><p class="reveal d1">Аван-тек · интеграция умных систем</p></section>
+</main>
+<footer id="contacts">
+  <div class="wrap"><div class="foot"><div><a class="logo" href="#top"><span class="logo-mark">A/T</span><span class="logo-text">Аван-тек<small>умные дома · интеграция</small></span></a><p>Проектирование и интеграция умного дома, инженерных систем и мультимедиа. Москва и Московская область.</p></div><div><h4>Контакты</h4><a href="tel:+74996535099">+7 (499) 653-50-99</a><a href="https://2gis.ru/moscow/firm/70000001058731356" target="_blank" rel="noopener">Карточка в 2ГИС ↗</a></div><div><h4>Офис</h4><p>Москва, Складочная улица, 1 ст1<br>432 офис, 4 этаж<br>Пн–Пт 10:00–19:00</p></div></div><div class="foot-bottom"><span>© <span id="year12">2026</span> Аван-тек</span><span>Москва · умные системы</span><a href="#top">Наверх ↑</a></div></div>
+</footer>
+<div class="modal" id="modal12" role="dialog" aria-modal="true"><div class="modal-back" data-close-modal></div><div class="modal-card"><button class="modal-close" data-close-modal aria-label="Закрыть">×</button><p class="eyebrow">Заявка на проект</p><h3>Соберём<br>ваш сценарий.</h3><p>Оставьте телефон — инженер свяжется, задаст несколько вопросов и предложит решение.</p><form id="lead12" novalidate><input type="tel" id="phone12" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required><div class="form-error" id="err12"></div><button class="btn violet" type="submit">Отправить заявку</button><p class="fine">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p><div class="form-success" id="ok12">Спасибо! Инженер свяжется в рабочее время.</div></form></div></div>
+<script>
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)],fmt=n=>new Intl.NumberFormat('ru-RU').format(Math.round(n));
+const hdr=$('#header');addEventListener('scroll',()=>{hdr.classList.toggle('scrolled',scrollY>20);$$('[data-parallax]').forEach(el=>{const r=el.getBoundingClientRect();el.style.transform=`translateY(${(r.top-innerHeight/2)*.04}px)`})},{passive:true});
+$('#mnav').addEventListener('click',()=>$('#menu').classList.toggle('open'));$$('#menu a').forEach(a=>a.addEventListener('click',()=>$('#menu').classList.remove('open')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.reveal').forEach(e=>io.observe(e));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,end=+el.dataset.count;let st=null;const tick=t=>{st??=t;const p=Math.min(1,(t-st)/1500);el.textContent=Math.round(end*(1-Math.pow(1-p,3))).toLocaleString('ru-RU');if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);cio.unobserve(el)}),{threshold:.5});$$('[data-count]').forEach(e=>cio.observe(e));
+$$('[data-tilt]').forEach(card=>{card.addEventListener('pointermove',e=>{if(innerWidth<760)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(1000px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-4px)`});card.addEventListener('pointerleave',()=>card.style.transform='')});
+const ba=$('#ba'),range=$('#ba .ba-range');range.addEventListener('input',()=>ba.style.setProperty('--pos',range.value+'%'));
+const area=$('#area'),areav=$('#areav'),price=$('#price'),power=$('#power'),breakdown=$('#breakdown');
+function calc12(){const a=+area.value,level=+$('input[name=level]:checked').value;let extra=0;['light','climate','curtains','security'].forEach(id=>{if($('#'+id).checked)extra+=1200});if(power.checked)extra+=2200;const total=a*(level+extra);areav.textContent=a+' м²';price.textContent=fmt(total)+' ₽';breakdown.textContent=`${a} м² × ${fmt(level+extra)} ₽`}
+$$('[data-calc]').forEach(e=>e.addEventListener('input',calc12));calc12();
+const modal=$('#modal12'),phone=$('#phone12'),err=$('#err12'),form=$('#lead12');
+$$('[data-open-modal]').forEach(b=>b.addEventListener('click',()=>{modal.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>phone.focus(),200)}));
+$$('[data-close-modal]').forEach(b=>b.addEventListener('click',()=>{modal.classList.remove('open');document.body.style.overflow=''}));addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.remove('open');document.body.style.overflow=''}});
+phone.addEventListener('input',()=>{let d=phone.value.replace(/\D/g,'');if(!d){phone.value='';return}if(d[0]==='8')d='7'+d.slice(1);if(d[0]!=='7')d='7'+d;d=d.slice(0,11);let o='+7';if(d.length>1)o+=' ('+d.slice(1,4);if(d.length>=4)o+=') '+d.slice(4,7);if(d.length>=7)o+='-'+d.slice(7,9);if(d.length>=9)o+='-'+d.slice(9,11);phone.value=o});
+form.addEventListener('submit',e=>{e.preventDefault();if(phone.value.replace(/\D/g,'').length!==11){err.textContent='Введите номер полностью.';return}err.textContent='';form.querySelector('button[type=submit]').style.display='none';$('#ok12').classList.add('show')});$('#year12').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
