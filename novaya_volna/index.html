@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Новая волна — ремонт и отделка пространств в Москве</title>
+<meta name="description" content="Новая волна — производственный кооператив: ремонт квартир и коммерческих пространств, авторская отделка и комплектация. Москва, Энергетическая 12.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#061b24;--deep2:#0a2a36;--aqua:#4fe0c1;--ice:#effcff;--blue:#2a7fff;--coral:#ff8b6b;--muted:#8caeba;--line:rgba(239,252,255,.14);--serif:"Bodoni Moda",Georgia,serif;--body:"Outfit",sans-serif;--ease:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--deep);color:var(--ice);font-family:var(--body);line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 80% 10%,rgba(79,224,193,.1),transparent 30%),radial-gradient(circle at 10% 50%,rgba(42,127,255,.12),transparent 35%)}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}svg{display:block;max-width:100%}::selection{background:var(--aqua);color:var(--deep)}
+.wrap{width:min(1280px,calc(100% - 80px));margin:0 auto;position:relative;z-index:1}
+.eyebrow{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--aqua);font-weight:600}
+.reveal{opacity:0;transform:translateY(34px);transition:.9s var(--ease)}.reveal.in{opacity:1;transform:none}.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
+header.scrolled{background:rgba(6,27,36,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:86px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:11px}.logo-mark{width:38px;height:38px;border-radius:50%;border:1px solid var(--aqua);position:relative;overflow:hidden}.logo-mark::before,.logo-mark::after{content:"";position:absolute;left:-8px;right:-8px;height:14px;border-radius:50%;border:1px solid var(--aqua);opacity:.6}.logo-mark::before{top:12px}.logo-mark::after{top:19px;opacity:.3}
+.logo-text{font-family:var(--serif);font-size:17px;line-height:1.05;letter-spacing:.01em}.logo-text small{display:block;font-family:var(--body);font-size:6px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.menu{display:flex;gap:27px;font-size:11px;color:#b8d0d8}.menu a:hover{color:var(--aqua)}
+.head-right{display:flex;align-items:center;gap:14px}.head-link{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--aqua);border-bottom:1px solid rgba(79,224,193,.4);padding-bottom:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 23px;border-radius:30px;background:var(--aqua);color:var(--deep);font-size:11px;font-weight:600;transition:.25s;box-shadow:0 8px 26px rgba(79,224,193,.18)}.btn:hover{background:var(--ice);transform:translateY(-2px)}.btn.glass{background:rgba(239,252,255,.08);border:1px solid var(--line);color:var(--ice);box-shadow:none;backdrop-filter:blur(10px)}.btn.glass:hover{border-color:var(--aqua);color:var(--aqua)}
+.mnav{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;place-items:center;background:rgba(239,252,255,.04)}.mnav b{width:16px;height:1.5px;background:var(--ice);position:relative}.mnav b::before,.mnav b::after{content:"";position:absolute;left:0;width:16px;height:1.5px;background:var(--ice)}.mnav b::before{top:-5px}.mnav b::after{top:5px}
+
+.hero{padding:150px 0 0;position:relative;overflow:hidden;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.hero-blob{position:absolute;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(79,224,193,.35),rgba(42,127,255,.18) 45%,transparent 70%);filter:blur(20px);right:-160px;top:20px;pointer-events:none}
+.hero-blob.two{width:380px;height:380px;left:-140px;top:45%;opacity:.5}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center;position:relative;z-index:2}
+.hero .tag{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(79,224,193,.3);background:rgba(79,224,193,.06);border-radius:30px;padding:8px 13px;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua)}
+.hero .tag i{width:6px;height:6px;border-radius:50%;background:var(--aqua);box-shadow:0 0 10px var(--aqua)}
+.hero h1{font-family:var(--serif);font-size:clamp(58px,8.4vw,128px);line-height:.86;font-weight:400;letter-spacing:-.035em;margin:22px 0 22px}
+.hero h1 .out{color:transparent;-webkit-text-stroke:1px var(--aqua)}.hero h1 em{font-style:italic;color:var(--aqua)}
+.hero-sub{max-width:430px;font-size:13px;line-height:1.85;color:#b3cbd4}
+.hero-actions{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.hero-tags{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}.hero-tags span{border:1px solid var(--line);border-radius:30px;padding:6px 10px;font-size:8px;color:#94b4bf;background:rgba(239,252,255,.03)}
+.hero-visual{position:relative;min-height:480px;display:grid;place-items:center}
+.wave-card{position:relative;z-index:2;width:92%;max-width:460px;aspect-ratio:.82;border-radius:230px 230px 30px 30px;overflow:hidden;border:1px solid rgba(239,252,255,.35);background:linear-gradient(160deg,rgba(79,224,193,.2),rgba(42,127,255,.12) 45%,rgba(239,252,255,.05));backdrop-filter:blur(20px);box-shadow:0 40px 90px rgba(0,0,0,.35);transform:rotate(1.5deg)}
+.wave-card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(239,252,255,.15);border-radius:222px 222px 24px 24px;pointer-events:none;z-index:3}
+.wave-card svg{width:100%;height:100%;position:absolute;inset:0}
+.wave-card .label{position:absolute;left:24px;bottom:22px;z-index:4;font-family:var(--serif);font-size:21px;font-style:italic}.wave-card .label small{display:block;font-family:var(--body);font-size:7px;letter-spacing:.15em;text-transform:uppercase;color:var(--aqua);margin-top:4px;font-style:normal}
+.float{position:absolute;z-index:4;background:rgba(6,27,36,.62);border:1px solid rgba(239,252,255,.25);border-radius:14px;padding:10px 12px;backdrop-filter:blur(12px);font-size:8px;line-height:1.5;color:#cfe6ec;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.float b{display:block;color:var(--aqua);font-size:11px}.float.a{left:-4px;top:80px;transform:rotate(-4deg)}.float.b{right:-8px;bottom:100px;transform:rotate(3deg)}
+.hero-wave{position:relative;z-index:1;margin-top:-50px;width:100%;height:160px;overflow:hidden;pointer-events:none}.hero-wave svg{width:200%;height:100%;animation:wave 16s linear infinite}
+@keyframes wave{to{transform:translateX(-50%)}}
+
+.band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;overflow:hidden;background:rgba(79,224,193,.025)}.band-track{display:flex;width:max-content;gap:30px;animation:run 30s linear infinite;font-family:var(--serif);font-size:16px;font-style:italic;color:#b7d5dc;white-space:nowrap}.band-track i{font-style:normal;color:var(--aqua);font-size:8px;align-self:center}@keyframes run{to{transform:translateX(-50%)}}
+
+.section{padding:105px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:38px;margin-bottom:44px;flex-wrap:wrap}
+.head h2{font-family:var(--serif);font-size:clamp(40px,5vw,72px);line-height:.98;font-weight:400;letter-spacing:-.03em}.head h2 em{font-style:italic;color:var(--aqua)}
+.head p{max-width:360px;font-size:11px;line-height:1.8;color:var(--muted)}
+.manifesto{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:100px 0;position:relative;overflow:hidden}
+.manifesto::after{content:"";position:absolute;width:700px;height:300px;border:1px solid rgba(79,224,193,.15);border-radius:50%;right:-250px;bottom:-150px;transform:rotate(-12deg)}
+.manifesto blockquote{font-family:var(--serif);font-size:clamp(32px,4.2vw,60px);line-height:1.15;max-width:1000px;font-weight:400;position:relative;z-index:1}.manifesto blockquote em{color:var(--aqua);font-style:italic}
+.manifesto .meta{display:flex;gap:26px;margin-top:30px;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);flex-wrap:wrap}.manifesto .meta b{color:var(--aqua);font-weight:500}
+.cards{display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:14px;perspective:1200px}
+.card{border:1px solid var(--line);border-radius:24px;background:linear-gradient(155deg,rgba(239,252,255,.08),rgba(239,252,255,.025));backdrop-filter:blur(14px);padding:24px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .3s var(--ease),border-color .3s}
+.card:hover{border-color:rgba(79,224,193,.42)}
+.card .num{font-size:8px;letter-spacing:.15em;color:var(--aqua)}.card h3{font-family:var(--serif);font-size:28px;line-height:1.08;font-weight:400;margin:14px 0 8px}.card p{font-size:10px;line-height:1.7;color:#9dbac3}.card .foot{display:flex;justify-content:space-between;margin-top:22px;border-top:1px solid var(--line);padding-top:10px;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--aqua)}
+.card.big{grid-row:span 2;min-height:400px;background:linear-gradient(155deg,rgba(79,224,193,.17),rgba(42,127,255,.08));justify-content:space-between}.card.big h3{font-size:35px}.card.big .art{width:100%;margin-top:20px}
+.stats{padding:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(239,252,255,.02)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.stat{border-left:1px solid var(--line);padding-left:18px}.stat:first-child{border-left:0;padding-left:0}.stat b{font-family:var(--serif);font-size:42px;font-weight:400;line-height:1;display:block;color:var(--aqua)}.stat > span{font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-top:5px}
+
+.projects{padding:105px 0}
+.proj-grid{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.proj{position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--line);min-height:400px;background:var(--deep2)}.proj svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s var(--ease)}.proj:hover svg{transform:scale(1.04)}
+.proj .info{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;display:flex;justify-content:space-between;align-items:end;gap:12px;background:rgba(6,27,36,.6);backdrop-filter:blur(10px);border:1px solid rgba(239,252,255,.18);border-radius:12px;padding:10px 12px}.proj .info h3{font-family:var(--serif);font-size:24px;font-weight:400}.proj .info span{font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--aqua)}
+.proj.small{min-height:400px}.proj-col{display:grid;gap:14px}.proj.wide{min-height:190px}
+
+.ba-section{padding:105px 0}
+.ba-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:52px;align-items:center}
+.ba h2{font-family:var(--serif);font-size:clamp(40px,4.8vw,68px);line-height:1;font-weight:400;letter-spacing:-.03em;margin:11px 0 18px}.ba h2 em{font-style:italic;color:var(--aqua)}
+.ba p{font-size:11px;line-height:1.8;color:var(--muted);max-width:330px}
+.ba .spec{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:11px;margin-top:20px;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:#7899a4}
+.ba{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:24px;--pos:55%;background:#0d3441;border:1px solid rgba(79,224,193,.3);box-shadow:0 30px 70px rgba(0,0,0,.3)}
+.ba-layer{position:absolute;inset:0}.ba-layer svg{width:100%;height:100%}.ba-after{clip-path:inset(0 0 0 var(--pos))}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:1px;background:var(--aqua);z-index:3;pointer-events:none;box-shadow:0 0 16px var(--aqua)}
+.ba-knob{position:absolute;left:var(--pos);top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(6,27,36,.8);border:1px solid var(--aqua);color:var(--aqua);display:grid;place-items:center;z-index:4;pointer-events:none;font-family:var(--serif);font-size:15px;backdrop-filter:blur(8px)}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:6}
+.ba-tag{position:absolute;top:13px;z-index:3;font-size:8px;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:20px;background:rgba(6,27,36,.8);border:1px solid var(--line)}.ba-tag.before{left:13px}.ba-tag.after{right:13px;background:var(--aqua);color:var(--deep);border-color:var(--aqua)}
+
+.calc{padding:105px 0;background:linear-gradient(180deg,transparent,rgba(79,224,193,.045),transparent)}
+.calc-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.calc-copy h2{font-family:var(--serif);font-size:clamp(40px,4.8vw,68px);line-height:1;font-weight:400;letter-spacing:-.03em;margin:11px 0 18px}.calc-copy h2 em{font-style:italic;color:var(--aqua)}
+.calc-copy p{font-size:11px;line-height:1.85;color:var(--muted);max-width:360px}
+.calc-list{margin-top:22px;border-top:1px solid var(--line)}.calc-list div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:9px;color:#8fb0ba}.calc-list b{color:var(--aqua);font-weight:500}
+.panel{border:1px solid rgba(79,224,193,.25);border-radius:24px;background:rgba(239,252,255,.055);backdrop-filter:blur(14px);padding:28px}
+.field{margin-bottom:20px}.field label{display:flex;justify-content:space-between;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:#91b2bc;margin-bottom:9px}.field output{font-family:var(--serif);font-size:17px;color:var(--aqua);letter-spacing:0;text-transform:none}
+input[type=range]{width:100%;-webkit-appearance:none;height:3px;border-radius:3px;background:#1d4855;outline:none}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:19px;height:19px;border-radius:50%;background:var(--aqua);border:4px solid var(--deep);box-shadow:0 0 0 1px var(--aqua);cursor:grab}input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--aqua);border:4px solid var(--deep);cursor:grab}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.seg label{border:1px solid var(--line);border-radius:20px;padding:9px 3px;text-align:center;font-size:9px;cursor:pointer;color:#9ebac3}.seg input{display:none}.seg label:has(input:checked){background:var(--aqua);border-color:var(--aqua);color:var(--deep);font-weight:600}
+.switch{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:13px 0;font-size:9px;color:#9ebac3;gap:12px}.switch input{appearance:none;width:42px;height:22px;border-radius:20px;background:#1d4855;position:relative;cursor:pointer;transition:.2s;flex:0 0 auto}.switch input::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:var(--ice);top:3px;left:3px;transition:.2s}.switch input:checked{background:var(--aqua)}.switch input:checked::after{left:23px}
+.total{border-top:1px solid var(--aqua);margin-top:14px;padding-top:16px;display:flex;justify-content:space-between;align-items:end;gap:12px}.total small{font-size:7px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}.total strong{font-family:var(--serif);font-size:37px;font-weight:400;line-height:1;color:var(--aqua);white-space:nowrap}
+.panel .btn{width:100%;margin-top:16px}.fine{font-size:7px;line-height:1.6;color:#6f909a;margin-top:8px}
+
+footer{background:#04141b;border-top:1px solid var(--line);padding:56px 0 22px}
+.foot{display:grid;grid-template-columns:1.4fr .8fr .9fr;gap:34px;padding-bottom:30px;border-bottom:1px solid var(--line)}
+.foot p{font-size:10px;line-height:1.8;color:#7f9da7;max-width:330px;margin-top:10px}
+.foot h4{font-size:7px;letter-spacing:.18em;text-transform:uppercase;color:#5e7b86;margin-bottom:11px}.foot a{display:block;font-size:11px;line-height:1.9;color:#c5dce2}.foot a:hover{color:var(--aqua)}
+.foot-bottom{display:flex;justify-content:space-between;gap:12px;padding-top:16px;font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:#5e7b86;flex-wrap:wrap}
+
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;visibility:hidden;opacity:0;transition:.3s}.modal.open{visibility:visible;opacity:1}
+.modal-back{position:absolute;inset:0;background:rgba(2,12,16,.8);backdrop-filter:blur(10px)}
+.modal-card{position:relative;width:min(450px,100%);background:rgba(10,42,54,.96);border:1px solid rgba(79,224,193,.35);border-radius:24px;padding:34px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.modal-close{position:absolute;right:13px;top:13px;width:32px;height:32px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:17px}
+.modal-card h3{font-family:var(--serif);font-size:31px;font-weight:400;line-height:1.05;margin:8px 0 9px}.modal-card h3 em{color:var(--aqua);font-style:italic}
+.modal-card p{font-size:10px;line-height:1.7;color:#9dbac3;margin-bottom:17px}
+.modal-card input{width:100%;border:1px solid var(--line);border-radius:12px;background:rgba(6,27,36,.65);padding:13px;font-size:16px;outline:none;margin-bottom:5px}.modal-card input:focus{border-color:var(--aqua)}
+.form-error{font-size:8px;color:#ff9b7f;min-height:15px}.form-success{display:none;font-size:10px;color:var(--aqua);margin-top:8px}.form-success.show{display:block}
+.modal-card .btn{width:100%;margin-top:7px}.modal-card .fine{color:#6f909a}
+
+@media(max-width:1000px){.wrap{width:min(100% - 38px,760px)}.menu{display:none}.mnav{display:grid}.head-link{display:none}.hero-grid,.ba-grid,.calc-grid{grid-template-columns:1fr;gap:34px}.hero-visual{min-height:420px;order:-1}.hero h1{font-size:clamp(48px,13vw,82px)}.cards{grid-template-columns:1fr 1fr}.card.big{grid-row:span 1;grid-column:span 2;min-height:320px}.proj-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:1fr 1fr;gap:20px}.stat:nth-child(3){border-left:0;padding-left:0}.foot{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.wrap{width:calc(100% - 28px)}.hero{padding-top:115px}.hero h1{font-size:clamp(42px,13vw,62px)}.cards{grid-template-columns:1fr}.card.big{grid-column:span 1}.seg{grid-template-columns:1fr}.foot{grid-template-columns:1fr}.panel,.modal-card{padding:22px}.total strong{font-size:30px}.float.a{left:-2px}.float.b{right:-2px}.wave-card{width:96%}}
+</style>
+</head>
+<body>
+<header id="header">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark"></span><span class="logo-text">Новая волна<small>ремонт · отделка · среда</small></span></a>
+    <nav class="menu" id="menu"><a href="#services">Подход</a><a href="#projects">Проекты</a><a href="#transformation">До / после</a><a href="#calc">Смета</a><a href="#contacts">Контакты</a></nav>
+    <div class="head-right"><a class="head-link" href="https://2gis.ru/moscow/firm/70000001117760436" target="_blank" rel="noopener">2ГИС ↗</a><button class="btn" data-open-modal>Обсудить проект</button><button class="mnav" id="mnav" aria-label="Меню"><b></b></button></div>
+  </div>
+</header>
+<main id="top">
+  <section class="hero wrap">
+    <div class="hero-blob" data-parallax=".03"></div><div class="hero-blob two" data-parallax="-.02"></div>
+    <div class="hero-grid">
+      <div><span class="tag reveal"><i></i> производственный кооператив · Москва</span><h1 class="reveal d1">Новая<br><span class="out">волна</span><br><em>в вашем доме.</em></h1><p class="hero-sub reveal d2">Ремонт квартир и коммерческих пространств, авторская отделка и комплектация. Мы не сглаживаем углы — мы создаём среду, в которую хочется возвращаться.</p><div class="hero-actions reveal d3"><button class="btn" data-open-modal>Начать проект</button><a class="btn glass" href="#projects">Смотреть работы</a></div><div class="hero-tags reveal d3"><span>ремонт под ключ</span><span>коммерческие пространства</span><span>авторская отделка</span></div></div>
+      <div class="hero-visual reveal d2"><div class="wave-card" data-tilt><svg viewBox="0 0 460 560" xmlns="http://www.w3.org/2000/svg" aria-label="Волновой интерьер"><defs><linearGradient id="nw" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b3340"/><stop offset=".55" stop-color="#0b4a52"/><stop offset="1" stop-color="#06212b"/></linearGradient><linearGradient id="nww" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#4fe0c1"/><stop offset="1" stop-color="#2a7fff"/></linearGradient></defs><rect width="460" height="560" fill="url(#nw)"/><path d="M-40 380C80 300 160 430 280 340s150-80 230-20v240H-40V380Z" fill="#4fe0c1" opacity=".13"/><path d="M-40 430C90 350 180 470 300 380s140-70 220-10v190H-40V430Z" fill="#2a7fff" opacity=".14"/><path d="M-20 330C80 280 150 350 240 290s150-60 240 0" stroke="url(#nww)" stroke-width="2" fill="none"/><path d="M-20 360C90 310 160 380 260 320s150-50 240 10" stroke="#4fe0c1" stroke-opacity=".35" stroke-width="1" fill="none"/><rect x="60" y="270" width="220" height="90" rx="14" fill="#effcff" opacity=".08"/><rect x="78" y="252" width="184" height="24" rx="12" fill="#effcff" opacity=".12"/><circle cx="340" cy="230" r="58" fill="#4fe0c1" opacity=".2"/><circle cx="340" cy="230" r="32" fill="#4fe0c1" opacity=".4"/><path d="M340 288v70" stroke="#4fe0c1" stroke-opacity=".5"/><rect x="70" y="90" width="90" height="110" rx="45" fill="#2a7fff" opacity=".15"/><circle cx="115" cy="145" r="28" fill="#4fe0c1" opacity=".3"/></svg><div class="label">среда, которая<br>дышит<small>проект «Ривер» · 2026</small></div></div><span class="float a"><b>14</b>недель до новоселья</span><span class="float b"><b>0</b>скрытых доплат</span></div>
+    </div>
+    <div class="hero-wave"><svg viewBox="0 0 1440 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 80C240 20 480 140 720 80s480-60 720 0v80H0V80Z" fill="#4fe0c1" opacity=".06"/><path d="M0 100C240 40 480 160 720 100s480-60 720 0v60H0V100Z" fill="#2a7fff" opacity=".05"/></svg></div>
+  </section>
+  <div class="band"><div class="band-track"><span>ремонт</span><i>✦</i><span>отделка</span><i>✦</i><span>комплектация</span><i>✦</i><span>коммерция</span><i>✦</i><span>авторский надзор</span><i>✦</i><span>ремонт</span><i>✦</i><span>отделка</span><i>✦</i><span>комплектация</span><i>✦</i><span>коммерция</span></div></div>
+
+  <section class="manifesto"><div class="wrap reveal"><blockquote>Пространство должно не впечатлять гостей, а <em>поддерживать вас</em> каждый день.</blockquote><div class="meta"><span><b>12 лет</b> практики</span><span><b>96</b> объектов</span><span><b>полный цикл</b> без посредников</span></div></div></section>
+
+  <section class="wrap section" id="services">
+    <div class="head reveal"><div><p class="eyebrow">01 / Подход</p><h2>Три волны<br><em>одного проекта.</em></h2></div><p>Сначала смысл, потом материалы, потом детали. Так проект остаётся цельным, а смета — предсказуемой.</p></div>
+    <div class="cards">
+      <article class="card big reveal" data-tilt><div><span class="num">01 / СМЫСЛ</span><h3>Сначала —<br>как вы живёте.</h3><p>Свет, сценарии, хранение, маршруты. Проект начинается с разговора, а не с каталога плитки.</p></div><svg class="art" viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg"><path d="M10 140C80 90 130 160 190 110s80-50 160-10" stroke="#4fe0c1" stroke-width="2" fill="none"/><path d="M10 160C90 110 140 180 210 130s90-50 150-20" stroke="#2a7fff" stroke-opacity=".5" stroke-width="1" fill="none"/><circle cx="270" cy="70" r="30" fill="#4fe0c1" opacity=".2"/><circle cx="270" cy="70" r="12" fill="#4fe0c1" opacity=".5"/></svg><div class="foot"><span>интервью · обмер · сценарии</span><span>01</span></div></article>
+      <article class="card reveal d1" data-tilt><span class="num">02 / МАТЕРИЯ</span><h3>Материалы<br>с характером</h3><p>Камень, дерево, металл, стекло. Подбираем не по тренду, а по тактильности и свету.</p><div class="foot"><span>палитра · образцы</span><span>02</span></div></article>
+      <article class="card reveal d2" data-tilt><span class="num">03 / ВОЛНА</span><h3>Ремонт<br>без хаоса</h3><p>Один прораб, прозрачный график и фотоотчёты. Вы видите процесс, а не догадываетесь о нём.</p><div class="foot"><span>монтаж · надзор</span><span>03</span></div></article>
+      <article class="card reveal d1" data-tilt><span class="num">04 / ФИНАЛ</span><h3>Заезд<br>с чемоданом</h3><p>Свет, мебель, текстиль, декор и клининг. Дом готов к жизни, а не к фотосессии.</p><div class="foot"><span>комплектация · декор</span><span>04</span></div></article>
+    </div>
+  </section>
+
+  <section class="stats"><div class="wrap stats-grid"><div class="stat"><b><span data-count="12">0</span></b><span>лет практики</span></div><div class="stat"><b><span data-count="96">0</span>+</b><span>объектов сдано</span></div><div class="stat"><b><span data-count="98">0</span>%</b><span>клиентов возвращаются</span></div><div class="stat"><b><span data-count="3">0</span> года</b><span>гарантия</span></div></div></section>
+
+  <section class="wrap projects" id="projects">
+    <div class="head reveal"><div><p class="eyebrow">02 / Проекты</p><h2>Комнаты<br><em>с течением.</em></h2></div><p>Каждый проект — своя температура, свет и ритм. Никаких повторяющихся «дизайнерских» решений.</p></div>
+    <div class="proj-grid">
+      <div class="proj reveal"><svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="p1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b3a46"/><stop offset="1" stop-color="#071d26"/></linearGradient></defs><rect width="800" height="500" fill="url(#p1)"/><rect x="40" y="40" width="720" height="380" fill="#0d3440"/><path d="M40 350h720" stroke="#4fe0c1" stroke-opacity=".35"/><path d="M40 300c140-60 240 40 380-10s220-60 340 0" stroke="#4fe0c1" stroke-opacity=".2" fill="none"/><rect x="100" y="250" width="280" height="90" rx="14" fill="#1b4b55"/><rect x="118" y="230" width="244" height="26" rx="13" fill="#2a6270"/><circle cx="620" cy="200" r="65" fill="#4fe0c1" opacity=".35"/><path d="M620 265v80M590 345h60" stroke="#4fe0c1" stroke-width="2"/><rect x="440" y="90" width="150" height="120" rx="10" fill="#08222c" stroke="#4fe0c1" stroke-opacity=".35"/><circle cx="515" cy="150" r="30" fill="#2a7fff" opacity=".35"/><text x="40" y="455" font-family="Bodoni Moda" font-size="26" fill="#4fe0c1" font-style="italic">квартира «Ривер»</text></svg><div class="info"><h3>Квартира «Ривер»</h3><span>118 м² · 2026</span></div></div>
+      <div class="proj-col"><div class="proj wide reveal d1"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" fill="#0c3b47"/><path d="M0 150c80-40 130 30 220-10s110-20 180 10" stroke="#4fe0c1" stroke-width="2" fill="none" opacity=".5"/><rect x="50" y="80" width="90" height="70" rx="8" fill="#1b5561"/><circle cx="280" cy="100" r="34" fill="#2a7fff" opacity=".3"/><text x="30" y="195" font-family="Bodoni Moda" font-size="18" fill="#effcff" font-style="italic">офис «Волна»</text></svg><div class="info"><h3>Офис «Волна»</h3><span>240 м² · 2025</span></div></div><div class="proj wide reveal d2"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" fill="#0a303b"/><path d="M0 170c90-40 150 20 230-20s100-10 170 20" stroke="#4fe0c1" stroke-opacity=".35" fill="none"/><rect x="70" y="60" width="120" height="100" rx="50" fill="#2a7fff" opacity=".15"/><rect x="100" y="90" width="60" height="70" fill="#4fe0c1" opacity=".25"/><circle cx="300" cy="80" r="26" fill="#4fe0c1" opacity=".3"/><text x="30" y="195" font-family="Bodoni Moda" font-size="18" fill="#effcff" font-style="italic">апартаменты «Бриз»</text></svg><div class="info"><h3>Апартаменты «Бриз»</h3><span>86 м² · 2024</span></div></div></div>
+    </div>
+  </section>
+
+  <section class="wrap ba-section" id="transformation">
+    <div class="ba-grid">
+      <div class="ba reveal"><p class="eyebrow">03 / До и после</p><h2>Ванная<br>была<br><em>просто серой.</em></h2><p>Микроцемент, скрытый свет, латунь и камень. 7 дней работы — и маленькая комната стала местом для ритуала.</p><div class="spec"><span>ванная · 6,4 м²</span><span>срок · 7 дней</span></div></div>
+      <div class="reveal d1"><div class="ba" id="ba">
+        <div class="ba-layer ba-before"><svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-label="Ванная до"><rect width="800" height="500" fill="#7d8a88"/><rect x="35" y="35" width="730" height="400" fill="#a7b0ad"/><path d="M35 350h730" stroke="#899491" stroke-width="2"/><rect x="70" y="140" width="170" height="90" fill="#8f9b98" stroke="#788480"/><rect x="500" y="220" width="210" height="130" fill="#c3c9c5"/><rect x="520" y="200" width="170" height="26" fill="#d3d8d4"/><path d="M590 200v-60M560 140h60" stroke="#7f8b87" stroke-width="4"/><path d="M80 90l50 50M130 90l-50 50" stroke="#74807c" stroke-width="3"/><text x="35" y="470" font-family="Outfit" font-size="10" letter-spacing="3" fill="#59645f">ДО / СТАРАЯ ПЛИТКА</text></svg></div>
+        <div class="ba-layer ba-after"><svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-label="Ванная после"><defs><linearGradient id="nwba" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#124450"/><stop offset="1" stop-color="#071c24"/></linearGradient></defs><rect width="800" height="500" fill="url(#nwba)"/><rect x="35" y="35" width="730" height="400" fill="#0b303a"/><path d="M35 350h730" stroke="#4fe0c1" stroke-opacity=".35"/><rect x="70" y="120" width="210" height="180" fill="#123f49" stroke="#4fe0c1" stroke-opacity=".3"/><path d="M70 210h210M175 120v180" stroke="#4fe0c1" stroke-opacity=".2"/><rect x="500" y="230" width="210" height="120" rx="30" fill="#effcff" opacity=".12" stroke="#4fe0c1" stroke-opacity=".4"/><path d="M590 230v-75M560 155h60" stroke="#4fe0c1" stroke-width="2"/><circle cx="590" cy="140" r="14" fill="#4fe0c1" opacity=".4"/><path d="M100 380h600" stroke="#4fe0c1" stroke-opacity=".3"/><text x="35" y="470" font-family="Outfit" font-size="10" letter-spacing="3" fill="#4fe0c1">ПОСЛЕ / МИКРОЦЕМЕНТ И СВЕТ</text></svg></div>
+        <div class="ba-line"></div><div class="ba-knob">↔</div><input class="ba-range" type="range" min="0" max="100" value="55" aria-label="До и после"><span class="ba-tag before">до</span><span class="ba-tag after">после</span>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="calc" id="calc"><div class="wrap calc-grid">
+    <div class="calc-copy reveal"><p class="eyebrow">04 / Смета</p><h2>Стоимость<br><em>без тумана.</em></h2><p>Выберите площадь, формат и срок. Получите ориентир, а после замера зафиксируем смету в договоре.</p><div class="calc-list"><div><span>Замер и концепция</span><b>бесплатно</b></div><div><span>Дизайн-проект</span><b>от 4 000 ₽/м²</b></div><div><span>Гарантия</span><b>3 года</b></div></div></div>
+    <div class="panel reveal d1">
+      <div class="field"><label for="area">Площадь <output id="areav">104 м²</output></label><input id="area" type="range" min="25" max="350" value="104" data-calc></div>
+      <div class="field"><label>Формат</label><div class="seg"><label><input type="radio" name="pack" value="68000" checked data-calc>Ремонт</label><label><input type="radio" name="pack" value="92000" data-calc>Под ключ</label><label><input type="radio" name="pack" value="128000" data-calc>Резиденция</label></div></div>
+      <div class="field"><label>Срок</label><div class="seg"><label><input type="radio" name="time" value="0" checked data-calc>Стандарт</label><label><input type="radio" name="time" value=".12" data-calc>Быстро</label><label><input type="radio" name="time" value="-.08" data-calc>Спокойно</label></div></div>
+      <label class="switch"><span>Дизайн-проект и комплектация <small style="display:block;color:#8fb0ba">+ 4 000 ₽ / м²</small></span><input type="checkbox" id="design" data-calc checked></label>
+      <div class="total"><div><small>Ориентировочный бюджет</small><span style="font-size:7px;color:#8fb0ba" id="breakdown">104 м² × 92 000 ₽</span></div><strong id="price">0 ₽</strong></div>
+      <button class="btn" data-open-modal>Запросить смету</button><p class="fine">Расчёт не является офертой. Стоимость зависит от состояния объекта, материалов и инженерии.</p>
+    </div>
+  </div></section>
+</main>
+<footer id="contacts">
+  <div class="wrap"><div class="foot"><div><a class="logo" href="#top"><span class="logo-mark"></span><span class="logo-text">Новая волна<small>ремонт · отделка · среда</small></span></a><p>Производственный кооператив: ремонт квартир и коммерческих пространств, авторская отделка и комплектация.</p></div><div><h4>Связаться</h4><a href="https://2gis.ru/moscow/firm/70000001117760436" target="_blank" rel="noopener">Карточка и телефон в 2ГИС ↗</a><p style="margin-top:8px">Заявка на сайте — перезвоним<br>в рабочее время</p></div><div><h4>Адрес</h4><p>Москва, Энергетическая улица, 12 к2<br>Пн–Пт 10:00–19:00<br>по предварительной записи</p></div></div><div class="foot-bottom"><span>© <span id="year14">2026</span> Новая волна</span><span>Москва · ремонт и среда</span><a href="#top">Наверх ↑</a></div></div>
+</footer>
+<div class="modal" id="modal14" role="dialog" aria-modal="true"><div class="modal-back" data-close-modal></div><div class="modal-card"><button class="modal-close" data-close-modal aria-label="Закрыть">×</button><p class="eyebrow">Заявка на проект</p><h3>Начнём<br><em>с волны.</em></h3><p>Оставьте телефон — свяжемся, обсудим пространство и предложим время встречи.</p><form id="lead14" novalidate><input type="tel" id="phone14" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required><div class="form-error" id="err14"></div><button class="btn" type="submit">Отправить заявку</button><p class="fine">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p><div class="form-success" id="ok14">Спасибо! Свяжемся с вами в рабочее время.</div></form></div></div>
+<script>
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)],fmt=n=>new Intl.NumberFormat('ru-RU').format(Math.round(n));
+const hdr=$('#header');addEventListener('scroll',()=>{hdr.classList.toggle('scrolled',scrollY>20);$$('[data-parallax]').forEach(el=>{const r=el.getBoundingClientRect();el.style.transform=`translateY(${(r.top-innerHeight/2)*parseFloat(el.dataset.parallax)}px)`})},{passive:true});
+$('#mnav').addEventListener('click',()=>$('#menu').classList.toggle('open'));$$('#menu a').forEach(a=>a.addEventListener('click',()=>$('#menu').classList.remove('open')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.reveal').forEach(e=>io.observe(e));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,end=+el.dataset.count;let st=null;const tick=t=>{st??=t;const p=Math.min(1,(t-st)/1500);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);cio.unobserve(el)}),{threshold:.5});$$('[data-count]').forEach(e=>cio.observe(e));
+$$('[data-tilt]').forEach(card=>{card.addEventListener('pointermove',e=>{if(innerWidth<760)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(1000px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-4px)`});card.addEventListener('pointerleave',()=>card.style.transform='')});
+const ba=$('#ba'),range=$('#ba .ba-range');range.addEventListener('input',()=>ba.style.setProperty('--pos',range.value+'%'));
+const area=$('#area'),areav=$('#areav'),price=$('#price'),design=$('#design'),breakdown=$('#breakdown');
+function calc14(){const a=+area.value,pack=+$('input[name=pack]:checked').value,time=+$('input[name=time]:checked').value,d=design.checked?4000:0,total=a*(pack*(1+time)+d);areav.textContent=a+' м²';price.textContent=fmt(total)+' ₽';breakdown.textContent=`${a} м² × ${fmt(pack*(1+time))} ₽${d?' + проект':''}`}
+$$('[data-calc]').forEach(e=>e.addEventListener('input',calc14));calc14();
+const modal=$('#modal14'),phone=$('#phone14'),err=$('#err14'),form=$('#lead14');
+$$('[data-open-modal]').forEach(b=>b.addEventListener('click',()=>{modal.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>phone.focus(),200)}));
+$$('[data-close-modal]').forEach(b=>b.addEventListener('click',()=>{modal.classList.remove('open');document.body.style.overflow=''}));addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.remove('open');document.body.style.overflow=''}});
+phone.addEventListener('input',()=>{let d=phone.value.replace(/\D/g,'');if(!d){phone.value='';return}if(d[0]==='8')d='7'+d.slice(1);if(d[0]!=='7')d='7'+d;d=d.slice(0,11);let o='+7';if(d.length>1)o+=' ('+d.slice(1,4);if(d.length>=4)o+=') '+d.slice(4,7);if(d.length>=7)o+='-'+d.slice(7,9);if(d.length>=9)o+='-'+d.slice(9,11);phone.value=o});
+form.addEventListener('submit',e=>{e.preventDefault();if(phone.value.replace(/\D/g,'').length!==11){err.textContent='Введите номер полностью.';return}err.textContent='';form.querySelector('button[type=submit]').style.display='none';$('#ok14').classList.add('show')});$('#year14').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
