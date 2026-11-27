@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Арт&Факт — поверхность как интерфейс | декоративные фактуры Москва</title>
+<meta name="description" content="Арт&Факт — салон декоративных штукатурок и отделочных работ. Травертин, микроцемент, фреска, металл. Москва, Ленинский проспект, 85.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#070707; --void2:#0c0c0c; --panel:#111110; --bone:#ece5d8; --muted:#8e887c;
+  --acid:#d8ff5f; --gold:#c6a15b; --ice:#9deaff; --line:rgba(236,229,216,.16);
+  --display:"Syne",sans-serif; --serif:"Instrument Serif",Georgia,serif; --mono:"JetBrains Mono",monospace;
+  --ease:cubic-bezier(.19,1,.22,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--void);color:var(--bone);font-family:var(--display);line-height:1.45;overflow-x:hidden;cursor:none}
+body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.16;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:none;border:0;background:none}
+svg{display:block;max-width:100%}
+::selection{background:var(--acid);color:var(--void)}
+.af-shell{position:relative;z-index:2}
+.af-wrap{width:min(1340px,calc(100% - 80px));margin:0 auto;position:relative}
+.af-kicker{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--acid);font-weight:400}
+.af-muted{color:var(--muted)}
+.af-mono{font-family:var(--mono)}
+
+/* cursor */
+.af-cursor{position:fixed;left:0;top:0;width:44px;height:44px;border:1px solid rgba(236,229,216,.6);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .35s,height .35s,border-color .35s,background .35s;mix-blend-mode:difference;display:none}
+.af-cursor-dot{position:fixed;left:0;top:0;width:5px;height:5px;border-radius:50%;background:var(--acid);pointer-events:none;z-index:10000;transform:translate(-50%,-50%);display:none;box-shadow:0 0 12px var(--acid)}
+body.cursor-hover .af-cursor{width:76px;height:76px;border-color:var(--acid);background:rgba(216,255,95,.06)}
+body.cursor-press .af-cursor{width:28px;height:28px}
+#afTrail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9997;mix-blend-mode:screen;display:none}
+@media(pointer:fine){.af-cursor,.af-cursor-dot,#afTrail{display:block}}
+
+/* preloader */
+.af-preloader{position:fixed;inset:0;background:var(--void);z-index:10001;display:flex;flex-direction:column;justify-content:space-between;padding:28px 34px;transition:transform 1.1s var(--ease),visibility 1.1s}
+.af-preloader.done{transform:translateY(-100%);visibility:hidden}
+.af-pre-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.af-pre-core{position:absolute;inset:0;display:grid;place-items:center}
+.af-pre-logo{font-size:clamp(48px,9vw,128px);letter-spacing:-.06em;line-height:.8;font-weight:600}
+.af-pre-logo em{font-family:var(--serif);font-style:italic;color:var(--acid);font-weight:400}
+.af-pre-bottom{display:flex;justify-content:space-between;align-items:end;font-family:var(--mono);font-size:10px;letter-spacing:.1em}
+.af-pre-bar{height:1px;background:rgba(236,229,216,.15);width:min(300px,45vw);position:relative;overflow:hidden}
+.af-pre-bar span{position:absolute;inset:0;background:var(--acid);transform-origin:left;transform:scaleX(0)}
+.af-pre-num{font-size:22px;color:var(--acid)}
+
+/* header */
+.af-header{position:fixed;inset:0 0 auto;z-index:100;transition:background .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
+.af-header.scrolled{background:rgba(7,7,7,.72);backdrop-filter:blur(16px);border-color:var(--line)}
+.af-nav{height:86px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.af-logo{display:flex;align-items:center;gap:11px;font-size:19px;letter-spacing:-.04em;font-weight:600}
+.af-logo-mark{width:30px;height:30px;border:1px solid var(--acid);position:relative;display:grid;place-items:center}
+.af-logo-mark::before,.af-logo-mark::after{content:"";position:absolute;background:var(--acid)}
+.af-logo-mark::before{width:12px;height:1px}.af-logo-mark::after{width:1px;height:12px}
+.af-logo em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acid)}
+.af-menu{display:flex;gap:30px;font-size:11px;letter-spacing:.02em;color:#c7c0b4}
+.af-menu a{position:relative;padding:5px 0}
+.af-menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--acid);transition:width .35s var(--ease)}
+.af-menu a:hover::after{width:100%}
+.af-head-right{display:flex;align-items:center;gap:18px}
+.af-head-phone{font-family:var(--mono);font-size:9px;letter-spacing:.05em}
+.af-head-cta{font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:11px 14px;transition:.3s;background:transparent}
+.af-head-cta:hover{background:var(--acid);color:var(--void);border-color:var(--acid)}
+.af-burger{display:none;width:42px;height:42px;border:1px solid var(--line);place-items:center}
+.af-burger i{display:block;width:16px;height:1px;background:var(--bone);position:relative}
+.af-burger i::before,.af-burger i::after{content:"";position:absolute;left:0;width:16px;height:1px;background:var(--bone)}
+.af-burger i::before{top:-5px}.af-burger i::after{top:5px}
+
+/* hero */
+.af-hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;padding-top:120px}
+#afCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.9}
+.af-hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
+  radial-gradient(circle at 20% 50%,rgba(216,255,95,.08),transparent 30%),
+  radial-gradient(circle at 78% 35%,rgba(198,161,91,.08),transparent 26%),
+  linear-gradient(180deg,rgba(7,7,7,.2),rgba(7,7,7,.82) 88%)}
+.af-hero::after{content:"";position:absolute;inset:110px 0 0;z-index:1;pointer-events:none;opacity:.3;
+  background-image:linear-gradient(rgba(236,229,216,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(236,229,216,.06) 1px,transparent 1px);
+  background-size:80px 80px;mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.af-hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.5fr .5fr;gap:40px;align-items:end;padding-bottom:42px}
+.af-hero-kicker{display:flex;align-items:center;gap:12px;margin-bottom:22px}.af-hero-kicker span{width:36px;height:1px;background:var(--acid)}
+.af-title{font-size:clamp(64px,11.4vw,178px);line-height:.77;letter-spacing:-.075em;font-weight:600;text-transform:uppercase}
+.af-title .af-line{display:block;overflow:hidden}
+.af-title .af-line > span{display:block}
+.af-title em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;color:var(--acid);letter-spacing:-.04em}
+.af-title .af-outline{color:transparent;-webkit-text-stroke:1px rgba(236,229,216,.6)}
+.af-hero-side{padding-bottom:8px}
+.af-hero-side p{font-size:13px;line-height:1.8;color:#b7b0a4;max-width:360px;margin-bottom:26px}
+.af-hero-stats{display:flex;gap:24px;margin-top:30px;border-top:1px solid var(--line);padding-top:16px;flex-wrap:wrap}
+.af-hero-stats div{font-family:var(--mono);font-size:7px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.af-hero-stats b{display:block;font-family:var(--display);font-size:23px;letter-spacing:-.03em;color:var(--bone);font-weight:500;margin-bottom:2px}
+.af-hero-stats b span{color:var(--acid)}
+.af-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.af-magnetic{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 28px;border:1px solid var(--acid);background:var(--acid);color:var(--void);font-family:var(--mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;overflow:hidden;will-change:transform;isolation:isolate;white-space:nowrap;min-width:max-content}
+.af-magnetic::before{content:"";position:absolute;inset:0;background:var(--void);transform:translateY(101%);transition:transform .45s var(--ease);z-index:0}
+.af-magnetic:hover::before{transform:none}.af-magnetic:hover{color:var(--acid)}
+.af-magnetic span{position:relative;z-index:1;pointer-events:none;display:flex;align-items:center;gap:10px}
+.af-ghost{display:inline-flex;align-items:center;min-height:58px;padding:0 22px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--line);color:#c7c0b4;transition:.3s}.af-ghost:hover{color:var(--bone);border-color:var(--acid)}
+.af-scroll-cue{position:absolute;right:34px;bottom:112px;z-index:2;writing-mode:vertical-rl;font-family:var(--mono);font-size:7px;letter-spacing:.2em;text-transform:uppercase;color:#6f6a60;display:flex;align-items:center;gap:11px}
+.af-scroll-cue::after{content:"";width:1px;height:44px;background:linear-gradient(var(--acid),transparent)}
+.af-marquee{position:relative;z-index:3;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:rgba(7,7,7,.55);backdrop-filter:blur(10px)}
+.af-marquee-track{display:flex;width:max-content;animation:afScroll 28s linear infinite;will-change:transform}
+.af-marquee-track span{display:flex;align-items:center;gap:26px;padding:16px 0;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#bbb3a6;white-space:nowrap}
+.af-marquee-track i{display:block;width:5px;height:5px;background:var(--acid);border-radius:50%;box-shadow:0 0 10px var(--acid);margin:0 26px}
+@keyframes afScroll{to{transform:translateX(-50%)}}
+.af-marquee:hover .af-marquee-track{animation-play-state:paused}
+
+/* shared section */
+.af-section{position:relative;padding:130px 0}
+.af-eyebrow{display:flex;align-items:center;gap:11px;font-family:var(--mono);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.af-eyebrow::before{content:"";width:22px;height:1px;background:var(--gold)}
+.af-reveal{will-change:transform,opacity}
+
+/* intro */
+.af-intro{background:var(--void);border-bottom:1px solid var(--line);overflow:hidden}
+.af-intro-grid{display:grid;grid-template-columns:240px 1fr;gap:50px;align-items:start}
+.af-intro-aside{font-family:var(--mono);font-size:8px;line-height:2;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);position:sticky;top:130px}
+.af-intro-aside b{display:block;color:var(--acid);font-weight:400;margin-bottom:14px}
+.af-intro-statement{font-size:clamp(38px,5.4vw,80px);line-height:1.02;letter-spacing:-.055em;font-weight:500;max-width:1000px}
+.af-intro-statement .af-word{display:inline-block;margin-right:.18em;color:#5f5b53;transition:color .4s}
+.af-intro-statement em{font-family:var(--serif);font-style:italic;color:var(--acid);font-weight:400}
+.af-intro-bottom{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:80px;padding-top:24px;border-top:1px solid var(--line)}
+.af-intro-bottom p{font-size:12px;line-height:1.8;color:#948d81;max-width:400px}
+.af-intro-bottom .af-mono{font-size:8px;line-height:2;letter-spacing:.08em;color:#6d685f;text-transform:uppercase}
+.af-intro-bottom .af-mono b{color:var(--bone);font-weight:400}
+
+/* materials horizontal */
+.af-materials{background:var(--void2);position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.af-materials::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 70% 40%,rgba(198,161,91,.08),transparent 50%)}
+.af-pin{min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:88px 0 56px;position:relative;z-index:1}
+.af-materials-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px}
+.af-materials-head h2{font-size:clamp(34px,4.2vw,58px);line-height:1;letter-spacing:-.05em;font-weight:500}
+.af-materials-head h2 em{font-family:var(--serif);font-style:italic;color:var(--gold);font-weight:400}
+.af-materials-head p{max-width:280px;font-family:var(--mono);font-size:8px;line-height:1.9;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+.af-track{display:flex;gap:18px;padding:0 max(40px,calc((100vw - 1340px)/2));width:max-content;will-change:transform}
+.af-mat{flex:0 0 auto;width:min(38vw,500px);position:relative}
+.af-mat-tilt{position:relative;border:1px solid var(--line);background:var(--panel);padding:12px;transform-style:preserve-3d;will-change:transform;overflow:hidden}
+.af-mat-tilt::after{content:"";position:absolute;inset:0;background:linear-gradient(130deg,rgba(255,255,255,.11),transparent 35%);opacity:0;transition:opacity .4s;pointer-events:none}
+.af-mat-tilt:hover::after{opacity:1}
+.af-mat-art{aspect-ratio:1.25/1;position:relative;overflow:hidden;background:#222}
+.af-mat-art svg{width:100%;height:100%;transition:transform 1.1s var(--ease)}
+.af-mat:hover .af-mat-art svg{transform:scale(1.045)}
+.af-mat-no{position:absolute;top:14px;left:14px;z-index:2;font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--bone);background:rgba(7,7,7,.55);backdrop-filter:blur(6px);padding:5px 7px}
+.af-mat-tag{position:absolute;top:14px;right:14px;z-index:2;font-family:var(--mono);font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:var(--acid)}
+.af-mat-data{padding:18px 6px 8px;transform:translateZ(18px)}
+.af-mat-data h3{font-size:26px;line-height:1;letter-spacing:-.04em;font-weight:500;margin-bottom:7px}
+.af-mat-data p{font-size:10px;line-height:1.65;color:#989185;max-width:300px}
+.af-mat-spec{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:11px;margin-top:16px;font-family:var(--mono);font-size:6px;letter-spacing:.08em;text-transform:uppercase;color:#6f6a60}
+.af-mat-spec b{color:var(--gold);font-weight:400}
+.af-progress{height:1px;background:var(--line);margin-top:30px;position:relative;overflow:hidden}
+.af-progress span{display:block;height:100%;width:100%;background:var(--acid);transform:scaleX(.1);transform-origin:left;transition:transform .25s}
+.af-materials-foot{display:flex;justify-content:space-between;margin-top:12px;font-family:var(--mono);font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:#6f6a60}
+
+/* projects */
+.af-projects{background:var(--void);border-bottom:1px solid var(--line);overflow:hidden}
+.af-proj-head{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;margin-bottom:50px}
+.af-proj-head h2{font-size:clamp(40px,5.2vw,78px);line-height:.94;letter-spacing:-.06em;font-weight:500}
+.af-proj-head h2 em{font-family:var(--serif);font-style:italic;color:var(--acid);font-weight:400}
+.af-proj-head p{font-size:12px;line-height:1.8;color:var(--muted);max-width:350px;justify-self:end}
+.af-proj-body{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:start}
+.af-proj-list{border-top:1px solid var(--line)}
+.af-proj-item{width:100%;display:grid;grid-template-columns:40px 1fr auto;gap:16px;align-items:start;text-align:left;padding:24px 0;border-bottom:1px solid var(--line);position:relative;overflow:hidden;transition:padding .35s var(--ease)}
+.af-proj-item::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(216,255,95,.08),transparent 70%);transform:translateX(-101%);transition:transform .45s var(--ease)}
+.af-proj-item:hover::before,.af-proj-item.active::before{transform:none}
+.af-proj-item:hover,.af-proj-item.active{padding-left:10px}
+.af-proj-item .no{font-family:var(--mono);font-size:8px;color:var(--gold);padding-top:6px}
+.af-proj-item h3{font-size:clamp(24px,2.7vw,38px);line-height:1;letter-spacing:-.045em;font-weight:500;margin-bottom:6px}
+.af-proj-item small{font-family:var(--mono);font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:#777166;display:block}
+.af-proj-item .arr{font-family:var(--mono);font-size:14px;color:#69645b;transition:.3s}.af-proj-item:hover .arr,.af-proj-item.active .arr{color:var(--acid);transform:translate(3px,-3px)}
+.af-stage{position:relative;aspect-ratio:4/3;border:1px solid var(--line);overflow:hidden;background:#10100f;perspective:1200px}
+.af-stage-inner{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.af-scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .65s var(--ease),visibility .65s;transform:scale(1.03)}
+.af-scene.active{opacity:1;visibility:visible;transform:none}
+.af-scene svg{width:100%;height:100%}
+.af-stage-label{position:absolute;left:16px;bottom:16px;z-index:2;background:rgba(7,7,7,.7);backdrop-filter:blur(8px);border:1px solid var(--line);padding:8px 10px;font-family:var(--mono);font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:var(--bone)}
+.af-stage::after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid rgba(236,229,216,.08);margin:9px}
+
+/* quote strip */
+.af-quote{padding:110px 0;background:var(--void2);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.af-quote blockquote{font-size:clamp(34px,4.7vw,68px);line-height:1.06;letter-spacing:-.055em;max-width:1080px;font-weight:400;position:relative;z-index:2}
+.af-quote blockquote em{font-family:var(--serif);font-style:italic;color:var(--gold);font-weight:400}
+.af-quote small{display:block;margin-top:30px;font-family:var(--mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#6f6a60}
+
+/* calculator */
+.af-calc{background:var(--void);position:relative;overflow:hidden}
+.af-calc::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(216,255,95,.08),transparent 65%);right:-180px;top:10%;pointer-events:none}
+.af-calc-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start;position:relative;z-index:1}
+.af-calc-copy h2{font-size:clamp(38px,4.6vw,64px);line-height:.98;letter-spacing:-.055em;font-weight:500;margin:18px 0}
+.af-calc-copy h2 em{font-family:var(--serif);font-style:italic;color:var(--acid);font-weight:400}
+.af-calc-copy p{font-size:12px;line-height:1.8;color:var(--muted);max-width:360px}
+.af-calc-facts{margin-top:34px;border-top:1px solid var(--line)}
+.af-calc-facts div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:7px;letter-spacing:.06em;text-transform:uppercase;color:#7f796e}
+.af-calc-facts b{color:var(--bone);font-weight:400}
+.af-calc-panel{background:rgba(236,229,216,.035);border:1px solid var(--line);padding:32px;backdrop-filter:blur(16px);position:relative}
+.af-calc-panel::before{content:"";position:absolute;top:-1px;left:-1px;width:44px;height:44px;border-top:1px solid var(--acid);border-left:1px solid var(--acid)}
+.af-field{margin-bottom:24px}
+.af-field label{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:#8d877b;margin-bottom:11px}
+.af-field output{font-family:var(--mono);font-size:11px;color:var(--acid);letter-spacing:0}
+.af-tech{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.af-tech button{border:1px solid var(--line);padding:12px 4px;text-align:center;font-family:var(--mono);font-size:7px;letter-spacing:.04em;text-transform:uppercase;color:#aaa397;transition:.25s;background:transparent}
+.af-tech button:hover{border-color:var(--gold);color:var(--bone)}
+.af-tech button.active{background:var(--acid);border-color:var(--acid);color:var(--void)}
+input[type=range]{width:100%;-webkit-appearance:none;height:1px;background:#3a382f;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--acid);border:4px solid var(--void);box-shadow:0 0 0 1px var(--acid);cursor:none}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--acid);border:4px solid var(--void);cursor:none}
+.af-switch{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);padding:14px 0;font-size:10px;color:#a49d91}
+.af-switch small{display:block;font-family:var(--mono);font-size:6px;letter-spacing:.04em;color:#736d63;margin-top:2px}
+.af-switch input{appearance:none;width:42px;height:22px;border-radius:20px;background:#35332b;position:relative;cursor:none;transition:.25s;flex:0 0 auto}
+.af-switch input::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:var(--bone);top:3px;left:3px;transition:.25s}
+.af-switch input:checked{background:var(--acid)}.af-switch input:checked::after{left:23px;background:var(--void)}
+.af-total{border-top:1px solid var(--acid);margin-top:16px;padding-top:18px;display:flex;justify-content:space-between;align-items:end;gap:15px}
+.af-total small{font-family:var(--mono);font-size:6px;letter-spacing:.1em;text-transform:uppercase;color:#837d71;display:block;margin-bottom:5px}
+.af-total strong{font-family:var(--mono);font-size:clamp(26px,3.6vw,38px);font-weight:400;line-height:1;color:var(--acid);white-space:nowrap;letter-spacing:-.04em}
+.af-total strong span{font-size:.6em}
+.af-calc-panel .af-magnetic{width:100%;margin-top:18px;justify-content:center}
+.af-fine{font-family:var(--mono);font-size:6px;line-height:1.7;color:#6d685f;margin-top:9px}
+
+/* contact */
+.af-contact{padding:120px 0 0;background:var(--void2);border-top:1px solid var(--line);position:relative;overflow:hidden}
+.af-contact::before{content:"";position:absolute;width:800px;height:800px;border:1px solid rgba(236,229,216,.08);border-radius:50%;right:-260px;top:-350px}
+.af-contact-top{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:end;padding-bottom:80px;position:relative;z-index:1}
+.af-contact h2{font-size:clamp(52px,8vw,120px);line-height:.82;letter-spacing:-.075em;font-weight:600;text-transform:uppercase}
+.af-contact h2 em{font-family:var(--serif);font-style:italic;text-transform:none;color:var(--acid);font-weight:400}
+.af-contact-copy p{font-size:12px;line-height:1.8;color:var(--muted);max-width:340px;margin-bottom:24px}
+.af-contact-card{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0;display:flex;justify-content:space-between;gap:16px;align-items:end}
+.af-contact-card .af-mono{font-size:8px;line-height:1.9;color:#817a6e;text-transform:uppercase;letter-spacing:.06em}
+.af-contact-card .af-mono b{display:block;color:var(--bone);font-weight:400;font-size:11px;text-transform:none;letter-spacing:.02em;margin-top:4px}
+.af-contact-card a{font-family:var(--mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--acid);border-bottom:1px solid rgba(216,255,95,.4);padding-bottom:2px}
+.af-footer{padding:28px 0 24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;align-items:center;font-family:var(--mono);font-size:7px;letter-spacing:.06em;text-transform:uppercase;color:#635e55;position:relative;z-index:1}
+.af-footer a:hover{color:var(--bone)}
+
+/* drawer */
+.af-drawer-back{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:.4s}
+.af-drawer-back.open{opacity:1;visibility:visible}
+.af-drawer{position:fixed;z-index:201;top:0;right:0;bottom:0;width:min(480px,100%);background:#0c0c0b;border-left:1px solid rgba(216,255,95,.28);padding:34px;transform:translateX(104%);transition:transform .8s var(--ease);overflow-y:auto}
+.af-drawer.open{transform:none}
+.af-drawer-close{position:absolute;right:20px;top:20px;width:36px;height:36px;border:1px solid var(--line);display:grid;place-items:center;font-family:var(--mono);font-size:15px;color:var(--bone);transition:.25s}
+.af-drawer-close:hover{border-color:var(--acid);color:var(--acid)}
+.af-drawer .af-kicker{margin-bottom:14px;display:block}
+.af-drawer h3{font-size:clamp(32px,4vw,44px);line-height:.98;letter-spacing:-.05em;font-weight:500;margin-bottom:12px}
+.af-drawer h3 em{font-family:var(--serif);font-style:italic;color:var(--acid);font-weight:400}
+.af-drawer > p{font-size:11px;line-height:1.75;color:#918a7e;max-width:340px;margin-bottom:26px}
+.af-drawer form{display:flex;flex-direction:column;gap:0}
+.af-drawer label{font-family:var(--mono);font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:#7f796e;margin-bottom:6px;display:block}
+.af-drawer input,.af-drawer select{width:100%;border:0;border-bottom:1px solid #333128;background:transparent;padding:12px 0;font-family:var(--mono);font-size:14px;color:var(--bone);outline:none;margin-bottom:18px;border-radius:0}
+.af-drawer input:focus,.af-drawer select:focus{border-color:var(--acid)}
+.af-drawer select{color:#bdb6aa}
+.af-drawer select option{background:#111;color:var(--bone)}
+.af-drawer .af-magnetic{width:100%;margin-top:4px}
+.af-form-error{font-family:var(--mono);font-size:8px;color:#ff9b7d;min-height:16px;margin-top:4px}
+.af-form-success{display:none;font-family:var(--mono);font-size:9px;line-height:1.7;color:var(--acid);padding:14px;border:1px solid rgba(216,255,95,.28);margin-top:8px}
+.af-form-success.show{display:block}
+.af-drawer-fine{font-family:var(--mono);font-size:6px;line-height:1.7;color:#656057;margin-top:12px}
+body.drawer-open{overflow:hidden}
+
+/* responsive */
+@media(max-width:1100px){
+  .af-wrap{width:min(100% - 48px,800px)}
+  .af-menu{display:none}
+  .af-menu.mobile-open{display:flex;position:fixed;left:16px;right:16px;top:78px;z-index:90;background:#0c0c0b;border:1px solid var(--line);padding:24px;flex-direction:column;gap:17px;box-shadow:0 25px 60px rgba(0,0,0,.45)}
+  .af-menu.mobile-open a{font-size:18px;letter-spacing:-.02em;color:var(--bone)}
+  .af-burger{display:grid}
+  .af-head-phone{display:none}
+  .af-hero-inner,.af-intro-grid,.af-proj-body,.af-calc-grid,.af-contact-top{grid-template-columns:1fr;gap:34px}
+  .af-title{font-size:clamp(56px,14vw,108px)}
+  .af-hero-side{max-width:520px}
+  .af-intro-aside{position:relative;top:0;max-width:260px}
+  .af-proj-head{grid-template-columns:1fr;gap:18px}
+  .af-proj-head p{justify-self:start}
+  .af-stage{max-width:660px}
+  .af-calc-copy{max-width:540px}
+  .af-contact-top{padding-bottom:50px}
+  .af-scroll-cue{display:none}
+  .af-pin{height:auto;min-height:0;padding:80px 0 40px}
+  .af-track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:none}
+  .af-track::-webkit-scrollbar{display:none}
+  .af-mat{width:min(78vw,480px);scroll-snap-align:start}
+  .af-materials-foot{display:none}
+}
+@media(max-width:720px){
+  .af-wrap{width:calc(100% - 30px)}
+  .af-header .af-nav{height:72px}
+  .af-head-cta{padding:9px 10px;font-size:7px}
+  .af-hero{padding-top:100px}
+  .af-title{font-size:clamp(38px,11vw,60px);line-height:.82;letter-spacing:-.075em}
+  .af-menu.mobile-open{display:flex;position:fixed;left:16px;right:16px;top:78px;z-index:90;background:#0c0c0b;border:1px solid var(--line);padding:24px;flex-direction:column;gap:17px;box-shadow:0 25px 60px rgba(0,0,0,.45)}
+  .af-menu.mobile-open a{font-size:18px;letter-spacing:-.02em;color:var(--bone)}
+  .af-menu.mobile-open a::after{display:none}
+  .af-hero-inner{padding-bottom:28px}
+  .af-hero-stats{gap:16px}
+  .af-hero-stats b{font-size:19px}
+  .af-magnetic{min-height:52px;padding:0 20px;font-size:8px}
+  .af-section{padding:80px 0}
+  .af-intro-bottom{grid-template-columns:1fr;gap:20px;margin-top:46px}
+  .af-intro-statement{font-size:clamp(32px,8.6vw,48px)}
+  .af-materials-head{display:block}
+  .af-materials-head p{margin-top:16px;max-width:330px}
+  .af-mat{width:82vw}
+  .af-proj-item{grid-template-columns:26px 1fr auto;gap:10px;padding:18px 0}
+  .af-proj-item h3{font-size:25px}
+  .af-tech{grid-template-columns:1fr 1fr}
+  .af-calc-panel,.af-drawer{padding:22px}
+  .af-total strong{font-size:26px}
+  .af-contact h2{font-size:clamp(48px,15vw,76px)}
+  .af-contact-card{display:block}
+  .af-contact-card a{display:inline-block;margin-top:10px}
+  .af-footer{flex-direction:column;align-items:start;gap:7px}
+  .af-preloader{padding:20px}
+  body{cursor:auto}
+  button{cursor:pointer}
+  .af-cursor,.af-cursor-dot,#afTrail{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<div class="af-preloader" id="afPreloader">
+  <div class="af-pre-top"><span>Art&Fakt / Material Lab</span><span>Moscow · 55.7075° N</span></div>
+  <div class="af-pre-core"><div class="af-pre-logo">ART<em>&</em>FAKT</div></div>
+  <div class="af-pre-bottom"><div class="af-pre-bar"><span id="afPreBar"></span></div><div class="af-pre-num"><span id="afPreNum">0</span>%</div></div>
+</div>
+
+<canvas id="afTrail" aria-hidden="true"></canvas>
+<div class="af-cursor" id="afCursor" aria-hidden="true"></div>
+<div class="af-cursor-dot" id="afCursorDot" aria-hidden="true"></div>
+
+<header class="af-header" id="afHeader">
+  <div class="af-wrap af-nav">
+    <a href="#afTop" class="af-logo" aria-label="Арт&Факт — на главную">
+      <span class="af-logo-mark"></span>
+      <span>Арт<em>&</em>Факт</span>
+    </a>
+    <nav class="af-menu" aria-label="Навигация">
+      <a href="#afManifesto">Манифест</a>
+      <a href="#afMaterials">Фактуры</a>
+      <a href="#afProjects">Проекты</a>
+      <a href="#afCalculator">Смета</a>
+      <a href="#afContact">Контакты</a>
+    </nav>
+    <div class="af-head-right">
+      <a class="af-head-phone" href="tel:+79338983113">+7-933-898-31-13</a>
+      <button class="af-head-cta" data-drawer>Образец</button>
+      <button class="af-burger" id="afBurger" aria-label="Меню"><i></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="af-shell" id="afTop">
+<main>
+  <section class="af-hero" aria-label="Арт&Факт — поверхность как интерфейс">
+    <canvas id="afCanvas" aria-hidden="true"></canvas>
+    <div class="af-wrap af-hero-inner">
+      <div>
+        <div class="af-hero-kicker af-reveal"><span></span><p class="af-kicker">Ленинский 85 · лаборатория фактур</p></div>
+        <h1 class="af-title" aria-label="Поверхность как интерфейс">
+          <span class="af-line"><span>Поверхность</span></span>
+          <span class="af-line"><span><em>как</em> интерфейс</span></span>
+        </h1>
+        <div class="af-hero-stats af-reveal">
+          <div><b><span data-af-count="14">0</span></b>лет с материалом</div>
+          <div><b><span data-af-count="380">0</span>+</b>объектов</div>
+          <div><b><span data-af-count="120">0</span></b>образцов в шоуруме</div>
+        </div>
+      </div>
+      <div class="af-hero-side af-reveal">
+        <p>Травертин, микроцемент, фреска и окисленный металл. Мы проектируем поверхности, которые меняются со светом — и с вами.</p>
+        <div class="af-actions">
+          <button class="af-magnetic" data-drawer data-magnetic><span>Запросить образец <b>↗</b></span></button>
+          <a class="af-ghost" href="#afMaterials">Смотреть палитру</a>
+        </div>
+      </div>
+    </div>
+    <div class="af-scroll-cue">scroll to decode</div>
+    <div class="af-marquee" aria-hidden="true">
+      <div class="af-marquee-track">
+        <span>травертин <i></i> микроцемент <i></i> фреска <i></i> металл <i></i> авторская фактура <i></i> шоурум на Ленинском <i></i> </span>
+        <span>травертин <i></i> микроцемент <i></i> фреска <i></i> металл <i></i> авторская фактура <i></i> шоурум на Ленинском <i></i> </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="af-intro af-section" id="afManifesto">
+    <div class="af-wrap">
+      <div class="af-intro-grid">
+        <aside class="af-intro-aside af-reveal"><b>01 / Манифест</b>Арт&Факт<br>Москва, Ленинский проспект, 85<br>с 2011 года<br><br>материал · свет · тактильность</aside>
+        <div>
+          <h2 class="af-intro-statement" id="afStatement">
+            Стена — это не фон. Это первый <em>интерфейс</em>, с которым вы взаимодействуете каждое утро. Она может быть холодной. Или <em>живой.</em>
+          </h2>
+          <div class="af-intro-bottom af-reveal">
+            <p>Мы работаем не с цветом, а с глубиной. Слои пигмента, минеральная крошка, воск и металл дают поверхности память — она стареет красиво и остаётся единственной в своём роде.</p>
+            <div class="af-mono"><b>01</b> — авторская разработка<br><b>02</b> — выкрасы на объекте<br><b>03</b> — монтаж без швов<br><b>04</b> — сервис и обновление</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="af-materials" id="afMaterials" aria-label="Палитра фактур">
+    <div class="af-pin">
+      <div class="af-materials-head af-wrap">
+        <div><p class="af-eyebrow">02 / Палитра</p><h2 style="margin-top:12px">Четыре <em>состояния</em><br>материи.</h2></div>
+        <p>Один свет — четыре характера. Выберите поверхность, которая будет работать с вашим пространством.</p>
+      </div>
+      <div class="af-track" id="afTrack">
+        <article class="af-mat">
+          <div class="af-mat-tilt" data-tilt data-tilt-max="7" data-tilt-speed="700" data-tilt-glare data-tilt-max-glare=".18">
+            <div class="af-mat-art">
+              <span class="af-mat-no">01 / travertine</span><span class="af-mat-tag">камень</span>
+              <svg viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-label="Фактура травертина">
+                <defs><linearGradient id="afT" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#cbb79a"/><stop offset=".5" stop-color="#a98d6d"/><stop offset="1" stop-color="#715a44"/></linearGradient><filter id="afN"><feTurbulence baseFrequency=".026" numOctaves="4" seed="8"/><feColorMatrix values="0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .5 0"/></filter></defs>
+                <rect width="600" height="480" fill="url(#afT)"/><rect width="600" height="480" filter="url(#afN)" opacity=".75"/>
+                <path d="M0 110c120-40 190 30 300 0s210-40 300 10M0 230c100-45 230 30 335 0s180-25 265 5M0 350c140-40 210 30 330 5s170-30 270 0" stroke="#ecdfcc" stroke-opacity=".28" stroke-width="2" fill="none"/>
+                <circle cx="430" cy="115" r="92" fill="#e1cfb4" opacity=".1"/>
+              </svg>
+            </div>
+            <div class="af-mat-data"><h3>Травертин</h3><p>Тёплый камень с порами, в которых живёт свет. Для стен, ванных и каминных зон.</p><div class="af-mat-spec"><span>слой <b>2–3</b></span><span>от <b>6 200 ₽/м²</b></span></div></div>
+          </div>
+        </article>
+        <article class="af-mat">
+          <div class="af-mat-tilt" data-tilt data-tilt-max="7" data-tilt-speed="700" data-tilt-glare data-tilt-max-glare=".18">
+            <div class="af-mat-art">
+              <span class="af-mat-no">02 / microcement</span><span class="af-mat-tag">шёлк</span>
+              <svg viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-label="Фактура микроцемента">
+                <defs><linearGradient id="afM" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9da79b"/><stop offset=".55" stop-color="#5e6b60"/><stop offset="1" stop-color="#303b33"/></linearGradient><filter id="afN2"><feTurbulence baseFrequency=".012" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 .4 0 0 0 0 .45 0 0 0 0 .38 0 0 0 .4 0"/></filter></defs>
+                <rect width="600" height="480" fill="url(#afM)"/><rect width="600" height="480" filter="url(#afN2)" opacity=".8"/>
+                <path d="M-30 140c140 70 250-60 390 20s160 50 260-10M-20 330c160-50 260 80 420 10s150-30 230-20" stroke="#e2e5d8" stroke-opacity=".2" stroke-width="2" fill="none"/>
+                <circle cx="180" cy="240" r="150" fill="#1e2821" opacity=".14"/>
+              </svg>
+            </div>
+            <div class="af-mat-data"><h3>Микроцемент</h3><p>Бесшовная матовая поверхность. Идеальна для сложных геометрий и «парящих» объёмов.</p><div class="af-mat-spec"><span>слой <b>1,5–2</b></span><span>от <b>5 400 ₽/м²</b></span></div></div>
+          </div>
+        </article>
+        <article class="af-mat">
+          <div class="af-mat-tilt" data-tilt data-tilt-max="7" data-tilt-speed="700" data-tilt-glare data-tilt-max-glare=".18">
+            <div class="af-mat-art">
+              <span class="af-mat-no">03 / fresco</span><span class="af-mat-tag">пигмент</span>
+              <svg viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-label="Фактура фрески">
+                <defs><linearGradient id="afF" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d3b99b"/><stop offset=".5" stop-color="#b6785a"/><stop offset="1" stop-color="#6f4332"/></linearGradient><filter id="afN3"><feTurbulence baseFrequency=".045" numOctaves="5" seed="11"/><feColorMatrix values="0 0 0 0 .4 0 0 0 0 .23 0 0 0 0 .14 0 0 0 .5 0"/></filter></defs>
+                <rect width="600" height="480" fill="url(#afF)"/><rect width="600" height="480" filter="url(#afN3)" opacity=".7"/>
+                <path d="M80 420c-30-130 40-230 50-350M210 440c-10-120 80-210 50-330M350 430c40-140-30-190 20-300M480 440c20-150-40-220 30-330" stroke="#f0d7bb" stroke-opacity=".17" stroke-width="3" fill="none"/>
+                <circle cx="430" cy="120" r="70" fill="#f6e1c2" opacity=".14"/>
+              </svg>
+            </div>
+            <div class="af-mat-data"><h3>Фреска</h3><p>Слои пигмента, будто найденные во времени. Каждый участок уникален — повторить невозможно.</p><div class="af-mat-spec"><span>слой <b>3–5</b></span><span>от <b>7 800 ₽/м²</b></span></div></div>
+          </div>
+        </article>
+        <article class="af-mat">
+          <div class="af-mat-tilt" data-tilt data-tilt-max="7" data-tilt-speed="700" data-tilt-glare data-tilt-max-glare=".18">
+            <div class="af-mat-art">
+              <span class="af-mat-no">04 / metal</span><span class="af-mat-tag">окисление</span>
+              <svg viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-label="Фактура металла">
+                <defs><linearGradient id="afL" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d8b57c"/><stop offset=".45" stop-color="#8d683e"/><stop offset="1" stop-color="#3c2d1f"/></linearGradient><filter id="afN4"><feTurbulence baseFrequency=".06" numOctaves="4" seed="6"/><feColorMatrix values="0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .18 0 0 0 .45 0"/></filter></defs>
+                <rect width="600" height="480" fill="url(#afL)"/><rect width="600" height="480" filter="url(#afN4)" opacity=".55"/>
+                <path d="M0 140c160-60 220 50 350 0s190-30 250 20M0 300c150 40 250-40 370 0s160 30 230 0" stroke="#f5d9a0" stroke-opacity=".28" stroke-width="2" fill="none"/>
+                <circle cx="210" cy="190" r="95" fill="#ffe4ab" opacity=".09"/>
+              </svg>
+            </div>
+            <div class="af-mat-data"><h3>Металл</h3><p>Бронза, латунь и окисление. Поверхность, которая живёт со светом и меняет тон в течение дня.</p><div class="af-mat-spec"><span>слой <b>2–4</b></span><span>от <b>9 100 ₽/м²</b></span></div></div>
+          </div>
+        </article>
+      </div>
+      <div class="af-wrap">
+        <div class="af-progress"><span id="afProgress"></span></div>
+        <div class="af-materials-foot"><span>01 — 04 / material library</span><span>листайте, чтобы открыть палитру →</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="af-projects af-section" id="afProjects">
+    <div class="af-wrap">
+      <div class="af-proj-head">
+        <div><p class="af-eyebrow af-reveal">03 / Проекты</p><h2 class="af-reveal" style="margin-top:14px">Материя<br>в <em>масштабе.</em></h2></div>
+        <p class="af-reveal">Три пространства, где поверхность стала главным архитектурным элементом. Наведите на проект, чтобы увидеть фрагмент.</p>
+      </div>
+      <div class="af-proj-body">
+        <div class="af-proj-list" role="tablist" aria-label="Проекты">
+          <button class="af-proj-item active" data-proj="0" role="tab" aria-selected="true">
+            <span class="no">01</span><span><h3>Дом на Яузе</h3><small>частная резиденция · 210 м² · 2026</small></span><span class="arr">↗</span>
+          </button>
+          <button class="af-proj-item" data-proj="1" role="tab" aria-selected="false">
+            <span class="no">02</span><span><h3>Бар Micro</h3><small>HoReCa · 96 м² · 2025</small></span><span class="arr">↗</span>
+          </button>
+          <button class="af-proj-item" data-proj="2" role="tab" aria-selected="false">
+            <span class="no">03</span><span><h3>Спальня Fresco</h3><small>частный интерьер · 34 м² · 2024</small></span><span class="arr">↗</span>
+          </button>
+        </div>
+        <div class="af-stage" id="afStage">
+          <div class="af-stage-inner" id="afStageInner">
+            <div class="af-scene active" data-scene="0">
+              <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-label="Дом на Яузе — травертин">
+                <defs><linearGradient id="afP1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c8b394"/><stop offset="1" stop-color="#6f5a44"/></linearGradient><linearGradient id="afP1b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3a2d21"/><stop offset="1" stop-color="#17110c"/></linearGradient></defs>
+                <rect width="800" height="600" fill="#1a1712"/><rect x="40" y="40" width="720" height="470" fill="url(#afP1)"/><path d="M40 410h720" stroke="#e8d6bd" stroke-opacity=".35" stroke-width="2"/>
+                <path d="M120 410V210c0-80 60-120 130-120s130 40 130 120v200" fill="url(#afP1b)" opacity=".75" stroke="#e8d6bd" stroke-opacity=".25"/>
+                <rect x="170" y="270" width="160" height="140" fill="#0c0a08" opacity=".55"/><rect x="196" y="300" width="108" height="110" fill="#c6a15b" opacity=".18"/>
+                <rect x="450" y="300" width="220" height="110" rx="8" fill="#e5d3bb" opacity=".18"/><rect x="466" y="282" width="188" height="25" rx="12" fill="#e5d3bb" opacity=".3"/>
+                <circle cx="620" cy="190" r="55" fill="#d8ff5f" opacity=".13"/><path d="M620 245v80" stroke="#c6a15b" stroke-width="2"/>
+                <circle cx="460" cy="140" r="38" fill="#e5d3bb" opacity=".12"/>
+                <path d="M80 510h640" stroke="#e8d6bd" stroke-opacity=".25"/>
+              </svg>
+              <span class="af-stage-label">Дом на Яузе · травертин</span>
+            </div>
+            <div class="af-scene" data-scene="1">
+              <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-label="Бар Micro — микроцемент">
+                <defs><linearGradient id="afP2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4a5b50"/><stop offset="1" stop-color="#1b2520"/></linearGradient></defs>
+                <rect width="800" height="600" fill="#0d1210"/><rect x="40" y="40" width="720" height="470" fill="url(#afP2)"/><path d="M40 400h720" stroke="#b7c2b4" stroke-opacity=".28"/>
+                <rect x="110" y="250" width="290" height="150" fill="#0e1511"/><rect x="128" y="230" width="254" height="28" fill="#c6a15b" opacity=".7"/>
+                <circle cx="255" cy="170" r="55" fill="#d8ff5f" opacity=".12"/><path d="M255 225v-85M230 140h50" stroke="#d8ff5f" stroke-opacity=".55" stroke-width="2"/>
+                <rect x="470" y="140" width="200" height="260" fill="#131a16" stroke="#738177"/><path d="M490 180h160M490 210h120M490 240h150M490 270h90" stroke="#aeb8ab" stroke-opacity=".4" stroke-width="2"/>
+                <rect x="540" y="330" width="60" height="70" fill="#c6a15b" opacity=".35"/>
+              </svg>
+              <span class="af-stage-label">Бар Micro · микроцемент</span>
+            </div>
+            <div class="af-scene" data-scene="2">
+              <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-label="Спальня Fresco — фреска">
+                <defs><linearGradient id="afP3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c4a283"/><stop offset=".55" stop-color="#986a50"/><stop offset="1" stop-color="#54392b"/></linearGradient></defs>
+                <rect width="800" height="600" fill="#160f0b"/><rect x="40" y="40" width="720" height="470" fill="url(#afP3)"/><path d="M40 400h720" stroke="#efd8bd" stroke-opacity=".3"/>
+                <rect x="120" y="280" width="300" height="110" rx="10" fill="#e9d4bd" opacity=".18"/><rect x="136" y="260" width="268" height="28" rx="14" fill="#e9d4bd" opacity=".28"/>
+                <circle cx="600" cy="180" r="65" fill="#e9d4bd" opacity=".14"/>
+                <path d="M600 245v110M570 355h60" stroke="#c6a15b" stroke-width="2"/>
+                <path d="M70 140c80 30 120-20 200 20M70 200c100 40 140-20 220 10" stroke="#f0d7bb" stroke-opacity=".16" stroke-width="3" fill="none"/>
+                <rect x="490" y="330" width="180" height="70" fill="#3b271e" opacity=".6"/>
+              </svg>
+              <span class="af-stage-label">Спальня Fresco · фреска</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="af-quote">
+    <div class="af-wrap">
+      <blockquote class="af-reveal">Поверхность должна не просто закрывать бетон. Она должна <em>держать комнату.</em></blockquote>
+      <small class="af-reveal">Анна Факт · основатель лаборатории</small>
+    </div>
+  </section>
+
+  <section class="af-calc af-section" id="afCalculator">
+    <div class="af-wrap af-calc-grid">
+      <div class="af-calc-copy">
+        <p class="af-eyebrow af-reveal">04 / Калькулятор</p>
+        <h2 class="af-reveal">Соберите<br><em>фактуру.</em></h2>
+        <p class="af-reveal">Выберите материал, площадь и сложность. Мы посчитаем ориентир, а после выезда зафиксируем точную смету и выкрасы.</p>
+        <div class="af-calc-facts af-reveal">
+          <div><span>Выезд и консультация</span><b>бесплатно</b></div>
+          <div><span>Образец 30×30</span><b>1 500 ₽</b></div>
+          <div><span>Срок</span><b>от 5 дней</b></div>
+        </div>
+      </div>
+      <div class="af-calc-panel" id="afCalcPanel">
+        <div class="af-field">
+          <label>Техника</label>
+          <div class="af-tech" id="afTech">
+            <button type="button" class="active" data-rate="6200" data-name="Травертин">Травертин</button>
+            <button type="button" data-rate="5400" data-name="Микроцемент">Микроцемент</button>
+            <button type="button" data-rate="7800" data-name="Фреска">Фреска</button>
+            <button type="button" data-rate="9100" data-name="Металл">Металл</button>
+          </div>
+        </div>
+        <div class="af-field">
+          <label for="afArea">Площадь стен <output id="afAreaOut">36 м²</output></label>
+          <input id="afArea" type="range" min="6" max="240" value="36" step="1">
+        </div>
+        <div class="af-field">
+          <label for="afComplexity">Сложность <output id="afComplexityOut">средняя</output></label>
+          <input id="afComplexity" type="range" min="1" max="4" value="2" step="1">
+        </div>
+        <label class="af-switch"><span>Финишный воск и защита<small>+ 900 ₽ / м²</small></span><input type="checkbox" id="afWax" checked></label>
+        <div class="af-total"><div><small>Ориентировочно</small><span class="af-mono" id="afBreakdown" style="font-size:7px;color:#8f887c">36 м² × 6 200 ₽</span></div><strong><span id="afPrice">0</span> <span>₽</span></strong></div>
+        <button class="af-magnetic" data-drawer data-magnetic><span>Заказать выкрас <b>↗</b></span></button>
+        <p class="af-fine">Расчёт не является офертой. Итоговая стоимость зависит от основания, количества слоёв и логистики.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="af-contact" id="afContact">
+    <div class="af-wrap">
+      <div class="af-contact-top">
+        <h2 class="af-reveal">Приходите<br><em>трогать.</em></h2>
+        <div class="af-contact-copy af-reveal">
+          <p>В шоуруме на Ленинском — 120 образцов, световые сценарии и возможность забрать фрагмент поверхности домой.</p>
+          <div class="af-contact-card">
+            <div class="af-mono">Москва<b>Ленинский проспект, 85</b>справа от 4 подъезда</div>
+            <div class="af-mono">Телефон<b>+7-933-898-31-13</b><a href="https://2gis.ru/moscow/firm/70000001113031871" target="_blank" rel="noopener">2ГИС ↗</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="af-footer">
+        <span>© <span id="afYear">2026</span> Арт&Факт / surface lab</span>
+        <span>Москва · Ленинский 85 · ежедневно 11:00–20:00</span>
+        <a href="#afTop">Наверх ↑</a>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+
+<aside class="af-drawer" id="afDrawer" role="dialog" aria-modal="true" aria-labelledby="afDrawerTitle" aria-hidden="true">
+  <button class="af-drawer-close" id="afDrawerClose" aria-label="Закрыть">×</button>
+  <span class="af-kicker">Заявка на образец</span>
+  <h3 id="afDrawerTitle">Подберём<br><em>поверхность.</em></h3>
+  <p>Оставьте телефон — пригласим в шоурум на Ленинском, покажем материалы и сделаем выкрас под ваш свет.</p>
+  <form id="afLead" novalidate>
+    <label for="afName">Имя</label>
+    <input id="afName" name="name" type="text" placeholder="Как к вам обращаться">
+    <label for="afPhone">Телефон</label>
+    <input id="afPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required>
+    <label for="afMaterial">Интересующий материал</label>
+    <select id="afMaterial" name="material">
+      <option>Травертин</option><option>Микроцемент</option><option>Фреска</option><option>Металл</option><option>Ещё не выбрал</option>
+    </select>
+    <div class="af-form-error" id="afError"></div>
+    <button class="af-magnetic" type="submit" data-magnetic><span>Записаться в шоурум <b>↗</b></span></button>
+    <div class="af-form-success" id="afSuccess">Спасибо! Свяжемся, согласуем время и подготовим образцы.</div>
+    <p class="af-drawer-fine">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Никакого спама — только по делу.</p>
+  </form>
+</aside>
+<div class="af-drawer-back" id="afDrawerBack"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+<script>
+(() => {
+  "use strict";
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hasGsap = typeof window.gsap !== "undefined";
+  if (hasGsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+  /* ---------- preloader ---------- */
+  const pre = $("#afPreloader"), preNum = $("#afPreNum"), preBar = $("#afPreBar");
+  let progress = 0;
+  const preTimer = setInterval(() => {
+    progress = Math.min(100, progress + Math.random() * 11 + 3);
+    preNum.textContent = Math.floor(progress);
+    preBar.style.transform = `scaleX(${progress / 100})`;
+    if (progress >= 100) {
+      clearInterval(preTimer);
+      setTimeout(() => {
+        pre.classList.add("done");
+        document.body.classList.add("af-ready");
+        if (hasGsap) {
+          gsap.from(".af-hero .af-reveal", { y: 34, opacity: 0, duration: 1.1, stagger: .09, ease: "power4.out", delay: .15 });
+          gsap.from(".af-title .af-line > span", { yPercent: 115, duration: 1.3, stagger: .12, ease: "power4.out", delay: .1 });
+          ScrollTrigger.refresh();
+        }
+      }, 250);
+    }
+  }, 90);
+  setTimeout(() => { if (!document.body.classList.contains("af-ready")) { pre.classList.add("done"); document.body.classList.add("af-ready"); } }, 3800);
+
+  /* ---------- custom cursor + trail ---------- */
+  const fine = matchMedia("(pointer: fine)").matches;
+  const ring = $("#afCursor"), dot = $("#afCursorDot");
+  if (fine) {
+    let mx = innerWidth / 2, my = innerHeight / 2;
+    let rx = mx, ry = my;
+    addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; });
+    const loop = () => {
+      rx += (mx - rx) * .16; ry += (my - ry) * .16;
+      ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+      dot.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`;
+      requestAnimationFrame(loop);
+    };
+    loop();
+    $$("a,button,.af-mat-tilt,.af-proj-item").forEach(el => {
+      el.addEventListener("pointerenter", () => document.body.classList.add("cursor-hover"));
+      el.addEventListener("pointerleave", () => document.body.classList.remove("cursor-hover"));
+    });
+    addEventListener("pointerdown", () => document.body.classList.add("cursor-press"));
+    addEventListener("pointerup", () => document.body.classList.remove("cursor-press"));
+  }
+
+  const trail = $("#afTrail");
+  if (fine && trail) {
+    const tctx = trail.getContext("2d");
+    let tw = 0, th = 0, dpr = Math.min(devicePixelRatio || 1, 2);
+    const points = [];
+    const resizeTrail = () => {
+      tw = innerWidth; th = innerHeight;
+      trail.width = tw * dpr; trail.height = th * dpr;
+      trail.style.width = tw + "px"; trail.style.height = th + "px";
+      tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resizeTrail(); addEventListener("resize", resizeTrail);
+    addEventListener("pointermove", e => {
+      points.push({ x: e.clientX, y: e.clientY, life: 1, ...(Math.random() > .5 ? { c: "216,255,95" } : { c: "157,234,255" }) });
+      if (points.length > 50) points.shift();
+    });
+    const drawTrail = () => {
+      tctx.clearRect(0, 0, tw, th);
+      tctx.globalCompositeOperation = "lighter";
+      for (let i = 0; i < points.length; i++) {
+        const p = points[i];
+        p.life *= .93;
+        if (p.life < .03) continue;
+        const radius = 2 + (1 - p.life) * 8;
+        const g = tctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, radius * 3);
+        g.addColorStop(0, `rgba(${p.c},${p.life * .5})`);
+        g.addColorStop(1, `rgba(${p.c},0)`);
+        tctx.fillStyle = g;
+        tctx.beginPath(); tctx.arc(p.x, p.y, radius * 3, 0, Math.PI * 2); tctx.fill();
+      }
+      tctx.globalCompositeOperation = "source-over";
+      requestAnimationFrame(drawTrail);
+    };
+    drawTrail();
+  }
+
+  /* ---------- magnetic buttons ---------- */
+  if (hasGsap) {
+    $$("[data-magnetic]").forEach(btn => {
+      const label = btn.querySelector("span");
+      const move = e => {
+        const r = btn.getBoundingClientRect();
+        const x = e.clientX - (r.left + r.width / 2);
+        const y = e.clientY - (r.top + r.height / 2);
+        gsap.to(btn, { x: x * .24, y: y * .32, duration: .5, ease: "power3.out" });
+        if (label) gsap.to(label, { x: x * .08, y: y * .1, duration: .6, ease: "power3.out" });
+      };
+      btn.addEventListener("pointermove", move);
+      btn.addEventListener("pointerleave", () => {
+        gsap.to(btn, { x: 0, y: 0, duration: .9, ease: "elastic.out(1,.35)" });
+        if (label) gsap.to(label, { x: 0, y: 0, duration: .9, ease: "elastic.out(1,.35)" });
+      });
+    });
+  }
+
+  /* ---------- header + mobile menu ---------- */
+  const header = $("#afHeader");
+  addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 30), { passive: true });
+  const burger = $("#afBurger"), menu = $(".af-menu");
+  if (burger && menu) {
+    burger.addEventListener("click", () => {
+      menu.classList.toggle("mobile-open");
+      burger.setAttribute("aria-expanded", menu.classList.contains("mobile-open") ? "true" : "false");
+    });
+    $$(".af-menu a").forEach(a => a.addEventListener("click", () => menu.classList.remove("mobile-open")));
+  }
+
+  /* ---------- animated hero counters ---------- */
+  if (hasGsap) {
+    $$("[data-af-count]").forEach(el => {
+      const end = +el.dataset.afCount;
+      const obj = { v: 0 };
+      const start = () => gsap.to(obj, { v: end, duration: 1.8, ease: "power3.out", onUpdate: () => { el.textContent = Math.round(obj.v).toLocaleString("ru-RU"); } });
+      if (el.closest(".af-hero")) setTimeout(start, 700);
+      else ScrollTrigger.create({ trigger: el, start: "top 92%", once: true, onEnter: start });
+    });
+  } else {
+    $$("[data-af-count]").forEach(el => el.textContent = (+el.dataset.afCount).toLocaleString("ru-RU"));
+  }
+
+  /* ---------- hero 3D lattice canvas ---------- */
+  const canvas = $("#afCanvas");
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
+    let w = 0, h = 0, dpr = Math.min(devicePixelRatio || 1, 2);
+    let tx = 0, ty = 0, rx = -.45, ry = .6;
+    let mouseX = 0, mouseY = 0;
+    const nodes = [], edges = [], dust = [];
+    for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) nodes.push({ x: x * .92, y: y * .92, z: z * .92 });
+    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodes[i], b = nodes[j];
+      const d = Math.abs(a.x - b.x) + Math.abs(a.y - b.y) + Math.abs(a.z - b.z);
+      if (d < 1.1) edges.push([i, j]);
+    }
+    const resize = () => {
+      w = canvas.clientWidth || innerWidth; h = canvas.clientHeight || innerHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize(); addEventListener("resize", resize);
+    addEventListener("pointermove", e => {
+      mouseX = (e.clientX / innerWidth - .5) * 2;
+      mouseY = (e.clientY / innerHeight - .5) * 2;
+      tx = mouseX * .5; ty = -mouseY * .35;
+    });
+    for (let i = 0; i < 28; i++) dust.push({ x: Math.random(), y: Math.random(), s: Math.random() * 1.6 + .3, p: Math.random() * Math.PI * 2 });
+    let time = 0;
+    const project = (p, cx, cy, scale, ry, rx) => {
+      let x = p.x, y = p.y, z = p.z;
+      let cy1 = Math.cos(ry), sy1 = Math.sin(ry);
+      let x1 = x * cy1 + z * sy1, z1 = -x * sy1 + z * cy1;
+      let cx1 = Math.cos(rx), sx1 = Math.sin(rx);
+      let y1 = y * cx1 - z1 * sx1, z2 = y * sx1 + z1 * cx1;
+      const persp = 2.8 / (2.8 + z2);
+      return { x: cx + x1 * scale * persp, y: cy + y1 * scale * persp, z: z2, p: persp };
+    };
+    const draw = () => {
+      time += .006;
+      rx += ((ty + Math.sin(time * .4) * .08) - rx) * .02;
+      ry += ((.45 + tx + Math.cos(time * .3) * .06) - ry) * .02;
+      ctx.clearRect(0, 0, w, h);
+      const cx = w > 1000 ? w * .66 : w * .58;
+      const cy = h * .48;
+      const scale = Math.min(w, h) * .25;
+      const pts = nodes.map(n => project(n, cx, cy, scale, ry, rx));
+      ctx.globalCompositeOperation = "lighter";
+      for (const [i, j] of edges) {
+        const a = pts[i], b = pts[j];
+        const mid = (a.p + b.p) / 2;
+        const alpha = .1 + mid * .24;
+        ctx.strokeStyle = j % 4 === 0 ? `rgba(216,255,95,${alpha})` : `rgba(198,161,91,${alpha * .9})`;
+        ctx.lineWidth = .8 + mid * .6;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        const glow = Math.max(0, p.p - .65) * 2;
+        ctx.fillStyle = `rgba(216,255,95,${.16 + glow * .7})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 1.2 + glow * 2.8, 0, Math.PI * 2); ctx.fill();
+      }
+      for (const d of dust) {
+        d.p += .004;
+        const px = (d.x * w + Math.cos(d.p) * 22 + mouseX * 16) % w;
+        const py = (d.y * h + Math.sin(d.p * .7) * 18 + mouseY * 10);
+        ctx.fillStyle = `rgba(236,229,216,${.08 + d.s * .08})`;
+        ctx.beginPath(); ctx.arc(px, py, d.s, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalCompositeOperation = "source-over";
+      requestAnimationFrame(draw);
+    };
+    draw();
+  }
+
+  /* ---------- intro word reveal ---------- */
+  if (hasGsap) {
+    const st = $("#afStatement");
+    if (st) {
+      const html = st.innerHTML;
+      const temp = document.createElement("div");
+      temp.innerHTML = html;
+      const preserve = [];
+      const walk = node => {
+        if (node.nodeType === 3) {
+          const parts = node.textContent.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+          parts.forEach(part => {
+            if (!part.trim()) { frag.appendChild(document.createTextNode(part)); }
+            else {
+              const span = document.createElement("span");
+              span.className = "af-word";
+              span.textContent = part;
+              frag.appendChild(span);
+            }
+          });
+          node.parentNode.replaceChild(frag, node);
+        } else if (node.nodeType === 1 && node.tagName !== "EM") {
+          Array.from(node.childNodes).forEach(walk);
+        }
+      };
+      Array.from(temp.childNodes).forEach(walk);
+      st.innerHTML = temp.innerHTML;
+      const words = $$(".af-word", st);
+      gsap.to(words, {
+        color: "#ece5d8", stagger: .055, ease: "none",
+        scrollTrigger: { trigger: st, start: "top 78%", end: "bottom 50%", scrub: .7 }
+      });
+      gsap.from(".af-intro-bottom > *", {
+        y: 30, opacity: 0, stagger: .12, duration: .9, ease: "power3.out",
+        scrollTrigger: { trigger: ".af-intro-bottom", start: "top 84%" }
+      });
+    }
+    $$(".af-reveal").forEach(el => {
+      if (el.closest(".af-hero")) return;
+      gsap.from(el, {
+        y: 38, opacity: 0, duration: 1, ease: "power3.out",
+        scrollTrigger: { trigger: el, start: "top 88%", once: true }
+      });
+    });
+  }
+
+  /* ---------- pinned horizontal materials ---------- */
+  if (hasGsap && window.ScrollTrigger) {
+    gsap.to(".af-hero h1", { yPercent: -7, ease: "none", scrollTrigger: { trigger: ".af-hero", start: "top top", end: "bottom top", scrub: 1 } });
+    gsap.to("#afCanvas", { yPercent: 9, scale: 1.04, ease: "none", scrollTrigger: { trigger: ".af-hero", start: "top top", end: "bottom top", scrub: 1 } });
+    const track = $("#afTrack");
+    gsap.matchMedia().add("(min-width: 1101px)", () => {
+      const distance = () => Math.max(0, track.scrollWidth - innerWidth + 40);
+      gsap.to(track, {
+        x: () => -distance(), ease: "none",
+        scrollTrigger: {
+          trigger: ".af-materials", start: "top top", end: () => "+=" + (distance() + innerHeight * .35),
+          scrub: .8, pin: ".af-pin", anticipatePin: 1, invalidateOnRefresh: true,
+          onUpdate: self => {
+            const p = $("#afProgress");
+            if (p) p.style.transform = `scaleX(${.1 + self.progress * .9})`;
+          }
+        }
+      });
+    });
+    gsap.matchMedia().add("(max-width: 1100px)", () => {
+      gsap.from(".af-mat", { y: 36, opacity: 0, stagger: .12, duration: .8, ease: "power3.out", scrollTrigger: { trigger: ".af-track", start: "top 86%" } });
+    });
+    $$(".af-mat").forEach((card, i) => {
+      gsap.from(card, {
+        y: 40, opacity: 0, duration: .8, delay: i * .04, ease: "power3.out",
+        scrollTrigger: { trigger: card, start: "top 92%", once: true }
+      });
+    });
+    gsap.from(".af-proj-head > *", { y: 32, opacity: 0, stagger: .12, duration: .9, ease: "power3.out", scrollTrigger: { trigger: ".af-proj-head", start: "top 84%" } });
+    gsap.from(".af-proj-list", { x: -30, opacity: 0, duration: .9, ease: "power3.out", scrollTrigger: { trigger: ".af-proj-body", start: "top 84%" } });
+    gsap.from(".af-stage", { x: 30, opacity: 0, duration: .9, ease: "power3.out", scrollTrigger: { trigger: ".af-proj-body", start: "top 84%" } });
+    gsap.from(".af-quote blockquote, .af-quote small", { y: 30, opacity: 0, duration: 1, stagger: .12, ease: "power3.out", scrollTrigger: { trigger: ".af-quote", start: "top 80%" } });
+    gsap.from(".af-contact h2, .af-contact-copy", { y: 40, opacity: 0, duration: 1, stagger: .12, ease: "power3.out", scrollTrigger: { trigger: ".af-contact", start: "top 80%" } });
+  }
+
+  /* ---------- projects interactive stage ---------- */
+  const stage = $("#afStageInner");
+  const items = $$(".af-proj-item");
+  const scenes = $$(".af-scene");
+  const setProject = idx => {
+    items.forEach((it, i) => { it.classList.toggle("active", i === idx); it.setAttribute("aria-selected", i === idx ? "true" : "false"); });
+    scenes.forEach((s, i) => s.classList.toggle("active", i === idx));
+  };
+  items.forEach((button, i) => {
+    button.addEventListener("click", () => setProject(i));
+    button.addEventListener("mouseenter", () => setProject(i));
+  });
+  if (hasGsap && fine) {
+    const stageCard = $("#afStage");
+    stageCard.addEventListener("pointermove", e => {
+      const r = stageCard.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - .5;
+      const py = (e.clientY - r.top) / r.height - .5;
+      gsap.to(stage, { rotateY: px * 8, rotateX: -py * 8, duration: .7, ease: "power3.out" });
+    });
+    stageCard.addEventListener("pointerleave", () => gsap.to(stage, { rotateY: 0, rotateX: 0, duration: 1, ease: "power3.out" }));
+  }
+
+  /* ---------- vanilla tilt ---------- */
+  if (window.VanillaTilt) {
+    VanillaTilt.init($$(".af-mat-tilt"), { max: 7, speed: 700, glare: true, "max-glare": .18, gyroscope: false });
+  }
+
+  /* ---------- calculator with animated number ---------- */
+  const techWrap = $("#afTech");
+  const area = $("#afArea"), areaOut = $("#afAreaOut");
+  const complexity = $("#afComplexity"), complexityOut = $("#afComplexityOut");
+  const wax = $("#afWax");
+  const priceEl = $("#afPrice");
+  const breakdown = $("#afBreakdown");
+  const levels = ["лёгкая", "средняя", "сложная", "арт-объект"];
+  const mult = [1, 1.15, 1.4, 1.75];
+  let rate = 6200, currentPrice = 0;
+  const numeric = value => Math.round(value).toLocaleString("ru-RU");
+  const animatePrice = target => {
+    if (hasGsap && !reduce) {
+      const obj = { v: currentPrice };
+      gsap.to(obj, { v: target, duration: .7, ease: "power3.out", onUpdate: () => { priceEl.textContent = numeric(obj.v); } });
+      currentPrice = target;
+    } else { priceEl.textContent = numeric(target); currentPrice = target; }
+  };
+  const calc = () => {
+    const a = +area.value, c = +complexity.value, w = wax.checked ? 900 : 0;
+    const total = a * (rate * mult[c - 1] + w);
+    areaOut.textContent = a + " м²";
+    complexityOut.textContent = levels[c - 1];
+    breakdown.textContent = `${a} м² × ${numeric(rate * mult[c - 1])} ₽${w ? " + воск" : ""}`;
+    animatePrice(total);
+  };
+  techWrap.addEventListener("click", e => {
+    const button = e.target.closest("button[data-rate]");
+    if (!button) return;
+    $$("button", techWrap).forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+    rate = +button.dataset.rate;
+    calc();
+  });
+  [area, complexity, wax].forEach(el => el.addEventListener("input", calc));
+  calc();
+
+  /* ---------- drawer + phone mask ---------- */
+  const drawer = $("#afDrawer"), back = $("#afDrawerBack"), close = $("#afDrawerClose");
+  const phone = $("#afPhone"), error = $("#afError"), form = $("#afLead"), success = $("#afSuccess");
+  const openDrawer = () => {
+    drawer.classList.add("open"); back.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false");
+    document.body.classList.add("drawer-open");
+    setTimeout(() => phone.focus(), 500);
+  };
+  const closeDrawer = () => {
+    drawer.classList.remove("open"); back.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("drawer-open");
+  };
+  $$("[data-drawer]").forEach(b => b.addEventListener("click", openDrawer));
+  close.addEventListener("click", closeDrawer);
+  back.addEventListener("click", closeDrawer);
+  addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+  phone.addEventListener("input", () => {
+    let d = phone.value.replace(/\D/g, "");
+    if (!d) { phone.value = ""; return; }
+    if (d[0] === "8") d = "7" + d.slice(1);
+    if (d[0] !== "7") d = "7" + d;
+    d = d.slice(0, 11);
+    let out = "+7";
+    if (d.length > 1) out += " (" + d.slice(1, 4);
+    if (d.length >= 4) out += ") " + d.slice(4, 7);
+    if (d.length >= 7) out += "-" + d.slice(7, 9);
+    if (d.length >= 9) out += "-" + d.slice(9, 11);
+    phone.value = out;
+  });
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (phone.value.replace(/\D/g, "").length !== 11) {
+      error.textContent = "Введите номер полностью — 11 цифр.";
+      phone.focus(); return;
+    }
+    error.textContent = "";
+    form.querySelector("button[type=submit]").style.display = "none";
+    success.classList.add("show");
+    if (hasGsap) gsap.fromTo(success, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: .5 });
+  });
+
+  /* ---------- year + refresh ---------- */
+  $("#afYear").textContent = new Date().getFullYear();
+  addEventListener("load", () => { if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 300); });
+})();
+</script>
+</body>
+</html>
