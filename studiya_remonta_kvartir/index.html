@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Студия ремонта квартир — ремонт высокой пробы | Москва</title>
+<meta name="description" content="Студия ремонта квартир: авторский дизайн-проект, премиальная отделка и ремонт под ключ. Москва, Бауманская 20. Фиксированная смета, собственные мастера.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0b0907;--black2:#12100d;--espresso:#1a1510;--ivory:#ece5d8;--ivory2:#dfd6c6;
+  --gold:#c5a368;--gold2:#e4cc9b;--wine:#5b2b2b;--muted:#928a7a;--line:rgba(236,229,216,.17);
+  --display:"Cormorant Garamond",Georgia,serif;--body:"Jost",sans-serif;--label:"Italiana",serif;--ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--ivory);font-family:var(--body);line-height:1.5;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:9996;pointer-events:none;opacity:.18;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}svg{display:block;max-width:100%}::selection{background:var(--gold);color:var(--black)}
+.sr-wrap{width:min(1320px,calc(100% - 90px));margin:0 auto;position:relative;z-index:1}
+.sr-kicker{font-family:var(--body);font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:400}
+.sr-cursor,.sr-dot{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;transform:translate(-50%,-50%);display:none}
+.sr-cursor{width:34px;height:34px;border:1px solid rgba(197,163,104,.7);border-radius:50%;transition:width .3s,height .3s,background .3s;mix-blend-mode:difference}
+.sr-dot{width:4px;height:4px;border-radius:50%;background:var(--gold2);z-index:10000;box-shadow:0 0 10px var(--gold2)}
+body.sr-hover .sr-cursor{width:66px;height:66px;background:rgba(197,163,104,.14)}
+@media(pointer:fine){.sr-cursor,.sr-dot{display:block}}
+.sr-header{position:fixed;inset:0 0 auto;z-index:100;transition:.35s;border-bottom:1px solid transparent}
+.sr-header.scrolled{background:rgba(11,9,7,.82);backdrop-filter:blur(18px);border-color:var(--line)}
+.sr-nav{height:92px;display:flex;align-items:center;justify-content:space-between;gap:26px}
+.sr-logo{display:flex;align-items:center;gap:12px;font-family:var(--display);font-size:22px;line-height:1;letter-spacing:-.02em}
+.sr-logo-mark{width:37px;height:37px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-family:var(--label);font-size:14px;color:var(--gold);position:relative}
+.sr-logo-mark::after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:var(--gold);right:-2px;top:4px}
+.sr-logo small{display:block;font-family:var(--body);font-size:6px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:4px;font-weight:400}
+.sr-menu{display:flex;gap:30px;font-size:10px;letter-spacing:.06em;color:#c9c0b1}.sr-menu a{position:relative;padding:5px 0}.sr-menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:.3s}.sr-menu a:hover::after{width:100%}
+.sr-head-right{display:flex;align-items:center;gap:20px}.sr-phone{font-size:11px;letter-spacing:.03em}
+.sr-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:47px;padding:0 22px;border:1px solid var(--gold);background:transparent;color:var(--ivory);font-size:9px;letter-spacing:.13em;text-transform:uppercase;transition:.3s;will-change:transform}
+.sr-btn:hover{background:var(--gold);color:var(--black)}.sr-btn.fill{background:var(--gold);color:var(--black)}.sr-btn.fill:hover{background:var(--gold2)}
+.sr-burger{display:none;width:42px;height:42px;border:1px solid var(--line);place-items:center}.sr-burger i{width:16px;height:1px;background:var(--ivory);position:relative;display:block}.sr-burger i::before,.sr-burger i::after{content:"";position:absolute;left:0;width:16px;height:1px;background:var(--ivory)}.sr-burger i::before{top:-5px}.sr-burger i::after{top:5px}
+
+.sr-hero{min-height:100svh;padding:142px 0 34px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;text-align:center}
+.sr-hero::before{content:"";position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(830px,76vw);height:min(830px,76vw);border:1px solid rgba(197,163,104,.24);border-radius:50%;pointer-events:none}
+.sr-hero::after{content:"";position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(690px,64vw);height:min(690px,64vw);border:1px solid rgba(236,229,216,.07);border-radius:50%;pointer-events:none}
+.sr-hero-inner{position:relative;z-index:2}
+.sr-hero-kicker{display:flex;justify-content:center;align-items:center;gap:10px;margin-bottom:24px}.sr-hero-kicker::before,.sr-hero-kicker::after{content:"";width:32px;height:1px;background:var(--gold);opacity:.7}
+.sr-hero h1{font-family:var(--display);font-size:clamp(61px,9.6vw,154px);font-weight:400;line-height:.83;letter-spacing:-.05em}
+.sr-hero h1 .sr-line{display:block;overflow:hidden}.sr-hero h1 .sr-line>span{display:block}
+.sr-hero h1 em{font-style:italic;color:var(--gold);font-weight:400}
+.sr-hero-sub{max-width:410px;font-size:11px;line-height:1.85;color:#bfb6a7;margin:30px auto 0}
+.sr-actions{display:flex;justify-content:center;gap:10px;margin-top:28px;flex-wrap:wrap}
+.sr-scroll{position:absolute;right:28px;bottom:110px;writing-mode:vertical-rl;font-size:7px;letter-spacing:.2em;text-transform:uppercase;color:#7e7669;display:flex;align-items:center;gap:9px;z-index:2}.sr-scroll::after{content:"";width:1px;height:48px;background:linear-gradient(var(--gold),transparent)}
+.sr-hero-art{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:min(700px,68vw);opacity:.4;z-index:0;pointer-events:none}
+.sr-hero-art svg{width:100%}
+.sr-hero-bottom{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;max-width:750px;margin:0 auto;width:100%}
+.sr-hero-bottom div{border-right:1px solid var(--line);text-align:center}.sr-hero-bottom div:last-child{border-right:0}.sr-hero-bottom b{font-family:var(--display);font-size:34px;font-weight:400;display:block;line-height:1;color:var(--gold)}.sr-hero-bottom small{font-size:7px;letter-spacing:.12em;text-transform:uppercase;color:#8e8577;display:block;margin-top:5px}
+.sr-hero-meta{display:flex;justify-content:space-between;gap:15px;width:100%;font-size:7px;letter-spacing:.12em;text-transform:uppercase;color:#766f63;position:relative;z-index:2;margin-top:20px;flex-wrap:wrap}
+.sr-marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:12px 0;margin-top:0;background:rgba(197,163,104,.025)}.sr-marquee-track{display:flex;width:max-content;animation:srRun 28s linear infinite;font-family:var(--display);font-size:17px;font-style:italic;white-space:nowrap;color:#c3b8a7}.sr-marquee-track span{display:flex;align-items:center;gap:26px}.sr-marquee-track i{font-style:normal;color:var(--gold);font-size:8px}@keyframes srRun{to{transform:translateX(-50%)}}
+
+.sr-section{padding:115px 0}
+.sr-manifesto{background:var(--black2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.sr-manifesto-grid{display:grid;grid-template-columns:.55fr 1.45fr;gap:60px;align-items:start}
+.sr-manifesto-aside{font-family:var(--body);font-size:7px;line-height:2.1;letter-spacing:.12em;text-transform:uppercase;color:#857c6d;position:sticky;top:130px}.sr-manifesto-aside b{display:block;color:var(--gold);font-weight:400;margin-bottom:14px}
+.sr-manifesto blockquote{font-family:var(--display);font-size:clamp(37px,4.8vw,70px);line-height:1.1;font-weight:400;letter-spacing:-.025em;max-width:940px}.sr-manifesto blockquote em{font-style:italic;color:var(--gold)}
+.sr-manifesto .sr-word{display:inline-block;color:#5c564d;margin-right:.12em;transition:color .3s}
+.sr-manifesto-caption{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:34px;padding-top:12px;font-size:7px;letter-spacing:.12em;text-transform:uppercase;color:#857c6d;flex-wrap:wrap}.sr-manifesto-caption b{color:var(--gold);font-weight:400}
+
+.sr-chapters{background:#090705;position:relative}
+.sr-stage{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;padding:105px 0 34px}
+.sr-chapter-bg{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s var(--ease),visibility .9s;z-index:0}.sr-chapter-bg.active{opacity:1;visibility:visible}
+.sr-chapter-bg svg{position:absolute;inset:0;width:100%;height:100%}
+.sr-chapter-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,6,5,.88),rgba(8,6,5,.1) 75%),linear-gradient(0deg,rgba(8,6,5,.75),transparent 50%)}
+.sr-stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(rgba(236,229,216,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(236,229,216,.04) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(90deg,#000,transparent 70%)}
+.sr-chapters-top{display:flex;justify-content:space-between;position:relative;z-index:2;gap:20px;font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:#8e8475}.sr-chapters-top b{color:var(--gold);font-weight:400}
+.sr-chapters-copy{position:relative;z-index:2;align-self:start;max-width:560px;margin-top:auto;margin-bottom:auto;padding:80px 0 20px}
+.sr-chapter-slide{position:absolute;opacity:0;visibility:hidden;transform:translateY(24px);transition:.7s var(--ease);pointer-events:none}
+.sr-chapter-slide.active{position:relative;opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.sr-chapter-slide .sr-chapter-no{font-family:var(--body);font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.sr-chapter-slide h2{font-family:var(--display);font-size:clamp(53px,7.2vw,108px);line-height:.86;font-weight:400;letter-spacing:-.05em;margin:16px 0 18px}.sr-chapter-slide h2 em{font-style:italic;color:var(--gold)}
+.sr-chapter-slide p{font-size:11px;line-height:1.8;color:#c5bcad;max-width:330px}
+.sr-chapter-meta{display:flex;gap:22px;border-top:1px solid rgba(236,229,216,.28);padding-top:12px;margin-top:22px;font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:#a19889;flex-wrap:wrap}.sr-chapter-meta b{color:var(--ivory);font-weight:400}
+.sr-chapter-rail{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:end;gap:30px;border-top:1px solid rgba(236,229,216,.2);padding-top:14px}
+.sr-chapter-dots{display:flex;gap:8px}.sr-chapter-dots span{width:34px;height:2px;background:rgba(236,229,216,.18);position:relative;overflow:hidden}.sr-chapter-dots span i{display:block;height:100%;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:.4s}
+.sr-chapter-dots span.active i{transform:scaleX(1)}
+.sr-chapter-rail p{font-size:7px;letter-spacing:.12em;text-transform:uppercase;color:#8e8475}
+
+.sr-materials{background:var(--ivory);color:var(--black)}
+.sr-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:43px;flex-wrap:wrap}
+.sr-head h2{font-family:var(--display);font-size:clamp(42px,5.4vw,82px);line-height:.94;font-weight:400;letter-spacing:-.045em}.sr-head h2 em{font-style:italic;color:var(--gold)}
+.sr-head p{max-width:350px;font-size:10px;line-height:1.8;color:#6d6558}
+.sr-materials .sr-kicker{color:#9b7b48}
+.sr-mat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;perspective:1200px}
+.sr-mat{position:relative;border:1px solid rgba(23,19,15,.14);background:#e7dfd2;padding:12px;transform-style:preserve-3d;will-change:transform;overflow:hidden}
+.sr-mat-art{position:relative;aspect-ratio:1/.93;overflow:hidden;background:#333}.sr-mat-art svg{width:100%;height:100%;transition:transform 1s var(--ease)}.sr-mat:hover .sr-mat-art svg{transform:scale(1.04)}
+.sr-mat-data{padding:17px 5px 7px;transform:translateZ(16px)}
+.sr-mat-data .sr-mat-no{font-size:7px;letter-spacing:.12em;text-transform:uppercase;color:#9b7b48;margin-bottom:7px}
+.sr-mat-data h3{font-family:var(--display);font-size:27px;font-weight:500;line-height:1;letter-spacing:-.03em;margin-bottom:5px}
+.sr-mat-data p{font-size:9px;line-height:1.6;color:#746b5e}
+.sr-mat-data .sr-mat-spec{display:flex;justify-content:space-between;border-top:1px solid rgba(23,19,15,.15);padding-top:9px;margin-top:12px;font-size:6px;letter-spacing:.08em;text-transform:uppercase;color:#8c8272}.sr-mat-data .sr-mat-spec b{color:var(--gold)}
+.sr-mat-tape{position:absolute;top:-2px;left:50%;transform:translateX(-50%) rotate(-2deg);width:76px;height:17px;background:rgba(197,163,104,.5);z-index:3}
+
+.sr-calc{background:var(--ivory2);color:var(--black);border-top:1px solid rgba(23,19,15,.12);position:relative;overflow:hidden}
+.sr-calc::before{content:"";position:absolute;right:-180px;top:-200px;width:520px;height:520px;border:1px solid rgba(197,163,104,.35);border-radius:50%}
+.sr-calc-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:64px;align-items:start;position:relative;z-index:1}
+.sr-calc .sr-kicker{color:#9b7b48}
+.sr-calc-copy h2{font-family:var(--display);font-size:clamp(42px,5.2vw,80px);line-height:.94;font-weight:400;letter-spacing:-.045em;margin:14px 0 18px}.sr-calc-copy h2 em{font-style:italic;color:#9b7b48}
+.sr-calc-copy p{font-size:10px;line-height:1.8;color:#6b6255;max-width:340px}
+.sr-calc-list{margin-top:25px;border-top:1px solid rgba(23,19,15,.15)}.sr-calc-list div{display:flex;justify-content:space-between;gap:15px;padding:10px 0;border-bottom:1px solid rgba(23,19,15,.12);font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:#7a7163}.sr-calc-list b{color:#9b7b48;font-weight:500}
+.sr-panel{background:#f8f1e5;border:1px solid rgba(23,19,15,.14);padding:28px;box-shadow:0 25px 50px rgba(66,52,35,.08);position:relative}
+.sr-panel::before{content:"";position:absolute;inset:6px;border:1px solid rgba(197,163,104,.16);pointer-events:none}
+.sr-field{margin-bottom:20px;position:relative;z-index:1}.sr-field label{display:flex;justify-content:space-between;align-items:center;font-size:7px;letter-spacing:.12em;text-transform:uppercase;color:#7b7162;margin-bottom:9px}.sr-field output{font-family:var(--display);font-size:19px;color:#9b7b48;letter-spacing:0;text-transform:none}
+input[type=range]{width:100%;-webkit-appearance:none;height:1px;background:#c5b9a7;outline:none}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:#9b7b48;border:4px solid #f8f1e5;box-shadow:0 0 0 1px #9b7b48;cursor:pointer}input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#9b7b48;border:4px solid #f8f1e5;cursor:pointer}
+.sr-packs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.sr-packs button{border:1px solid rgba(23,19,15,.14);padding:11px 4px;text-align:center;font-size:8px;line-height:1.3;color:#6f665a;transition:.25s}.sr-packs button b{display:block;font-family:var(--display);font-size:15px;font-weight:500;color:#332a20;margin-bottom:2px}.sr-packs button.active{background:#1a1510;border-color:#1a1510;color:#bfb4a2}.sr-packs button.active b{color:var(--gold2)}
+.sr-switch{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid rgba(23,19,15,.14);padding:12px 0;font-size:9px;color:#665d50}.sr-switch small{display:block;font-size:6px;color:#8d8271;margin-top:2px}.sr-switch input{appearance:none;width:42px;height:22px;border-radius:20px;background:#c9bdab;position:relative;cursor:pointer;transition:.25s;flex:0 0 auto}.sr-switch input::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.25s}.sr-switch input:checked{background:#9b7b48}.sr-switch input:checked::after{left:23px}
+.sr-total{border-top:1px solid #9b7b48;margin-top:13px;padding-top:15px;display:flex;justify-content:space-between;align-items:end;gap:12px}.sr-total small{font-size:6px;letter-spacing:.12em;text-transform:uppercase;color:#847a6b;display:block;margin-bottom:4px}.sr-total strong{font-family:var(--display);font-size:clamp(31px,4vw,44px);font-weight:500;line-height:1;color:#9b7b48;white-space:nowrap}
+.sr-panel .sr-btn{width:100%;margin-top:15px;border-color:#1a1510;color:#1a1510}.sr-panel .sr-btn:hover{background:#1a1510;color:var(--ivory)}.sr-fine{font-size:6px;line-height:1.7;color:#8d8271;margin-top:8px;position:relative;z-index:1}
+
+.sr-contact{padding:105px 0 0;background:var(--black);border-top:1px solid var(--line);position:relative;overflow:hidden}
+.sr-contact::before{content:"";position:absolute;width:780px;height:780px;border:1px solid rgba(197,163,104,.16);border-radius:50%;right:-250px;top:-400px}
+.sr-contact-top{display:grid;grid-template-columns:1.1fr .9fr;gap:58px;align-items:end;padding-bottom:64px;position:relative;z-index:1}
+.sr-contact h2{font-family:var(--display);font-size:clamp(58px,8.8vw,136px);line-height:.82;font-weight:400;letter-spacing:-.055em}.sr-contact h2 em{font-style:italic;color:var(--gold)}
+.sr-contact-side p{font-size:10px;line-height:1.85;color:#b5ab9c;max-width:330px;margin-bottom:20px}
+.sr-contact-data{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-top:1px solid var(--line);padding-top:14px}.sr-contact-data div{font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:#8e8475;line-height:1.8}.sr-contact-data b{display:block;font-size:11px;text-transform:none;letter-spacing:0;color:var(--ivory);margin-top:3px}.sr-contact-data a{color:var(--gold);display:inline-block;margin-top:3px;border-bottom:1px solid rgba(197,163,104,.4)}
+.sr-footer{border-top:1px solid var(--line);padding:18px 0;display:flex;justify-content:space-between;gap:14px;font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:#7f7669;flex-wrap:wrap;position:relative;z-index:1}
+
+.sr-drawer-back{position:fixed;inset:0;z-index:200;background:rgba(11,9,7,.72);backdrop-filter:blur(9px);opacity:0;visibility:hidden;transition:.4s}.sr-drawer-back.open{opacity:1;visibility:visible}
+.sr-drawer{position:fixed;right:0;top:0;bottom:0;width:min(480px,100%);z-index:201;background:var(--ivory);color:var(--black);padding:34px;transform:translateX(104%);transition:transform .8s var(--ease);overflow-y:auto}
+.sr-drawer.open{transform:none}
+.sr-drawer-close{position:absolute;right:15px;top:15px;width:36px;height:36px;border:1px solid rgba(23,19,15,.18);border-radius:50%;display:grid;place-items:center;font-size:18px}.sr-drawer-close:hover{background:var(--black);color:var(--ivory)}
+.sr-drawer .sr-kicker{display:block;margin-bottom:11px;color:#9b7b48}
+.sr-drawer h3{font-family:var(--display);font-size:42px;line-height:.95;font-weight:400;letter-spacing:-.04em;margin-bottom:10px}.sr-drawer h3 em{font-style:italic;color:#9b7b48}
+.sr-drawer>p{font-size:9px;line-height:1.7;color:#706759;max-width:330px;margin-bottom:19px}
+.sr-drawer label{display:block;font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:#857b6c;margin-bottom:5px}
+.sr-drawer input,.sr-drawer select{width:100%;border:0;border-bottom:1px solid #c9bdab;background:transparent;padding:11px 0;font-size:12px;outline:none;margin-bottom:13px;border-radius:0;color:var(--black)}
+.sr-drawer input:focus,.sr-drawer select:focus{border-color:#9b7b48}
+.sr-error{font-size:7px;color:#a04733;min-height:15px}.sr-success{display:none;font-size:9px;line-height:1.7;color:#3f5a3a;border:1px solid rgba(63,90,58,.3);padding:12px;margin-top:7px}.sr-success.show{display:block}
+.sr-drawer .sr-btn{width:100%;margin-top:4px;border-color:var(--black);color:var(--black)}.sr-drawer .sr-btn:hover{background:var(--black);color:var(--ivory)}.sr-drawer-fine{font-size:6px;line-height:1.7;color:#8a8071;margin-top:9px}
+body.sr-lock{overflow:hidden}
+
+@media(max-width:1100px){.sr-wrap{width:min(100% - 44px,780px)}.sr-menu{display:none}.sr-menu.mobile-open{display:flex;position:fixed;left:20px;right:20px;top:90px;background:#12100d;border:1px solid var(--line);padding:22px;flex-direction:column;gap:16px;z-index:90}.sr-burger{display:grid}.sr-phone{display:none}.sr-head-right .sr-btn{white-space:nowrap}.sr-hero-bottom{max-width:600px}.sr-manifesto-grid,.sr-calc-grid,.sr-contact-top{grid-template-columns:1fr;gap:32px}.sr-manifesto-aside{position:relative;top:0}.sr-head p{max-width:460px}.sr-materials .sr-head{display:block}.sr-materials .sr-head p{margin-top:16px}.sr-contact-top{padding-bottom:42px}}
+@media(max-width:720px){.sr-wrap{width:calc(100% - 28px)}.sr-nav{height:76px}.sr-logo{font-size:19px}.sr-head-right .sr-btn{padding:0 10px;font-size:7px;min-height:38px}.sr-hero{padding-top:108px}.sr-hero h1{font-size:clamp(48px,14.4vw,78px)}.sr-hero-sub{font-size:10px}.sr-hero-art{width:100vw;opacity:.3}.sr-hero-bottom b{font-size:26px}.sr-hero-bottom small{font-size:6px}.sr-scroll{display:none}.sr-section{padding:78px 0}.sr-manifesto blockquote{font-size:clamp(32px,8.7vw,46px)}.sr-stage{padding:82px 0 24px;min-height:100svh}.sr-chapters-copy{padding:40px 0 15px}.sr-chapter-slide h2{font-size:clamp(47px,13.5vw,72px)}.sr-chapter-rail{display:block}.sr-chapter-dots{margin-top:9px}.sr-chapter-rail p{margin-top:8px}.sr-mat-grid{grid-template-columns:1fr}.sr-packs{grid-template-columns:1fr}.sr-panel,.sr-drawer{padding:22px}.sr-total strong{font-size:30px}.sr-contact h2{font-size:clamp(52px,15vw,86px)}.sr-contact-data{grid-template-columns:1fr}.sr-footer{flex-direction:column;align-items:start;gap:6px}.sr-cursor,.sr-dot{display:none!important}.sr-chapters-top{font-size:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="sr-cursor" id="srCursor" aria-hidden="true"></div><div class="sr-dot" id="srDot" aria-hidden="true"></div>
+<header class="sr-header" id="srHeader">
+  <div class="sr-wrap sr-nav">
+    <a class="sr-logo" href="#srTop"><span class="sr-logo-mark">S</span><span>Студия<br>ремонта<small>квартиры высокой пробы</small></span></a>
+    <nav class="sr-menu" id="srMenu"><a href="#srManifesto">Манифест</a><a href="#srChapters">Проекты</a><a href="#srMaterials">Материалы</a><a href="#srCalc">Смета</a><a href="#srContact">Контакты</a></nav>
+    <div class="sr-head-right"><a class="sr-phone" href="tel:+74950231233">+7 (495) 023-12-33</a><button class="sr-btn fill" data-sr-drawer data-magnetic>Обсудить ремонт</button><button class="sr-burger" id="srBurger" aria-label="Меню"><i></i></button></div>
+  </div>
+</header>
+
+<main id="srTop">
+  <section class="sr-hero">
+    <div class="sr-hero-art" aria-hidden="true"><svg viewBox="0 0 900 900" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="srGlow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c5a368"/><stop offset="1" stop-color="#5b2b2b" stop-opacity="0"/></linearGradient></defs><circle cx="450" cy="450" r="330" fill="none" stroke="url(#srGlow)" stroke-width="1"/><path d="M230 690V380c0-130 95-220 220-220s220 90 220 220v310" fill="none" stroke="#c5a368" stroke-opacity=".25" stroke-width="1"/><path d="M300 690V400c0-90 65-150 150-150s150 60 150 150v290" fill="none" stroke="#c5a368" stroke-opacity=".14"/><path d="M450 30v840M140 450h620" stroke="#c5a368" stroke-opacity=".08"/></svg></div>
+    <div class="sr-wrap sr-hero-inner">
+      <div class="sr-hero-kicker"><span class="sr-kicker">Москва · Бауманская · с 2009</span></div>
+      <h1><span class="sr-line"><span>Ремонт</span></span><span class="sr-line"><span><em>высокой</em></span></span><span class="sr-line"><span>пробы.</span></span></h1>
+      <p class="sr-hero-sub">Авторский дизайн-проект, премиальная отделка и собственные мастера. Мы создаём квартиры, в которых хочется остаться.</p>
+      <div class="sr-actions"><button class="sr-btn fill" data-sr-drawer data-magnetic>Получить смету <span>↗</span></button><a class="sr-btn" href="#srChapters">Смотреть проекты</a></div>
+    </div>
+    <span class="sr-scroll">листайте</span>
+    <div class="sr-wrap sr-hero-bottom"><div><b><span data-sr-count="17">0</span></b><small>лет создаём интерьеры</small></div><div><b><span data-sr-count="260">0</span>+</b><small>квартир под ключ</small></div><div><b>3 года</b><small>гарантия на работы</small></div></div>
+    <div class="sr-wrap sr-hero-meta"><span>Бауманская 20 ст2 · 18 офис</span><span>дизайн · инженерия · отделка · декор</span></div>
+    <div class="sr-marquee"><div class="sr-marquee-track"><span>дизайн-проект <i>✦</i> премиальная отделка <i>✦</i> авторский надзор <i>✦</i> комплектация <i>✦</i> умный дом <i>✦</i> </span><span>дизайн-проект <i>✦</i> премиальная отделка <i>✦</i> авторский надзор <i>✦</i> комплектация <i>✦</i> умный дом <i>✦</i> </span></div></div>
+  </section>
+
+  <section class="sr-manifesto sr-section" id="srManifesto">
+    <div class="sr-wrap sr-manifesto-grid">
+      <aside class="sr-manifesto-aside"><b>01 / Манифест</b>Москва<br>Бауманская 20 ст2<br><br>с 2009<br><br>частные резиденции<br>апартаменты</aside>
+      <div><blockquote id="srStatement">Роскошь — это не золото. Это <em>тишина</em>, воздух и точность, с которой каждая деталь встаёт на своё место.</blockquote><div class="sr-manifesto-caption"><span>архитектура · материалы · свет</span><b>17 лет практики</b><span>Студия ремонта квартир</span></div></div>
+    </div>
+  </section>
+
+  <section class="sr-chapters" id="srChapters">
+    <div class="sr-stage" id="srStage">
+      <div class="sr-chapter-bg active" data-chapter="0"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="1440" height="900" fill="#17120d"/><rect x="470" y="90" width="900" height="750" fill="#2c241b"/><path d="M470 700h900" stroke="#c5a368" stroke-opacity=".5" stroke-width="2"/><path d="M520 700V370c0-140 100-210 230-210s230 70 230 210v330" fill="none" stroke="#c5a368" stroke-opacity=".3" stroke-width="2"/><rect x="560" y="510" width="300" height="110" rx="10" fill="#d8c7aa"/><rect x="578" y="487" width="264" height="27" rx="13" fill="#bda57e"/><circle cx="1130" cy="270" r="90" fill="#c5a368" opacity=".32"/><path d="M1130 360v180M1080 540h100" stroke="#c5a368" stroke-width="2"/><rect x="1030" y="100" width="210" height="140" fill="#0d0b08" stroke="#c5a368" stroke-opacity=".4"/><circle cx="1135" cy="170" r="40" fill="#c5a368" opacity=".28"/><text x="60" y="830" font-family="Jost" font-size="12" fill="#c5a368" letter-spacing="5">RESIDENCE / YAUZA / 2026</text></svg></div>
+      <div class="sr-chapter-bg" data-chapter="1"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="1440" height="900" fill="#0f0d0b"/><rect x="430" y="60" width="950" height="780" fill="#26221b"/><path d="M430 720h950M430 290h950" stroke="#9d8b6d" stroke-opacity=".4"/><rect x="500" y="360" width="410" height="190" fill="#4a3c2c"/><rect x="530" y="330" width="350" height="38" rx="19" fill="#6f5a40"/><circle cx="1120" cy="420" r="80" fill="#9d8b6d" opacity=".22"/><path d="M1120 500v140M1080 640h80" stroke="#9d8b6d" stroke-width="2"/><rect x="900" y="120" width="300" height="140" fill="#0d0b08" stroke="#c5a368" stroke-opacity=".3"/><path d="M940 160h220M940 190h150M940 220h190" stroke="#c5a368" stroke-opacity=".4"/><text x="60" y="830" font-family="Jost" font-size="12" fill="#c5a368" letter-spacing="5">APARTMENTS / POKROVKA / 2025</text></svg></div>
+      <div class="sr-chapter-bg" data-chapter="2"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="1440" height="900" fill="#15100d"/><rect x="500" y="100" width="860" height="720" fill="#2d241c"/><path d="M500 740h860M500 210h860" stroke="#b29b77" stroke-opacity=".35"/><rect x="560" y="300" width="260" height="300" fill="#0b0907" stroke="#c5a368" stroke-opacity=".4"/><rect x="590" y="330" width="200" height="240" fill="#3f3224"/><circle cx="690" cy="450" r="62" fill="#c5a368" opacity=".28"/><rect x="940" y="490" width="300" height="120" fill="#cbb896" opacity=".2"/><circle cx="1180" cy="300" r="70" fill="#5b2b2b" opacity=".4"/><text x="60" y="830" font-family="Jost" font-size="12" fill="#c5a368" letter-spacing="5">APARTMENT / PATRIARCHS / 2024</text></svg></div>
+      <div class="sr-wrap sr-chapters-top"><span>Избранные проекты / 2024–2026</span><b>03 главы</b></div>
+      <div class="sr-wrap sr-chapters-copy">
+        <article class="sr-chapter-slide active" data-slide="0"><span class="sr-chapter-no">01 / 2026</span><h2>Резиденция<br><em>на Яузе.</em></h2><p>Тёмный орех, травертин и латунь. Свет, который меняет комнату каждый час.</p><div class="sr-chapter-meta"><span>площадь <b>142 м²</b></span><span>срок <b>11 месяцев</b></span><span>стиль <b>тихий люкс</b></span></div></article>
+        <article class="sr-chapter-slide" data-slide="1"><span class="sr-chapter-no">02 / 2025</span><h2>Апартаменты<br><em>«Покровка».</em></h2><p>Мягкий минимализм с коллекцией света. Скрытые двери, камень, шёлк.</p><div class="sr-chapter-meta"><span>площадь <b>118 м²</b></span><span>срок <b>9 месяцев</b></span><span>стиль <b>мягкий модерн</b></span></div></article>
+        <article class="sr-chapter-slide" data-slide="2"><span class="sr-chapter-no">03 / 2024</span><h2>Квартира<br><em>на Патриарших.</em></h2><p>Камерный интерьер для коллекции искусства. Музейный свет, дуб и известняк.</p><div class="sr-chapter-meta"><span>площадь <b>96 м²</b></span><span>срок <b>8 месяцев</b></span><span>стиль <b>тихий модерн</b></span></div></article>
+      </div>
+      <div class="sr-wrap sr-chapter-rail"><div class="sr-chapter-dots"><span class="active"><i></i></span><span><i></i></span><span><i></i></span></div><p>прокрутите, чтобы листать главы</p></div>
+    </div>
+  </section>
+
+  <section class="sr-materials sr-section" id="srMaterials">
+    <div class="sr-wrap">
+      <div class="sr-head"><div><p class="sr-kicker sr-reveal">02 / Материалы</p><h2 class="sr-reveal" style="margin-top:12px">Палитра<br><em>резиденции.</em></h2></div><p class="sr-reveal">Три материала, которые задают тон всему пространству. Натуральные фактуры, которые стареют красиво.</p></div>
+      <div class="sr-mat-grid">
+        <article class="sr-mat sr-reveal"><span class="sr-mat-tape"></span><div class="sr-mat-art"><svg viewBox="0 0 500 460" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="srM1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d2c1a6"/><stop offset=".5" stop-color="#a48a69"/><stop offset="1" stop-color="#574634"/></linearGradient></defs><rect width="500" height="460" fill="url(#srM1)"/><path d="M0 100c130-35 200 35 300 0s150-20 200 10M0 220c100-30 230 30 330 0s130-15 170 5M0 350c140-40 220 30 330 5s120-30 170 0" stroke="#efe2d1" stroke-opacity=".25" stroke-width="2" fill="none"/><circle cx="390" cy="100" r="70" fill="#f4e7d5" opacity=".12"/></svg></div><div class="sr-mat-data"><div class="sr-mat-no">01 / travertine</div><h3>Травертин</h3><p>Тёплый камень с порами и мягкой глубиной. Для стен, санузлов и камина.</p><div class="sr-mat-spec"><span>слой <b>2–3</b></span><span>от <b>6 200 ₽/м²</b></span></div></div></article>
+        <article class="sr-mat sr-reveal"><span class="sr-mat-tape"></span><div class="sr-mat-art"><svg viewBox="0 0 500 460" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="srM2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5d4935"/><stop offset=".55" stop-color="#3f3124"/><stop offset="1" stop-color="#221b14"/></linearGradient></defs><rect width="500" height="460" fill="url(#srM2)"/><path d="M35 370V110h430v260M35 180h430M35 270h430" stroke="#b9925c" stroke-opacity=".28" stroke-width="1.5"/><circle cx="360" cy="120" r="45" fill="#c5a368" opacity=".18"/><rect x="70" y="300" width="180" height="40" fill="#c5a368" opacity=".2"/></svg></div><div class="sr-mat-data"><div class="sr-mat-no">02 / walnut</div><h3>Орех</h3><p>Тёмное дерево с глубоким рисунком. Для пола, кухни и встроенных дверей.</p><div class="sr-mat-spec"><span>слой <b>масло</b></span><span>от <b>8 400 ₽/м²</b></span></div></div></article>
+        <article class="sr-mat sr-reveal"><span class="sr-mat-tape"></span><div class="sr-mat-art"><svg viewBox="0 0 500 460" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="srM3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8b97d"/><stop offset=".45" stop-color="#a6804c"/><stop offset="1" stop-color="#54402b"/></linearGradient></defs><rect width="500" height="460" fill="url(#srM3)"/><path d="M0 100c140-30 220 50 330 10s120-20 170 0M0 240c130 40 240-30 350 10s100 10 150-10M0 380c160-30 220 20 330-10s130-20 170 0" stroke="#f0d7a4" stroke-opacity=".28" stroke-width="2" fill="none"/><circle cx="250" cy="230" r="80" fill="#f0d7a4" opacity=".1"/></svg></div><div class="sr-mat-data"><div class="sr-mat-no">03 / brass</div><h3>Латунь</h3><p>Тёплый металл, который живёт со светом. Для фурнитуры, света и акцентов.</p><div class="sr-mat-spec"><span>слой <b>патина</b></span><span>от <b>4 900 ₽/м²</b></span></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sr-calc sr-section" id="srCalc">
+    <div class="sr-wrap sr-calc-grid">
+      <div class="sr-calc-copy"><p class="sr-kicker sr-reveal">03 / Смета</p><h2 class="sr-reveal">Стоимость<br><em>под ключ.</em></h2><p class="sr-reveal">Выберите площадь и формат. Калькулятор покажет ориентир; точную смету составим после замера и обсуждения материалов.</p><div class="sr-calc-list sr-reveal"><div><span>Замер и консультация</span><b>бесплатно</b></div><div><span>Дизайн-проект</span><b>от 6 500 ₽/м²</b></div><div><span>Срок ремонта</span><b>от 10 недель</b></div></div></div>
+      <div class="sr-panel sr-reveal"><div class="sr-field"><label for="srArea">Площадь квартиры <output id="srAreaOut">96 м²</output></label><input id="srArea" type="range" min="35" max="300" value="96" step="1"></div><div class="sr-field"><label>Формат</label><div class="sr-packs" id="srPacks"><button class="active" data-rate="90000"><b>Ремонт</b>90 000 ₽/м²</button><button data-rate="125000"><b>Под ключ</b>125 000 ₽/м²</button><button data-rate="165000"><b>Резиденция</b>165 000 ₽/м²</button></div></div><label class="sr-switch"><span>Дизайн-проект и авторский надзор<small>+ 6 500 ₽ / м²</small></span><input type="checkbox" id="srDesign" checked></label><div class="sr-total"><div><small>Ориентировочный бюджет</small><span id="srBreakdown" style="font-size:6px;color:#8b8172">96 м² × 125 000 ₽</span></div><strong><span id="srPrice">0</span> ₽</strong></div><button class="sr-btn fill" data-sr-drawer>Получить точную смету</button><p class="sr-fine">Стоимость зависит от состояния объекта, материалов и инженерии. Расчёт не является офертой.</p></div>
+    </div>
+  </section>
+
+  <section class="sr-contact" id="srContact"><div class="sr-wrap"><div class="sr-contact-top"><h2 class="sr-reveal">Начнём<br><em>с идеи.</em></h2><div class="sr-contact-side sr-reveal"><p>Оставьте телефон — архитектор свяжется, обсудит задачу и предложит время встречи в студии на Бауманской.</p><div class="sr-contact-data"><div>Студия<b>Москва, Бауманская улица, 20 ст2</b>18 офис, цокольный этаж<a href="https://2gis.ru/moscow/firm/70000001093914400" target="_blank" rel="noopener">Карточка в 2ГИС ↗</a></div><div>Связаться<b><a href="tel:+74950231233">+7 (495) 023-12-33</a></b>Пн–Пт 10:00–20:00</div></div></div></div><div class="sr-footer"><span>© <span id="srYear">2026</span> Студия ремонта квартир</span><span>Москва · ремонт высокой пробы</span><a href="#srTop">Наверх ↑</a></div></div></section>
+</main>
+
+<aside class="sr-drawer" id="srDrawer" role="dialog" aria-modal="true" aria-labelledby="srDrawerTitle" aria-hidden="true"><button class="sr-drawer-close" id="srDrawerClose" aria-label="Закрыть">×</button><span class="sr-kicker">Заявка на ремонт</span><h3 id="srDrawerTitle">Обсудим<br><em>ваш проект.</em></h3><p>Оставьте телефон — архитектор свяжется, обсудит задачу и предложит время встречи в студии.</p><form id="srLead" novalidate><label for="srName">Имя</label><input id="srName" type="text" placeholder="Как к вам обращаться"><label for="srPhone">Телефон</label><input id="srPhone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" required><label for="srType">Тип объекта</label><select id="srType"><option>Квартира</option><option>Апартаменты</option><option>Дом</option><option>Другое</option></select><div class="sr-error" id="srError"></div><button class="sr-btn" type="submit">Отправить заявку <span>↗</span></button><div class="sr-success" id="srSuccess">Спасибо! Архитектор свяжется в течение рабочего дня.</div><p class="sr-drawer-fine">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p></form></aside>
+<div class="sr-drawer-back" id="srDrawerBack"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+<script>
+(() => {
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+  const hasGsap = typeof window.gsap !== "undefined";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(pointer: fine)").matches;
+  if (hasGsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+  if (fine) {
+    const cur = $("#srCursor"), dot = $("#srDot");
+    let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
+    addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; });
+    const loop = () => { cx += (mx - cx) * .17; cy += (my - cy) * .17; cur.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`; dot.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`; requestAnimationFrame(loop); }; loop();
+    $$("a,button,.sr-mat,.sr-stage").forEach(el => { el.addEventListener("pointerenter", () => document.body.classList.add("sr-hover")); el.addEventListener("pointerleave", () => document.body.classList.remove("sr-hover")); });
+  }
+
+  const header = $("#srHeader"); addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 22), { passive: true });
+  const burger = $("#srBurger"), menu = $("#srMenu"); burger.addEventListener("click", () => menu.classList.toggle("mobile-open")); $$("#srMenu a").forEach(a => a.addEventListener("click", () => menu.classList.remove("mobile-open")));
+
+  if (hasGsap) {
+    $$("[data-magnetic]").forEach(btn => {
+      btn.addEventListener("pointermove", e => { const r = btn.getBoundingClientRect(); gsap.to(btn, { x: (e.clientX - r.left - r.width / 2) * .2, y: (e.clientY - r.top - r.height / 2) * .27, duration: .4, ease: "power3.out" }); });
+      btn.addEventListener("pointerleave", () => gsap.to(btn, { x: 0, y: 0, duration: .8, ease: "elastic.out(1,.35)" }));
+    });
+    gsap.from(".sr-hero h1 .sr-line>span", { yPercent: 112, duration: 1.25, stagger: .1, ease: "power4.out" });
+    gsap.from(".sr-hero-kicker, .sr-hero-sub, .sr-actions, .sr-hero-bottom, .sr-hero-meta", { y: 24, opacity: 0, duration: .9, stagger: .08, ease: "power3.out", delay: .25 });
+    gsap.to(".sr-hero-art", { yPercent: 10, ease: "none", scrollTrigger: { trigger: ".sr-hero", start: "top top", end: "bottom top", scrub: 1 } });
+    gsap.to(".sr-hero h1", { yPercent: -5, ease: "none", scrollTrigger: { trigger: ".sr-hero", start: "top top", end: "bottom top", scrub: 1 } });
+    $$(".sr-reveal").forEach(el => gsap.from(el, { y: 30, opacity: 0, duration: .9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } }));
+
+    /* statement words */
+    const st = $("#srStatement");
+    if (st) {
+      const temp = document.createElement("div"); temp.innerHTML = st.innerHTML;
+      const walk = node => {
+        if (node.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          node.textContent.split(/(\s+)/).forEach(part => { if (!part.trim()) frag.appendChild(document.createTextNode(part)); else { const s = document.createElement("span"); s.className = "sr-word"; s.textContent = part; frag.appendChild(s); } });
+          node.parentNode.replaceChild(frag, node);
+        } else if (node.nodeType === 1 && node.tagName !== "EM") Array.from(node.childNodes).forEach(walk);
+      };
+      Array.from(temp.childNodes).forEach(walk); st.innerHTML = temp.innerHTML;
+      gsap.to($$(".sr-word", st), { color: "#ece5d8", stagger: .055, ease: "none", scrollTrigger: { trigger: st, start: "top 78%", end: "bottom 52%", scrub: .7 } });
+    }
+
+    /* counters */
+    $$("[data-sr-count]").forEach(el => { const n = +el.dataset.srCount, s = { v: 0 }; ScrollTrigger.create({ trigger: el, start: "top 93%", once: true, onEnter: () => gsap.to(s, { v: n, duration: 1.5, ease: "power3.out", onUpdate: () => el.textContent = Math.round(s.v).toLocaleString("ru-RU") }) }); });
+
+    /* chapters pinned */
+    const slides = $$(".sr-chapter-slide"), bgs = $$(".sr-chapter-bg"), dots = $$(".sr-chapter-dots span");
+    const setChapter = i => {
+      slides.forEach((s, j) => s.classList.toggle("active", j === i));
+      bgs.forEach((b, j) => b.classList.toggle("active", j === i));
+      dots.forEach((d, j) => d.classList.toggle("active", j === i));
+    };
+    ScrollTrigger.create({
+      trigger: ".sr-chapters", start: "top top", end: "+=260%", pin: ".sr-stage", anticipatePin: 1,
+      onUpdate: self => { const i = Math.min(2, Math.floor(self.progress * 3)); setChapter(i); }
+    });
+  }
+
+  if (window.VanillaTilt) VanillaTilt.init($$(".sr-mat-art"), { max: 6, speed: 900, glare: true, "max-glare": .12, gyroscope: false });
+
+  /* calculator */
+  const area = $("#srArea"), areaOut = $("#srAreaOut"), design = $("#srDesign");
+  const price = $("#srPrice"), breakdown = $("#srBreakdown");
+  let rate = 125000, current = 0;
+  const fmt = n => Math.round(n).toLocaleString("ru-RU");
+  const setPrice = total => { if (hasGsap && !reduce) { const s = { v: current }; gsap.to(s, { v: total, duration: .65, ease: "power3.out", onUpdate: () => price.textContent = fmt(s.v) }); current = total; } else { price.textContent = fmt(total); current = total; } };
+  const calc = () => { const a = +area.value, d = design.checked ? 6500 : 0; areaOut.textContent = a + " м²"; breakdown.textContent = `${a} м² × ${fmt(rate + d)} ₽`; setPrice(a * (rate + d)); };
+  $("#srPacks").addEventListener("click", e => { const b = e.target.closest("button[data-rate]"); if (!b) return; $$("#srPacks button").forEach(x => x.classList.remove("active")); b.classList.add("active"); rate = +b.dataset.rate; calc(); });
+  [area, design].forEach(el => el.addEventListener("input", calc)); calc();
+
+  /* drawer */
+  const drawer = $("#srDrawer"), back = $("#srDrawerBack"), phone = $("#srPhone"), error = $("#srError"), form = $("#srLead"), success = $("#srSuccess");
+  const open = () => { drawer.classList.add("open"); back.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); document.body.classList.add("sr-lock"); setTimeout(() => phone.focus(), 500); };
+  const close = () => { drawer.classList.remove("open"); back.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); document.body.classList.remove("sr-lock"); };
+  $$("[data-sr-drawer]").forEach(b => b.addEventListener("click", open));
+  $("#srDrawerClose").addEventListener("click", close); back.addEventListener("click", close); addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  phone.addEventListener("input", () => { let d = phone.value.replace(/\D/g, ""); if (!d) { phone.value = ""; return; } if (d[0] === "8") d = "7" + d.slice(1); if (d[0] !== "7") d = "7" + d; d = d.slice(0, 11); let o = "+7"; if (d.length > 1) o += " (" + d.slice(1, 4); if (d.length >= 4) o += ") " + d.slice(4, 7); if (d.length >= 7) o += "-" + d.slice(7, 9); if (d.length >= 9) o += "-" + d.slice(9, 11); phone.value = o; });
+  form.addEventListener("submit", e => { e.preventDefault(); if (phone.value.replace(/\D/g, "").length !== 11) { error.textContent = "Введите номер полностью."; phone.focus(); return; } error.textContent = ""; form.querySelector("button[type=submit]").style.display = "none"; success.classList.add("show"); });
+  $("#srYear").textContent = new Date().getFullYear();
+  addEventListener("load", () => { if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 250); });
+})();
+</script>
+</body>
+</html>
