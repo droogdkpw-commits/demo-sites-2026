@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo sites — 15 сайтов ремонтных компаний</title>
+<style>
+:root{--bg:#0b0b0c;--paper:#f0ebe0;--muted:#8f8a7e;--accent:#c9a25b;--line:rgba(240,235,224,.15)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--paper);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;padding:48px 22px}
+.wrap{max-width:1180px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:end;gap:24px;border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:30px;flex-wrap:wrap}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,6vw,74px);line-height:.92;letter-spacing:-.04em;font-weight:400}
+h1 em{color:var(--accent);font-style:italic}
+p{color:var(--muted);font-size:12px;line-height:1.7;max-width:360px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{position:relative;display:flex;flex-direction:column;min-height:190px;padding:20px;background:#111214;border:1px solid var(--line);text-decoration:none;color:inherit;transition:.3s}
+.card:hover{border-color:var(--accent);transform:translateY(-3px);background:#15161a}
+.card .num{font-size:8px;letter-spacing:.14em;color:var(--accent);margin-bottom:auto}
+.card b{font-family:Georgia,"Times New Roman",serif;font-size:23px;line-height:1.05;font-weight:400;margin-top:35px}
+.card small{font-size:8px;line-height:1.5;color:var(--muted);margin-top:6px}
+.card em{font-style:normal;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-top:16px}
+footer{border-top:1px solid var(--line);margin-top:32px;padding-top:16px;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr} body{padding:28px 14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><h1>Пятнадцать<br><em>пространств.</em></h1><p>Демонстрационные сайты ремонтных и строительных компаний. Каждый проект — отдельная папка и собственная визуальная система.</p></div>
+<div class="grid"><a class="card" href="./otdelka_plus/"><span class="num">01</span><b>Отделка+</b><small>Отделка+, ремонтная компания</small><em>Открыть сайт ↗</em></a><a class="card" href="./master_na_chas/"><span class="num">02</span><b>Мастер на час</b><small>Мастер на час</small><em>Открыть сайт ↗</em></a><a class="card" href="./ruki/"><span class="num">03</span><b>Руки</b><small>Руки</small><em>Открыть сайт ↗</em></a><a class="card" href="./moskovskiy_stroitelnyy_holding/"><span class="num">04</span><b>Московский строительный холдинг</b><small>Московский строительный холдинг, АО</small><em>Открыть сайт ↗</em></a><a class="card" href="./art_fakt/"><span class="num">05</span><b>Арт&Факт</b><small>Арт&Факт, салон декоративных штукатурок и отделочных работ</small><em>Открыть сайт ↗</em></a><a class="card" href="./studiya_remonta_kvartir/"><span class="num">06</span><b>Студия ремонта квартир</b><small>Студия ремонта квартир</small><em>Открыть сайт ↗</em></a><a class="card" href="./alfa_konstrakt/"><span class="num">07</span><b>Альфа констракт</b><small>Альфа констракт, ООО, строительная компания</small><em>Открыть сайт ↗</em></a><a class="card" href="./sovremennye_stroitelnye_sistemy/"><span class="num">08</span><b>Современные строительные системы</b><small>Современные строительные системы</small><em>Открыть сайт ↗</em></a><a class="card" href="./pkp_drakar/"><span class="num">09</span><b>ПКП Дракар</b><small>Пкп Дракар, ООО</small><em>Открыть сайт ↗</em></a><a class="card" href="./svf_gruppa/"><span class="num">10</span><b>СВФ Группа</b><small>СВФ Группа, проектно-строительная компания</small><em>Открыть сайт ↗</em></a><a class="card" href="./transportnaya_ekspeditsiya/"><span class="num">11</span><b>Транспортная экспедиция</b><small>Транспортная экспедиция, ООО, компания</small><em>Открыть сайт ↗</em></a><a class="card" href="./avan_tek/"><span class="num">12</span><b>Аван-тек</b><small>Аван-тек, компания</small><em>Открыть сайт ↗</em></a><a class="card" href="./agava_stroy/"><span class="num">13</span><b>Агава-строй</b><small>Агава-строй, компания</small><em>Открыть сайт ↗</em></a><a class="card" href="./novaya_volna/"><span class="num">14</span><b>Новая волна</b><small>Новая волна, производственный кооператив</small><em>Открыть сайт ↗</em></a><a class="card" href="./integra/"><span class="num">15</span><b>Интегра</b><small>Интегра, г. Москва</small><em>Открыть сайт ↗</em></a></div>
+<footer><span>Demo sites / 2026</span><span>GitHub Pages</span></footer>
+</div>
+</body>
+</html>
